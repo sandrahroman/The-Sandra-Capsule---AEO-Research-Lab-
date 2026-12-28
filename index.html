@@ -1,32 +1,40 @@
-<!DOCTYPE html>
+  <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>The Sandra Capsule — AEO Research Lab</title>
-  <script src="https://cdn.tailwindcss.com"></script>
   <style>
     :root {
       --paper: #F6EEDE;
       --cobalt: #2A388E;
-      --cobalt-soft: rgba(42, 56, 142, 0.06);
       --line: rgba(42, 56, 142, 0.25);
+      --row-alt: rgba(42, 56, 142, 0.035);
+      --row-active: rgba(42, 56, 142, 0.08);
       --ochre: #9A6700;
       --vermilion: #B42318;
     }
 
     * { box-sizing: border-box; }
 
-    body {
+    html, body {
       margin: 0;
+      padding: 0;
+      min-height: 100%;
       background: var(--paper);
       color: var(--cobalt);
       font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       -webkit-font-smoothing: antialiased;
     }
 
-    .font-mono {
+    .mono {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    .wrap {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 20px;
     }
 
     .hair-box { border: 1px solid var(--cobalt); }
@@ -35,176 +43,569 @@
     .bg-paper { background: var(--paper); }
     .bg-cobalt { background: var(--cobalt); }
     .text-paper { color: var(--paper); }
-    .text-cobalt { color: var(--cobalt); }
     .text-ochre { color: var(--ochre); }
     .text-vermilion { color: var(--vermilion); }
-    .bg-row-alt { background: rgba(42, 56, 142, 0.035); }
-    .bg-row-active { background: rgba(42, 56, 142, 0.08); }
+
+    header.topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--paper);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .topbar-inner {
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      background: var(--cobalt);
+      display: inline-block;
+    }
+
+    nav.steps {
+      display: flex;
+      align-items: center;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    nav.steps a {
+      color: var(--cobalt);
+      text-decoration: none;
+      padding: 6px 12px;
+      border: 1px solid var(--cobalt);
+      background: var(--paper);
+      margin-left: -1px;
+    }
+
+    nav.steps a:first-child { margin-left: 0; }
+    nav.steps a:hover { background: var(--row-active); }
+
+    main {
+      padding: 36px 0 64px;
+    }
+
+    section.block {
+      margin-bottom: 48px;
+      scroll-margin-top: 78px;
+    }
+
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      padding-bottom: 32px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 40px;
+    }
+
+    .hero-kicker {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      opacity: 0.75;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(28px, 4.5vw, 48px);
+      line-height: 1.02;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-sub {
+      margin: 0;
+      max-width: 600px;
+      font-size: 15px;
+      opacity: 0.85;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(84px, 1fr));
+      border: 1px solid var(--cobalt);
+      background: var(--paper);
+      text-align: center;
+    }
+
+    .kpi-cell {
+      padding: 12px 16px;
+      border-right: 1px solid var(--line);
+    }
+
+    .kpi-cell:last-child { border-right: 0; }
+    .kpi-label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.12em; opacity: 0.7; }
+    .kpi-val { font-size: 20px; font-weight: 700; margin-top: 2px; }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .step-badge {
+      background: var(--cobalt);
+      color: var(--paper);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 8px;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: -0.01em;
+    }
+
+    .section-meta {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      opacity: 0.7;
+    }
+
+    .card {
+      border: 1px solid var(--cobalt);
+      background: var(--paper);
+      padding: 24px;
+    }
+
+    .form-top {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .col-6 { grid-column: span 6; }
+    .col-3 { grid-column: span 3; }
+
+    @media (max-width: 820px) {
+      .col-6, .col-3 { grid-column: span 12; }
+    }
+
+    label.field-label {
+      display: block;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      margin-bottom: 6px;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--cobalt);
+      background: var(--paper);
+      color: var(--cobalt);
+      font-size: 13px;
+    }
+
+    input:focus, select:focus { outline: 2px solid var(--cobalt); outline-offset: -2px; }
+
+    .engines-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 960px) {
+      .engines-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .engine-box {
+      border: 1px solid var(--cobalt);
+      padding: 12px;
+      background: var(--paper);
+    }
+
+    .engine-name {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin-bottom: 8px;
+    }
+
+    .engine-controls {
+      display: flex;
+      gap: 8px;
+    }
+
+    .engine-controls select { padding: 5px 6px; font-size: 10px; text-transform: uppercase; }
+    .engine-controls input { width: 68px; padding: 5px 6px; font-size: 11px; text-align: right; }
+
+    .form-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+    }
+
+    button {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      cursor: pointer;
+    }
+
+    .btn-secondary {
+      padding: 9px 16px;
+      border: 1px solid var(--cobalt);
+      background: var(--paper);
+      color: var(--cobalt);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .btn-primary {
+      padding: 10px 20px;
+      border: 1px solid var(--cobalt);
+      background: var(--cobalt);
+      color: var(--paper);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .tab-btn {
+      padding: 6px 12px;
+      border: 1px solid var(--cobalt);
+      background: var(--paper);
+      color: var(--cobalt);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .tab-btn.active {
+      background: var(--cobalt);
+      color: var(--paper);
+      font-weight: 700;
+    }
+
+    .filters-right {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filters-right input { width: 220px; padding: 7px 10px; font-size: 12px; }
+    .filters-right select { width: auto; padding: 7px 10px; font-size: 10px; text-transform: uppercase; }
+
+    .table-wrap {
+      border: 1px solid var(--cobalt);
+      background: var(--paper);
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    thead th {
+      background: var(--cobalt);
+      color: var(--paper);
+      padding: 12px 14px;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    tbody td {
+      padding: 13px 14px;
+      border-bottom: 1px solid var(--line);
+      font-size: 13px;
+    }
+
+    tbody tr.data-row { cursor: pointer; }
+    tbody tr.alt { background: var(--row-alt); }
+    tbody tr.data-row:hover, tbody tr.active-row { background: var(--row-active); }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    .badge-yes { background: var(--cobalt); color: var(--paper); }
+    .badge-partial { border: 1px solid var(--cobalt); color: var(--ochre); background: var(--paper); }
+    .badge-no { border: 1px solid var(--cobalt); color: var(--vermilion); background: var(--paper); }
+
+    .drawer-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    @media (max-width: 960px) {
+      .drawer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .drawer-card {
+      border: 1px solid var(--cobalt);
+      background: var(--paper);
+      padding: 12px;
+    }
+
+    .empty-state {
+      padding: 40px 20px;
+      text-align: center;
+    }
+
+    .empty-state.hidden { display: none; }
+
+    .analysis-grid {
+      display: grid;
+      grid-template-columns: 7fr 5fr;
+      border: 1px solid var(--cobalt);
+      background: var(--paper);
+    }
+
+    @media (max-width: 960px) {
+      .analysis-grid { grid-template-columns: 1fr; }
+    }
+
+    .analysis-left {
+      padding: 28px;
+      border-right: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    @media (max-width: 960px) {
+      .analysis-left { border-right: 0; border-bottom: 1px solid var(--line); }
+    }
+
+    .analysis-right {
+      padding: 28px;
+      background: var(--row-alt);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .mini-cards {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+    }
+
+    .mini-card {
+      border: 1px solid var(--cobalt);
+      background: var(--paper);
+      padding: 14px;
+    }
+
+    .rubric-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 8px;
+      margin-bottom: 8px;
+      border-bottom: 1px solid var(--line);
+      font-size: 11px;
+    }
+
+    .rubric-row:last-child { border-bottom: 0; margin-bottom: 0; }
+
+    .export-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .export-row button, .full-btn {
+      padding: 10px 8px;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .full-btn {
+      width: 100%;
+      border: 1px solid var(--cobalt);
+      background: var(--paper);
+      color: var(--cobalt);
+    }
+
+    .text-right { text-align: right; }
+    .text-center { text-align: center; }
 
     @media print {
       .no-print { display: none !important; }
-      body { background: #ffffff; color: #000000; }
-      .hair-box { border-color: #000000; }
+      html, body { background: #fff; color: #000; }
+      .hair-box, .card, .table-wrap, .analysis-grid, .mini-card, .engine-box { border-color: #000; }
     }
   </style>
 </head>
-<body class="min-h-screen">
-  <!-- Sticky Top Bar -->
-  <header class="sticky top-0 z-30 bg-paper hair-b no-print">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
-      <div class="flex items-center gap-2.5 font-mono text-[11px] font-bold tracking-[0.14em] uppercase">
-        <span class="inline-block w-2.5 h-2.5 bg-cobalt"></span>
+<body>
+  <header class="topbar no-print">
+    <div class="wrap topbar-inner">
+      <div class="brand mono">
+        <span class="brand-dot"></span>
         <span>Sandra Capsule &middot; AEO Research Lab</span>
       </div>
-      <nav class="flex items-center font-mono text-[10px] uppercase tracking-[0.12em]">
-        <a href="#step-1" class="px-3 py-1.5 hair-box bg-paper hover:bg-row-active">01 Steps</a>
-        <a href="#step-2" class="px-3 py-1.5 hair-box -ml-px bg-paper hover:bg-row-active">02 Results</a>
-        <a href="#step-3" class="px-3 py-1.5 hair-box -ml-px bg-paper hover:bg-row-active">03 Analysis</a>
+      <nav class="steps mono">
+        <a href="#step-1">01 Steps</a>
+        <a href="#step-2">02 Results</a>
+        <a href="#step-3">03 Analysis</a>
       </nav>
     </div>
   </header>
 
-  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-12">
-    <!-- Hero -->
-    <section class="hair-b pb-8 flex flex-col md:flex-row md:items-end md:justify-between gap-6">
-      <div class="space-y-3 max-w-2xl">
-        <div class="font-mono text-[11px] uppercase tracking-[0.16em] opacity-75">
-          Manual Snapshot Protocol &middot; 5 Answer Engines
-        </div>
-        <h1 class="text-3xl sm:text-5xl font-black tracking-tight uppercase leading-none">
-          The Sandra Capsule<br />AEO Research Lab
-        </h1>
-        <p class="text-sm sm:text-base opacity-85 max-w-xl">
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <div class="hero-kicker mono">Manual Snapshot Protocol &middot; 5 Answer Engines</div>
+        <h1>The Sandra Capsule<br />AEO Research Lab</h1>
+        <p class="hero-sub">
           Run a prompt across Claude, ChatGPT, Gemini, Perplexity, and Copilot, log what each engine cites, and export your audit summary.
         </p>
       </div>
-      <div class="grid grid-cols-3 gap-0 font-mono text-center hair-box bg-paper shrink-0">
-        <div class="px-4 py-3 border-r border-[rgba(42,56,142,0.25)]">
-          <div class="text-[10px] uppercase tracking-[0.12em] opacity-70">Audits</div>
-          <div id="kpi-count" class="text-xl font-bold mt-0.5">0</div>
+      <div class="kpi-grid mono">
+        <div class="kpi-cell">
+          <div class="kpi-label">Audits</div>
+          <div id="kpi-count" class="kpi-val">0</div>
         </div>
-        <div class="px-4 py-3 border-r border-[rgba(42,56,142,0.25)]">
-          <div class="text-[10px] uppercase tracking-[0.12em] opacity-70">Coverage</div>
-          <div id="kpi-coverage" class="text-xl font-bold mt-0.5">&mdash;</div>
+        <div class="kpi-cell">
+          <div class="kpi-label">Coverage</div>
+          <div id="kpi-coverage" class="kpi-val">&mdash;</div>
         </div>
-        <div class="px-4 py-3">
-          <div class="text-[10px] uppercase tracking-[0.12em] opacity-70">Mean Score</div>
-          <div id="kpi-score" class="text-xl font-bold mt-0.5">&mdash;</div>
+        <div class="kpi-cell">
+          <div class="kpi-label">Mean Score</div>
+          <div id="kpi-score" class="kpi-val">&mdash;</div>
         </div>
       </div>
     </section>
 
-    <!-- 01 STEPS & LOGGING -->
-    <section id="step-1" class="space-y-5 scroll-mt-20">
-      <div class="flex flex-wrap items-center justify-between gap-3">
-        <div class="flex items-center gap-3">
-          <span class="bg-cobalt text-paper font-mono text-[11px] font-bold px-2 py-1">01</span>
-          <h2 class="text-xl sm:text-2xl font-black uppercase tracking-tight">Run the Prompt &amp; Log Results</h2>
+    <section id="step-1" class="block">
+      <div class="section-head">
+        <div class="section-title">
+          <span class="step-badge mono">01</span>
+          <h2>Run the Prompt &amp; Log Results</h2>
         </div>
-        <span class="font-mono text-[10px] uppercase tracking-[0.14em] opacity-70">Saved locally in your browser</span>
+        <span class="section-meta mono">Saved locally in your browser</span>
       </div>
 
-      <form id="audit-form" class="hair-box bg-paper p-5 sm:p-8 space-y-6">
-        <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
-          <div class="md:col-span-6 space-y-1.5">
-            <label for="input-prompt" class="block font-mono text-[10px] font-bold uppercase tracking-[0.14em]">
-              Target Prompt *
-            </label>
-            <input
-              id="input-prompt"
-              type="text"
-              required
-              placeholder="e.g., Korean cosmetics stores in Barcelona"
-              class="w-full px-3 py-2.5 hair-box bg-paper font-sans text-sm focus:outline-none"
-            />
+      <form id="audit-form" class="card">
+        <div class="form-top">
+          <div class="col-6">
+            <label for="input-prompt" class="field-label mono">Target Prompt *</label>
+            <input id="input-prompt" type="text" required placeholder="e.g., Korean cosmetics stores in Barcelona" />
           </div>
-          <div class="md:col-span-3 space-y-1.5">
-            <label for="input-intent" class="block font-mono text-[10px] font-bold uppercase tracking-[0.14em]">
-              Intent
-            </label>
-            <select
-              id="input-intent"
-              class="w-full px-3 py-2.5 hair-box bg-paper font-mono text-xs uppercase focus:outline-none"
-            >
+          <div class="col-3">
+            <label for="input-intent" class="field-label mono">Intent</label>
+            <select id="input-intent" class="mono">
               <option value="LOCAL / CATEGORY">LOCAL / CATEGORY</option>
               <option value="COMPARISON">COMPARISON</option>
               <option value="TRUST & PRICING">TRUST &amp; PRICING</option>
               <option value="DISCOVERY">DISCOVERY</option>
             </select>
           </div>
-          <div class="md:col-span-3 space-y-1.5">
-            <label for="input-source" class="block font-mono text-[10px] font-bold uppercase tracking-[0.14em]">
-              Top Citation Source
-            </label>
-            <input
-              id="input-source"
-              type="text"
-              placeholder="e.g., Official Site + G2"
-              class="w-full px-3 py-2.5 hair-box bg-paper font-mono text-xs focus:outline-none"
-            />
+          <div class="col-3">
+            <label for="input-source" class="field-label mono">Top Citation Source</label>
+            <input id="input-source" type="text" class="mono" placeholder="e.g., Official Site + G2" />
           </div>
         </div>
 
-        <!-- 5 Engine Inputs -->
-        <div class="space-y-2.5">
-          <div class="font-mono text-[10px] font-bold uppercase tracking-[0.14em] opacity-80">
-            5-Engine Snapshot (Status &amp; Score 0.0&ndash;5.0)
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3" id="engine-inputs-grid">
-            <!-- Generated by JS -->
-          </div>
-        </div>
+        <div class="field-label mono">5-Engine Snapshot (Status &amp; Score 0.0&ndash;5.0)</div>
+        <div id="engine-inputs-grid" class="engines-grid"></div>
 
-        <div class="flex flex-wrap items-center justify-between gap-3 pt-2 hair-t">
-          <button
-            type="button"
-            id="btn-copy-prompt"
-            class="px-4 py-2 hair-box bg-paper font-mono text-[11px] uppercase tracking-[0.1em] hover:bg-row-active cursor-pointer"
-          >
-            Copy Prompt
-          </button>
-          <button
-            type="submit"
-            class="px-5 py-2.5 bg-cobalt text-paper font-mono text-[11px] font-bold uppercase tracking-[0.12em] cursor-pointer hover:opacity-95"
-          >
-            + Add Audit Row
-          </button>
+        <div class="form-actions">
+          <button type="button" id="btn-copy-prompt" class="btn-secondary">Copy Prompt</button>
+          <button type="submit" class="btn-primary">+ Add Audit Row</button>
         </div>
       </form>
     </section>
 
-    <!-- 02 RESULTS MATRIX -->
-    <section id="step-2" class="space-y-5 scroll-mt-20">
-      <div class="flex flex-wrap items-center justify-between gap-3">
-        <div class="flex items-center gap-3">
-          <span class="bg-cobalt text-paper font-mono text-[11px] font-bold px-2 py-1">02</span>
-          <h2 class="text-xl sm:text-2xl font-black uppercase tracking-tight">Results &amp; Engine Matrix</h2>
+    <section id="step-2" class="block">
+      <div class="section-head">
+        <div class="section-title">
+          <span class="step-badge mono">02</span>
+          <h2>Results &amp; Engine Matrix</h2>
         </div>
-        <span class="font-mono text-[10px] uppercase tracking-[0.14em] opacity-70">Click any row to inspect 5-engine breakdown</span>
+        <span class="section-meta mono">Click any row to inspect 5-engine breakdown</span>
       </div>
 
-      <!-- Filters -->
-      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 no-print">
-        <div class="flex flex-wrap items-center gap-1" id="engine-tabs">
-          <button data-engine="all" class="px-3 py-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.12em] bg-cobalt text-paper cursor-pointer">All Engines</button>
-          <button data-engine="claude" class="px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.12em] hair-box bg-paper cursor-pointer">Claude</button>
-          <button data-engine="chatgpt" class="px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.12em] hair-box bg-paper cursor-pointer">ChatGPT</button>
-          <button data-engine="gemini" class="px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.12em] hair-box bg-paper cursor-pointer">Gemini</button>
-          <button data-engine="perplexity" class="px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.12em] hair-box bg-paper cursor-pointer">Perplexity</button>
-          <button data-engine="copilot" class="px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.12em] hair-box bg-paper cursor-pointer">Copilot</button>
+      <div class="toolbar no-print">
+        <div id="engine-tabs" class="tabs">
+          <button type="button" data-engine="all" class="tab-btn active">All Engines</button>
+          <button type="button" data-engine="claude" class="tab-btn">Claude</button>
+          <button type="button" data-engine="chatgpt" class="tab-btn">ChatGPT</button>
+          <button type="button" data-engine="gemini" class="tab-btn">Gemini</button>
+          <button type="button" data-engine="perplexity" class="tab-btn">Perplexity</button>
+          <button type="button" data-engine="copilot" class="tab-btn">Copilot</button>
         </div>
 
-        <div class="flex flex-wrap items-center gap-2">
-          <input
-            id="search-input"
-            type="text"
-            placeholder="Search prompt or source..."
-            class="px-3 py-1.5 hair-box bg-paper font-mono text-xs w-56 focus:outline-none"
-          />
-          <select
-            id="intent-filter"
-            class="px-3 py-1.5 hair-box bg-paper font-mono text-[10px] uppercase focus:outline-none"
-          >
+        <div class="filters-right">
+          <input id="search-input" type="text" class="mono" placeholder="Search prompt or source..." />
+          <select id="intent-filter" class="mono">
             <option value="ALL">All Intents</option>
             <option value="LOCAL / CATEGORY">LOCAL / CATEGORY</option>
             <option value="COMPARISON">COMPARISON</option>
@@ -214,99 +615,91 @@
         </div>
       </div>
 
-      <!-- Table -->
-      <div class="hair-box bg-paper overflow-x-auto">
-        <table class="w-full text-left border-collapse">
+      <div class="table-wrap">
+        <table>
           <thead>
-            <tr class="bg-cobalt text-paper font-mono text-[10px] uppercase tracking-[0.12em]">
-              <th class="py-3 px-4 w-24">ID</th>
-              <th class="py-3 px-4">Prompt</th>
-              <th class="py-3 px-4 w-40">Intent</th>
-              <th class="py-3 px-4 w-28">Status</th>
-              <th class="py-3 px-4 w-48">Citation Source</th>
-              <th class="py-3 px-4 w-24 text-right">Score</th>
-              <th class="py-3 px-4 w-12 text-center no-print">+</th>
+            <tr>
+              <th style="width:96px">ID</th>
+              <th>Prompt</th>
+              <th style="width:170px">Intent</th>
+              <th style="width:110px">Status</th>
+              <th style="width:210px">Citation Source</th>
+              <th style="width:96px" class="text-right">Score</th>
+              <th style="width:52px" class="text-center no-print">+</th>
             </tr>
           </thead>
-          <tbody id="matrix-body" class="text-sm"></tbody>
+          <tbody id="matrix-body"></tbody>
         </table>
 
-        <div id="empty-state" class="p-10 text-center space-y-2">
-          <p class="font-mono text-xs uppercase tracking-[0.12em] opacity-80">
+        <div id="empty-state" class="empty-state">
+          <div class="mono" style="font-size:12px;text-transform:uppercase;letter-spacing:0.12em;opacity:0.8;margin-bottom:6px;">
             No audit rows logged yet.
-          </p>
-          <p class="text-sm opacity-75">
+          </div>
+          <div style="font-size:14px;opacity:0.75;">
             To see the results, first do step 1.
-          </p>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- 03 ANALYSIS & EXPORT -->
-    <section id="step-3" class="space-y-5 scroll-mt-20">
-      <div class="flex flex-wrap items-center justify-between gap-3">
-        <div class="flex items-center gap-3">
-          <span class="bg-cobalt text-paper font-mono text-[11px] font-bold px-2 py-1">03</span>
-          <h2 class="text-xl sm:text-2xl font-black uppercase tracking-tight">Analysis &amp; Export</h2>
+    <section id="step-3" class="block">
+      <div class="section-head">
+        <div class="section-title">
+          <span class="step-badge mono">03</span>
+          <h2>Analysis &amp; Export</h2>
         </div>
-        <span class="font-mono text-[10px] uppercase tracking-[0.14em] opacity-70">Synthesized from active matrix rows</span>
+        <span class="section-meta mono">Synthesized from active matrix rows</span>
       </div>
 
-      <div class="hair-box grid grid-cols-1 lg:grid-cols-12">
-        <!-- Left Column -->
-        <div class="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between gap-6 border-b lg:border-b-0 lg:border-r border-[rgba(42,56,142,0.25)]">
-          <div class="space-y-3">
-            <div class="font-mono text-[10px] font-bold uppercase tracking-[0.14em] opacity-75">Executive Readout</div>
-            <p id="analysis-summary" class="text-base sm:text-lg leading-relaxed font-medium">
+      <div class="analysis-grid">
+        <div class="analysis-left">
+          <div>
+            <div class="mono" style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.14em;opacity:0.75;margin-bottom:10px;">
+              Executive Readout
+            </div>
+            <p id="analysis-summary" style="margin:0;font-size:18px;line-height:1.5;font-weight:500;">
               To see the results, first do step 1.
             </p>
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 hair-t">
-            <div class="hair-box p-4 bg-paper">
-              <div class="font-mono text-[10px] uppercase tracking-[0.12em] opacity-70">Strongest Engine</div>
-              <div id="analysis-best-engine" class="font-mono text-sm font-bold mt-1">&mdash;</div>
+          <div class="mini-cards">
+            <div class="mini-card">
+              <div class="mono" style="font-size:10px;text-transform:uppercase;letter-spacing:0.12em;opacity:0.7;">Strongest Engine</div>
+              <div id="analysis-best-engine" class="mono" style="font-size:14px;font-weight:700;margin-top:4px;">&mdash;</div>
             </div>
-            <div class="hair-box p-4 bg-paper">
-              <div class="font-mono text-[10px] uppercase tracking-[0.12em] opacity-70">Biggest Gap</div>
-              <div id="analysis-worst-engine" class="font-mono text-sm font-bold text-vermilion mt-1">&mdash;</div>
+            <div class="mini-card">
+              <div class="mono" style="font-size:10px;text-transform:uppercase;letter-spacing:0.12em;opacity:0.7;">Biggest Gap</div>
+              <div id="analysis-worst-engine" class="mono text-vermilion" style="font-size:14px;font-weight:700;margin-top:4px;">&mdash;</div>
             </div>
           </div>
         </div>
 
-        <!-- Right Column -->
-        <div class="lg:col-span-5 p-6 sm:p-8 bg-row-alt flex flex-col justify-between gap-6">
-          <div class="space-y-3 font-mono text-[11px]">
-            <div class="text-[10px] font-bold uppercase tracking-[0.14em] opacity-75">Rubric Key</div>
-            <div class="flex items-center justify-between hair-b pb-2">
-              <span class="font-bold">YES</span>
-              <span class="opacity-80">4.0 &ndash; 5.0 &middot; Cited &amp; accurate</span>
+        <div class="analysis-right">
+          <div class="mono">
+            <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.14em;opacity:0.75;margin-bottom:12px;">
+              Rubric Key
             </div>
-            <div class="flex items-center justify-between hair-b pb-2">
-              <span class="font-bold text-ochre">PARTIAL</span>
-              <span class="opacity-80">2.0 &ndash; 3.9 &middot; Incomplete / secondary</span>
+            <div class="rubric-row">
+              <strong>YES</strong>
+              <span style="opacity:0.8">4.0 &ndash; 5.0 &middot; Cited &amp; accurate</span>
             </div>
-            <div class="flex items-center justify-between">
-              <span class="font-bold text-vermilion">NO</span>
-              <span class="opacity-80">0.0 &ndash; 1.9 &middot; Omitted / gap</span>
+            <div class="rubric-row">
+              <strong class="text-ochre">PARTIAL</strong>
+              <span style="opacity:0.8">2.0 &ndash; 3.9 &middot; Incomplete / secondary</span>
+            </div>
+            <div class="rubric-row">
+              <strong class="text-vermilion">NO</strong>
+              <span style="opacity:0.8">0.0 &ndash; 1.9 &middot; Omitted / gap</span>
             </div>
           </div>
 
-          <div class="space-y-2.5 no-print">
-            <div class="grid grid-cols-3 gap-2">
-              <button id="btn-export-csv" type="button" class="py-2.5 bg-cobalt text-paper font-mono text-[10px] font-bold uppercase tracking-[0.1em] cursor-pointer">
-                Export CSV
-              </button>
-              <button id="btn-export-json" type="button" class="py-2.5 hair-box bg-paper font-mono text-[10px] font-bold uppercase tracking-[0.1em] cursor-pointer">
-                Export JSON
-              </button>
-              <button id="btn-export-pdf" type="button" class="py-2.5 hair-box bg-paper font-mono text-[10px] font-bold uppercase tracking-[0.1em] cursor-pointer">
-                Print PDF
-              </button>
+          <div class="no-print">
+            <div class="export-row">
+              <button id="btn-export-csv" type="button" class="btn-primary">Export CSV</button>
+              <button id="btn-export-json" type="button" class="btn-secondary">Export JSON</button>
+              <button id="btn-export-pdf" type="button" class="btn-secondary">Print PDF</button>
             </div>
-            <button id="btn-clear-all" type="button" class="w-full py-2 hair-box bg-paper font-mono text-[10px] uppercase tracking-[0.12em] opacity-80 hover:opacity-100 cursor-pointer">
-              Clear All Saved Audits
-            </button>
+            <button id="btn-clear-all" type="button" class="full-btn">Clear All Saved Audits</button>
           </div>
         </div>
       </div>
@@ -345,23 +738,15 @@
     function buildEngineInputs() {
       const grid = document.getElementById('engine-inputs-grid');
       grid.innerHTML = ENGINES.map((eng) => `
-        <div class="hair-box p-3 bg-paper space-y-2">
-          <div class="font-mono text-[10px] font-bold uppercase tracking-[0.12em]">${eng}</div>
-          <div class="flex items-center gap-2">
-            <select id="eng-status-${eng}" class="w-full px-2 py-1 hair-box bg-paper font-mono text-[10px] uppercase">
+        <div class="engine-box">
+          <div class="engine-name mono">${eng}</div>
+          <div class="engine-controls">
+            <select id="eng-status-${eng}" class="mono">
               <option value="YES">YES</option>
               <option value="PARTIAL">PARTIAL</option>
               <option value="NO">NO</option>
             </select>
-            <input
-              id="eng-score-${eng}"
-              type="number"
-              min="0"
-              max="5"
-              step="0.1"
-              value="4.0"
-              class="w-16 px-2 py-1 hair-box bg-paper font-mono text-[11px] text-right"
-            />
+            <input id="eng-score-${eng}" type="number" min="0" max="5" step="0.1" value="4.0" class="mono" />
           </div>
         </div>
       `).join('');
@@ -376,25 +761,17 @@
     function getRowView(row) {
       if (state.engineFilter !== 'all') {
         const e = row.engines[state.engineFilter];
-        return {
-          status: e.status,
-          score: Number(e.score)
-        };
+        return { status: e.status, score: Number(e.score) };
       }
       const vals = ENGINES.map((k) => Number(row.engines[k].score));
       const avg = vals.reduce((a, b) => a + b, 0) / vals.length;
-      return {
-        status: getStatusFromScore(avg),
-        score: avg
-      };
+      return { status: getStatusFromScore(avg), score: avg };
     }
 
     function getFilteredRows() {
       const q = state.search.trim().toLowerCase();
       return state.rows.filter((row) => {
-        if (state.intentFilter !== 'ALL' && row.intent !== state.intentFilter) {
-          return false;
-        }
+        if (state.intentFilter !== 'ALL' && row.intent !== state.intentFilter) return false;
         if (q) {
           const hay = `${row.id} ${row.prompt} ${row.source} ${row.intent}`.toLowerCase();
           if (!hay.includes(q)) return false;
@@ -404,9 +781,9 @@
     }
 
     function badgeClass(status) {
-      if (status === 'YES') return 'bg-cobalt text-paper';
-      if (status === 'PARTIAL') return 'hair-box text-ochre bg-paper';
-      return 'hair-box text-vermilion bg-paper';
+      if (status === 'YES') return 'badge-yes';
+      if (status === 'PARTIAL') return 'badge-partial';
+      return 'badge-no';
     }
 
     function renderAnalysis(rows) {
@@ -466,6 +843,15 @@
         `Across ${rows.length} audited prompt${rows.length === 1 ? '' : 's'}, weighted mention coverage is ${rate}% with a mean rubric score of ${meanScore.toFixed(2)}/5.0. Focus next on improving citations in ${worst.key.toUpperCase()}.`;
     }
 
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
     function renderMatrix(rows) {
       const tbody = document.getElementById('matrix-body');
       const empty = document.getElementById('empty-state');
@@ -480,62 +866,45 @@
       tbody.innerHTML = rows.map((row, idx) => {
         const view = getRowView(row);
         const expanded = state.expandedId === row.id;
-        const rowBg = expanded ? 'bg-row-active' : (idx % 2 ? 'bg-row-alt' : 'bg-paper');
+        const rowCls = expanded ? 'data-row active-row' : (idx % 2 ? 'data-row alt' : 'data-row');
 
         const drawer = expanded ? `
-          <tr class="bg-row-active">
-            <td colspan="7" class="p-4 sm:p-6 hair-b">
-              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+          <tr class="active-row">
+            <td colspan="7" style="padding:18px;border-bottom:1px solid var(--line);">
+              <div class="drawer-grid">
                 ${ENGINES.map((k) => {
                   const e = row.engines[k];
                   return `
-                    <div class="hair-box bg-paper p-3 space-y-1.5">
-                      <div class="flex items-center justify-between font-mono text-[10px] font-bold uppercase">
+                    <div class="drawer-card">
+                      <div class="mono" style="display:flex;justify-content:space-between;font-size:10px;font-weight:700;text-transform:uppercase;margin-bottom:6px;">
                         <span>${k}</span>
                         <span>${Number(e.score).toFixed(1)}</span>
                       </div>
-                      <span class="inline-block px-2 py-0.5 font-mono text-[10px] font-bold ${badgeClass(e.status)}">${e.status}</span>
+                      <span class="badge mono ${badgeClass(e.status)}">${e.status}</span>
                     </div>
                   `;
                 }).join('')}
               </div>
-              <div class="mt-4 flex justify-end no-print">
-                <button
-                  type="button"
-                  data-delete-id="${row.id}"
-                  class="px-3 py-1.5 hair-box bg-paper font-mono text-[10px] uppercase text-vermilion cursor-pointer"
-                >
-                  Delete Row
-                </button>
+              <div style="margin-top:12px;display:flex;justify-content:flex-end;" class="no-print">
+                <button type="button" data-delete-id="${row.id}" class="btn-secondary text-vermilion">Delete Row</button>
               </div>
             </td>
           </tr>
         ` : '';
 
         return `
-          <tr data-row-id="${row.id}" class="${rowBg} hair-b hover:bg-row-active cursor-pointer">
-            <td class="py-3.5 px-4 font-mono text-xs font-bold">${row.id}</td>
-            <td class="py-3.5 px-4 font-medium">${escapeHtml(row.prompt)}</td>
-            <td class="py-3.5 px-4 font-mono text-[10px] uppercase opacity-80">${escapeHtml(row.intent)}</td>
-            <td class="py-3.5 px-4">
-              <span class="inline-block px-2 py-0.5 font-mono text-[10px] font-bold ${badgeClass(view.status)}">${view.status}</span>
-            </td>
-            <td class="py-3.5 px-4 font-mono text-xs opacity-85">${escapeHtml(row.source || '—')}</td>
-            <td class="py-3.5 px-4 font-mono text-xs font-bold text-right">${view.score.toFixed(1)}</td>
-            <td class="py-3.5 px-4 font-mono text-xs text-center no-print">${expanded ? '−' : '+'}</td>
+          <tr data-row-id="${row.id}" class="${rowCls}">
+            <td class="mono" style="font-size:12px;font-weight:700;">${row.id}</td>
+            <td style="font-weight:500;">${escapeHtml(row.prompt)}</td>
+            <td class="mono" style="font-size:10px;text-transform:uppercase;opacity:0.8;">${escapeHtml(row.intent)}</td>
+            <td><span class="badge mono ${badgeClass(view.status)}">${view.status}</span></td>
+            <td class="mono" style="font-size:12px;opacity:0.85;">${escapeHtml(row.source || '—')}</td>
+            <td class="mono text-right" style="font-size:12px;font-weight:700;">${view.score.toFixed(1)}</td>
+            <td class="mono text-center no-print" style="font-size:12px;">${expanded ? '−' : '+'}</td>
           </tr>
           ${drawer}
         `;
       }).join('');
-    }
-
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
     }
 
     function render() {
@@ -556,7 +925,6 @@
       URL.revokeObjectURL(url);
     }
 
-    // Events
     document.getElementById('audit-form').addEventListener('submit', (e) => {
       e.preventDefault();
       const prompt = document.getElementById('input-prompt').value.trim();
@@ -575,14 +943,7 @@
         engines[k] = { status, score };
       });
 
-      const newRow = {
-        id: `AEO-${nextNum}`,
-        prompt,
-        intent,
-        source,
-        engines
-      };
-
+      const newRow = { id: `AEO-${nextNum}`, prompt, intent, source, engines };
       state.rows.push(newRow);
       state.expandedId = newRow.id;
       saveRows();
@@ -604,11 +965,8 @@
       const btn = e.target.closest('button[data-engine]');
       if (!btn) return;
       state.engineFilter = btn.dataset.engine;
-      document.querySelectorAll('#engine-tabs button').forEach((b) => {
-        const active = b.dataset.engine === state.engineFilter;
-        b.className = active
-          ? 'px-3 py-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.12em] bg-cobalt text-paper cursor-pointer'
-          : 'px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.12em] hair-box bg-paper cursor-pointer';
+      document.querySelectorAll('#engine-tabs .tab-btn').forEach((b) => {
+        b.classList.toggle('active', b.dataset.engine === state.engineFilter);
       });
       render();
     });
@@ -672,10 +1030,8 @@
       render();
     });
 
-    // Init
     buildEngineInputs();
     render();
   </script>
 </body>
 </html>
-  
