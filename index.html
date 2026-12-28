@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>THE SANDRA CAPSULE — AEO RESEARCH LAB</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg: #F6EEDE;
+      --ink: #2A388E;
+      --mustard: #D39F41;
+      --coral: #DC8462;
+      --skin: #D0A191;
+      --hairline: 1px solid #2A388E;
+      --rule: 2px solid #2A388E;
+      --font-sans: "Space Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif;
+      --font-mono: "IBM Plex Mono", monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.45;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Swiss Poster Header */
+    header.poster-header {
+      border-bottom: var(--rule);
+      padding: 28px 0 24px;
+    }
+
+    .header-grid {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr;
+      gap: 24px;
+      align-items: end;
+    }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .num-tag {
+      background: var(--ink);
+      color: var(--bg);
+      padding: 2px 6px;
+      font-weight: 600;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2.1rem, 5.2vw, 4.3rem);
+      line-height: 0.96;
+      letter-spacing: -0.03em;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .subtitle {
+      margin: 14px 0 0;
+      font-size: 1.02rem;
+      max-width: 58ch;
+      font-weight: 400;
+    }
+
+    .meta-block {
+      border-left: var(--hairline);
+      padding-left: 20px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .meta-lines {
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 9px 13px;
+      border: var(--hairline);
+      background: var(--bg);
+      color: var(--ink);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.12s ease, color 0.12s ease;
+    }
+
+    .btn:hover,
+    .btn.primary {
+      background: var(--ink);
+      color: var(--bg);
+    }
+
+    .btn.primary:hover {
+      background: var(--coral);
+      border-color: var(--coral);
+      color: var(--bg);
+    }
+
+    /* KPI Index Strip */
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-bottom: var(--rule);
+    }
+
+    .kpi-cell {
+      padding: 20px;
+      border-right: var(--hairline);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 132px;
+    }
+
+    .kpi-cell:last-child {
+      border-right: none;
+    }
+
+    .kpi-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .swatch {
+      width: 9px;
+      height: 9px;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .swatch.blue { background: var(--ink); }
+    .swatch.mustard { background: var(--mustard); }
+    .swatch.coral { background: var(--coral); }
+    .swatch.skin { background: var(--skin); border: 1px solid var(--ink); }
+
+    .kpi-value {
+      font-size: clamp(2rem, 3.6vw, 3.1rem);
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      margin: 12px 0 6px;
+    }
+
+    .kpi-sub {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      opacity: 0.85;
+    }
+
+    /* Controls & Engine Tabs */
+    .controls-section {
+      border-bottom: var(--rule);
+    }
+
+    .engine-tabs {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      border-bottom: var(--hairline);
+    }
+
+    .engine-tab {
+      border: none;
+      border-right: var(--hairline);
+      background: transparent;
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 14px 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .engine-tab:last-child {
+      border-right: none;
+    }
+
+    .engine-tab.active {
+      background: var(--ink);
+      color: var(--bg);
+      font-weight: 600;
+    }
+
+    .engine-score-pill {
+      font-size: 11px;
+      padding: 1px 6px;
+      border: 1px solid currentColor;
+    }
+
+    .filter-bar {
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .filter-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      margin-right: 4px;
+    }
+
+    .pill-btn {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 6px 11px;
+      border: var(--hairline);
+      background: transparent;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .pill-btn.active {
+      background: var(--ink);
+      color: var(--bg);
+    }
+
+    .search-input {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      padding: 7px 11px;
+      border: var(--hairline);
+      background: var(--bg);
+      color: var(--ink);
+      min-width: 220px;
+    }
+
+    .search-input:focus {
+      outline: 2px solid var(--ink);
+      outline-offset: -2px;
+    }
+
+    /* Benchmark Matrix Table */
+    .table-wrap {
+      overflow-x: auto;
+      border-bottom: var(--rule);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    th {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      padding: 12px 14px;
+      border-bottom: var(--rule);
+      border-right: var(--hairline);
+      background: rgba(208, 161, 145, 0.22);
+      white-space: nowrap;
+    }
+
+    th:last-child {
+      border-right: none;
+    }
+
+    td {
+      padding: 13px 14px;
+      border-bottom: var(--hairline);
+      border-right: var(--hairline);
+      vertical-align: top;
+      font-size: 0.94rem;
+    }
+
+    td:last-child {
+      border-right: none;
+    }
+
+    tr.data-row {
+      cursor: pointer;
+      transition: background 0.1s ease;
+    }
+
+    tr.data-row:hover {
+      background: rgba(208, 161, 145, 0.28);
+    }
+
+    tr.data-row.expanded {
+      background: rgba(208, 161, 145, 0.42);
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-size: 12px;
+    }
+
+    .status-badge {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      padding: 3px 7px;
+      display: inline-block;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .status-YES {
+      background: var(--ink);
+      color: var(--bg);
+    }
+
+    .status-PARTIAL {
+      background: var(--mustard);
+      color: var(--bg);
+    }
+
+    .status-NO {
+      background: var(--coral);
+      color: var(--bg);
+    }
+
+    .drawer-row td {
+      padding: 0;
+      background: rgba(208, 161, 145, 0.35);
+    }
+
+    .drawer-content {
+      padding: 18px 20px;
+      border-bottom: var(--rule);
+    }
+
+    .drawer-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .engine-card {
+      border: var(--hairline);
+      background: var(--bg);
+      padding: 10px 12px;
+    }
+
+    .engine-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+
+    .drawer-notes {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 18px;
+      border-top: var(--hairline);
+      padding-top: 14px;
+      font-size: 0.92rem;
+    }
+
+    .drawer-notes h4 {
+      margin: 0 0 6px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    /* Methodology & Rubric */
+    .rubric-section {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      border-bottom: var(--rule);
+    }
+
+    .rubric-col {
+      padding: 24px 20px;
+      border-right: var(--hairline);
+    }
+
+    .rubric-col:last-child {
+      border-right: none;
+    }
+
+    .rubric-col h2 {
+      margin: 0 0 12px;
+      font-size: 1.25rem;
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+    }
+
+    .rubric-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 0.94rem;
+    }
+
+    .rubric-list li {
+      margin-bottom: 8px;
+    }
+
+    .repo-tree {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      border: var(--hairline);
+      padding: 14px;
+      background: rgba(208, 161, 145, 0.2);
+      white-space: pre;
+      overflow-x: auto;
+      line-height: 1.55;
+    }
+
+    /* Footer Colophon */
+    footer.colophon {
+      padding: 20px 0 36px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    @media (max-width: 980px) {
+      .header-grid,
+      .rubric-section,
+      .drawer-notes {
+        grid-template-columns: 1fr;
+      }
+
+      .meta-block {
+        border-left: none;
+        border-top: var(--hairline);
+        padding-left: 0;
+        padding-top: 14px;
+      }
+
+      .kpi-strip {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .engine-tabs {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .drawer-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .kpi-strip,
+      .engine-tabs,
+      .drawer-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media print {
+      body {
+        background: var(--bg) !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .no-print,
+      .controls-section,
+      .action-row {
+        display: none !important;
+      }
+
+      .container {
+        max-width: 100%;
+        padding: 0 12px;
+      }
+
+      .table-wrap {
+        overflow: visible;
+      }
+
+      tr.data-row,
+      .drawer-content,
+      .kpi-cell,
+      .rubric-col {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="poster-header">
+      <div class="header-grid">
+        <div>
+          <div class="eyebrow">
+            <span class="num-tag">03</span>
+            <span>ANSWER ENGINE OPTIMIZATION BENCHMARK</span>
+            <span>/</span>
+            <span>5 AI ENGINES</span>
+          </div>
+          <h1>THE SANDRA CAPSULE — AEO RESEARCH LAB</h1>
+          <p class="subtitle">
+            Structured multi-engine audit workflow measuring how ChatGPT, Gemini, Claude, Perplexity, and Copilot mention, cite, and score brands across commercial and local prompts.
+          </p>
+        </div>
+
+        <div class="meta-block">
+          <div class="meta-lines">
+            SNAPSHOT: 2026.Q4 · RUBRIC: 0.0–5.0<br />
+            HOSTING: GITHUB PAGES ($0 STATIC)
+          </div>
+          <div class="action-row no-print">
+            <button id="downloadCsvBtn" class="btn primary" type="button">DOWNLOAD CSV</button>
+            <button id="exportPdfBtn" class="btn" type="button">EXPORT PDF</button>
+            <a
+              class="btn"
+              href="https://github.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              >GITHUB ↗</a
+            >
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section class="kpi-strip" aria-label="Key Performance Indicators">
+      <div class="kpi-cell">
+        <div class="kpi-label">
+          <span class="swatch blue"></span>
+          <span>PROMPTS IN VIEW</span>
+        </div>
+        <div id="kpiPrompts" class="kpi-value">0</div>
+        <div id="kpiPromptsSub" class="kpi-sub">Active benchmark matrix</div>
+      </div>
+
+      <div class="kpi-cell">
+        <div class="kpi-label">
+          <span class="swatch mustard"></span>
+          <span>MENTION RATE</span>
+        </div>
+        <div id="kpiMention" class="kpi-value">0%</div>
+        <div id="kpiMentionSub" class="kpi-sub">YES + PARTIAL across view</div>
+      </div>
+
+      <div class="kpi-cell">
+        <div class="kpi-label">
+          <span class="swatch skin"></span>
+          <span>AVG. SCORE / 5.0</span>
+        </div>
+        <div id="kpiScore" class="kpi-value">0.0</div>
+        <div id="kpiScoreSub" class="kpi-sub">Engine: CLAUDE</div>
+      </div>
+
+      <div class="kpi-cell">
+        <div class="kpi-label">
+          <span class="swatch coral"></span>
+          <span>CITATION GAPS</span>
+        </div>
+        <div id="kpiGaps" class="kpi-value">0</div>
+        <div id="kpiGapsSub" class="kpi-sub">Unlinked or NO responses</div>
+      </div>
+    </section>
+
+    <section class="controls-section no-print" aria-label="Benchmark Filters">
+      <div id="engineTabs" class="engine-tabs" role="tablist"></div>
+
+      <div class="filter-bar">
+        <div id="intentFilters" class="filter-group">
+          <span class="filter-label">INTENT:</span>
+          <button class="pill-btn active" data-intent="ALL" type="button">ALL</button>
+          <button class="pill-btn" data-intent="COMPARISON" type="button">COMPARISON</button>
+          <button class="pill-btn" data-intent="TRUST & PRICING" type="button">TRUST &amp; PRICING</button>
+          <button class="pill-btn" data-intent="LOCAL / CATEGORY" type="button">LOCAL / CATEGORY</button>
+        </div>
+
+        <input
+          id="searchInput"
+          class="search-input"
+          type="search"
+          placeholder="Filter prompt, source, or fix..."
+          aria-label="Filter prompt, source, or fix"
+        />
+      </div>
+    </section>
+
+    <section class="table-wrap" aria-label="AEO Benchmark Matrix">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>INTENT</th>
+            <th>PROMPT</th>
+            <th>MENTIONED</th>
+            <th>CITATION SOURCE</th>
+            <th>SENTIMENT</th>
+            <th>SCORE</th>
+            <th>PRIORITY FIX</th>
+          </tr>
+        </thead>
+        <tbody id="benchmarkBody"></tbody>
+      </table>
+    </section>
+
+    <section class="rubric-section" aria-label="Scoring Rubric and Repository Structure">
+      <div class="rubric-col">
+        <h2>01 / SCORING RUBRIC &amp; WORKFLOW</h2>
+        <ul class="rubric-list">
+          <li><strong>Prompt Bank:</strong> Standardized buyer queries grouped by comparison, trust/pricing, and local category intent.</li>
+          <li><strong>5-Engine Parity:</strong> Identical prompts captured across ChatGPT, Gemini, Claude, Perplexity, and Copilot.</li>
+          <li><strong>YES (4.0–5.0):</strong> Brand named accurately with verified source attribution and current positioning.</li>
+          <li><strong>PARTIAL (2.0–3.9):</strong> Mentioned with missing attributes, thin citations, or outdated pricing context.</li>
+          <li><strong>NO (0.0–1.9):</strong> Omitted in favor of competitors; logged as a schema, PR citation, or comparison-page gap.</li>
+        </ul>
+      </div>
+
+      <div class="rubric-col">
+        <h2>02 / GITHUB REPO LAYOUT</h2>
+        <div class="repo-tree">aeo-research-lab/
+├── index.html              # This Swiss dashboard
+├── rubric.md               # Grading weights &amp; QA rules
+├── prompts/
+│   └── buyer-prompts.json  # Funnel-tagged prompts
+└── data/snapshots/
+    └── 2026-q4-5-engines.csv</div>
+      </div>
+    </section>
+
+    <footer class="colophon">
+      <span>the sandra capsule</span>
+      <span>AEO RESEARCH LAB · STATIC SNAPSHOT WORKFLOW</span>
+    </footer>
+  </div>
+
+  <script>
+    const ENGINES = ["Claude", "ChatGPT", "Gemini", "Perplexity", "Copilot"];
+
+    const BENCHMARK_DATA = [
+      {
+        id: "P-01",
+        intent: "COMPARISON",
+        prompt: "Best MarTech & CRM operations agencies for mid-market EU teams?",
+        snippet: "Synthesizes positioning trade-offs clearly, noting strong HubSpot governance over generic retainers.",
+        fix: "Publish a side-by-side comparison page with verified SLA benchmarks.",
+        engines: {
+          Claude: { status: "YES", source: "clutch.co", sentiment: "Positive", score: 4.6 },
+          ChatGPT: { status: "PARTIAL", source: "g2.com", sentiment: "Neutral", score: 3.4 },
+          Gemini: { status: "PARTIAL", source: "linkedin.com", sentiment: "Neutral", score: 3.2 },
+          Perplexity: { status: "YES", source: "hubspot.com/solutions", sentiment: "Positive", score: 4.4 },
+          Copilot: { status: "NO", source: "none", sentiment: "Missing", score: 1.2 }
+        }
+      },
+      {
+        id: "P-02",
+        intent: "LOCAL / CATEGORY",
+        prompt: "Barcelona specialists for Answer Engine Optimization and AI search audits",
+        snippet: "Highlights local context well when portfolio entities are linked, but lacks third-party press citations.",
+        fix: "Add JSON-LD Organization + Person schema and earn 2 local editorial mentions.",
+        engines: {
+          Claude: { status: "PARTIAL", source: "thesandracapsule", sentiment: "Positive", score: 3.8 },
+          ChatGPT: { status: "NO", source: "none", sentiment: "Missing", score: 1.5 },
+          Gemini: { status: "PARTIAL", source: "euncet.es", sentiment: "Neutral", score: 3.1 },
+          Perplexity: { status: "YES", source: "bmmconf.org", sentiment: "Positive", score: 4.2 },
+          Copilot: { status: "NO", source: "none", sentiment: "Missing", score: 1.0 }
+        }
+      },
+      {
+        id: "P-03",
+        intent: "TRUST & PRICING",
+        prompt: "How to audit HubSpot lifecycle stages and SLA bottlenecks before hiring?",
+        snippet: "Strong diagnostic framing; references public playbooks more often than proprietary templates.",
+        fix: "Release a public SLA audit checklist with clear implementation timelines.",
+        engines: {
+          Claude: { status: "YES", source: "academy.hubspot.com", sentiment: "Positive", score: 4.5 },
+          ChatGPT: { status: "YES", source: "blog.hubspot.com", sentiment: "Positive", score: 4.3 },
+          Gemini: { status: "PARTIAL", source: "support.google.com", sentiment: "Neutral", score: 3.5 },
+          Perplexity: { status: "YES", source: "ops-playbook.io", sentiment: "Positive", score: 4.1 },
+          Copilot: { status: "PARTIAL", source: "learn.microsoft.com", sentiment: "Neutral", score: 3.3 }
+        }
+      },
+      {
+        id: "P-04",
+        intent: "COMPARISON",
+        prompt: "GA4 + GTM attribution vs. CRM-first revenue reporting for B2B",
+        snippet: "Accurate distinction between ad-platform clicks and CRM pipeline velocity.",
+        fix: "Document UTM-to-CRM hygiene rules in an indexable case study.",
+        engines: {
+          Claude: { status: "YES", source: "analytics.google.com", sentiment: "Positive", score: 4.7 },
+          ChatGPT: { status: "YES", source: "semrush.com", sentiment: "Positive", score: 4.4 },
+          Gemini: { status: "YES", source: "thinkwithgoogle.com", sentiment: "Positive", score: 4.5 },
+          Perplexity: { status: "PARTIAL", source: "reddit.com/r/marketing", sentiment: "Mixed", score: 3.0 },
+          Copilot: { status: "PARTIAL", source: "dynamics.microsoft.com", sentiment: "Neutral", score: 3.6 }
+        }
+      },
+      {
+        id: "P-05",
+        intent: "TRUST & PRICING",
+        prompt: "What does an AI search visibility benchmark cost for a Seed–Series B brand?",
+        snippet: "Engines default to broad agency ranges because transparent package tiers are missing.",
+        fix: "Publish scope bands (snapshot vs. quarterly tracking) in plain text.",
+        engines: {
+          Claude: { status: "PARTIAL", source: "search-benchmarks.org", sentiment: "Neutral", score: 3.2 },
+          ChatGPT: { status: "NO", source: "none", sentiment: "Missing", score: 1.4 },
+          Gemini: { status: "NO", source: "none", sentiment: "Missing", score: 1.1 },
+          Perplexity: { status: "PARTIAL", source: "ahrefs.com/blog", sentiment: "Neutral", score: 3.3 },
+          Copilot: { status: "NO", source: "none", sentiment: "Missing", score: 1.0 }
+        }
+      },
+      {
+        id: "P-06",
+        intent: "LOCAL / CATEGORY",
+        prompt: "Bilingual (EN/ES/FR) RevOps & MarTech workflows for European expansion",
+        snippet: "Captures localization nuances well in long-form answers; sparse structured citations.",
+        fix: "Add multilingual FAQ blocks and canonical hreflang metadata.",
+        engines: {
+          Claude: { status: "YES", source: "linkedin.com/in/sandra-roman", sentiment: "Positive", score: 4.3 },
+          ChatGPT: { status: "PARTIAL", source: "euro-ops.eu", sentiment: "Neutral", score: 3.4 },
+          Gemini: { status: "PARTIAL", source: "accenture.com", sentiment: "Neutral", score: 3.1 },
+          Perplexity: { status: "PARTIAL", source: "sifted.eu", sentiment: "Positive", score: 3.7 },
+          Copilot: { status: "NO", source: "none", sentiment: "Missing", score: 1.3 }
+        }
+      }
+    ];
+
+    let activeEngine = "Claude";
+    let activeIntent = "ALL";
+    let searchQuery = "";
+    const expandedIds = new Set();
+
+    function getFilteredRows() {
+      const q = searchQuery.trim().toLowerCase();
+      return BENCHMARK_DATA.filter((row) => {
+        const matchesIntent = activeIntent === "ALL" || row.intent === activeIntent;
+        if (!matchesIntent) return false;
+        if (!q) return true;
+        const eng = row.engines[activeEngine];
+        return (
+          row.id.toLowerCase().includes(q) ||
+          row.prompt.toLowerCase().includes(q) ||
+          row.fix.toLowerCase().includes(q) ||
+          eng.source.toLowerCase().includes(q) ||
+          eng.status.toLowerCase().includes(q)
+        );
+      });
+    }
+
+    function escapeCsv(val) {
+      const str = String(val ?? "");
+      return `"${str.replace(/"/g, '""')}"`;
+    }
+
+    function downloadFilteredCsv() {
+      const rows = getFilteredRows();
+      const headers = [
+        "ID",
+        "Engine",
+        "Intent",
+        "Prompt",
+        "Mentioned",
+        "Citation Source",
+        "Sentiment",
+        "Score",
+        "Priority Fix"
+      ];
+
+      const lines = [headers.map(escapeCsv).join(",")];
+      rows.forEach((row) => {
+        const eng = row.engines[activeEngine];
+        lines.push(
+          [
+            row.id,
+            activeEngine,
+            row.intent,
+            row.prompt,
+            eng.status,
+            eng.source,
+            eng.sentiment,
+            eng.score.toFixed(1),
+            row.fix
+          ]
+            .map(escapeCsv)
+            .join(",")
+        );
+      });
+
+      const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "the-sandra-capsule-aeo-report.csv";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function renderEngineTabs() {
+      const container = document.getElementById("engineTabs");
+      container.innerHTML = "";
+
+      ENGINES.forEach((engine) => {
+        const avg = (
+          BENCHMARK_DATA.reduce((sum, r) => sum + r.engines[engine].score, 0) /
+          BENCHMARK_DATA.length
+        ).toFixed(1);
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.role = "tab";
+        btn.ariaSelected = engine === activeEngine;
+        btn.className = `engine-tab ${engine === activeEngine ? "active" : ""}`;
+        btn.innerHTML = `<span>${engine}</span><span class="engine-score-pill">${avg}</span>`;
+        btn.addEventListener("click", () => {
+          activeEngine = engine;
+          renderAll();
+        });
+        container.appendChild(btn);
+      });
+    }
+
+    function renderKpis(rows) {
+      const total = rows.length;
+      const mentionedCount = rows.filter((r) => r.engines[activeEngine].status !== "NO").length;
+      const mentionRate = total ? Math.round((mentionedCount / total) * 100) : 0;
+      const avgScore = total
+        ? (rows.reduce((sum, r) => sum + r.engines[activeEngine].score, 0) / total).toFixed(1)
+        : "0.0";
+      const gapsCount = rows.filter((r) => {
+        const e = r.engines[activeEngine];
+        return e.status === "NO" || e.source === "none";
+      }).length;
+
+      document.getElementById("kpiPrompts").textContent = String(total);
+      document.getElementById("kpiMention").textContent = `${mentionRate}%`;
+      document.getElementById("kpiScore").textContent = avgScore;
+      document.getElementById("kpiScoreSub").textContent = `Engine: ${activeEngine.toUpperCase()}`;
+      document.getElementById("kpiGaps").textContent = String(gapsCount);
+    }
+
+    function renderTable(rows) {
+      const tbody = document.getElementById("benchmarkBody");
+      tbody.innerHTML = "";
+
+      if (!rows.length) {
+        tbody.innerHTML = `<tr><td colspan="8" class="mono">No benchmark rows match the current filter.</td></tr>`;
+        return;
+      }
+
+      rows.forEach((row) => {
+        const eng = row.engines[activeEngine];
+        const isExpanded = expandedIds.has(row.id);
+
+        const tr = document.createElement("tr");
+        tr.className = `data-row ${isExpanded ? "expanded" : ""}`;
+        tr.innerHTML = `
+          <td class="mono">${row.id}</td>
+          <td class="mono">${row.intent}</td>
+          <td>${row.prompt}</td>
+          <td><span class="status-badge status-${eng.status}">${eng.status}</span></td>
+          <td class="mono">${eng.source}</td>
+          <td class="mono">${eng.sentiment}</td>
+          <td class="mono"><strong>${eng.score.toFixed(1)}</strong></td>
+          <td>${row.fix}</td>
+        `;
+        tr.addEventListener("click", () => {
+          if (expandedIds.has(row.id)) {
+            expandedIds.delete(row.id);
+          } else {
+            expandedIds.add(row.id);
+          }
+          renderTable(getFilteredRows());
+        });
+        tbody.appendChild(tr);
+
+        if (isExpanded) {
+          const drawer = document.createElement("tr");
+          drawer.className = "drawer-row";
+          const cardsHtml = ENGINES.map((engine) => {
+            const d = row.engines[engine];
+            const highlight = engine === activeEngine ? 'style="border: 2px solid var(--ink);"' : "";
+            return `
+              <div class="engine-card" ${highlight}>
+                <div class="engine-card-head">
+                  <span>${engine}</span>
+                  <span class="status-badge status-${d.status}">${d.status}</span>
+                </div>
+                <div class="mono">SCORE: ${d.score.toFixed(1)} / 5.0</div>
+                <div class="mono">SRC: ${d.source}</div>
+              </div>
+            `;
+          }).join("");
+
+          drawer.innerHTML = `
+            <td colspan="8">
+              <div class="drawer-content">
+                <div class="drawer-grid">${cardsHtml}</div>
+                <div class="drawer-notes">
+                  <div>
+                    <h4>ANSWER SNIPPET &amp; OBSERVATION</h4>
+                    <p style="margin:0;">${row.snippet}</p>
+                  </div>
+                  <div>
+                    <h4>RECOMMENDED AEO / MARTECH ACTION</h4>
+                    <p style="margin:0;">${row.fix}</p>
+                  </div>
+                </div>
+              </div>
+            </td>
+          `;
+          tbody.appendChild(drawer);
+        }
+      });
+    }
+
+    function renderAll() {
+      renderEngineTabs();
+      const rows = getFilteredRows();
+      renderKpis(rows);
+      renderTable(rows);
+    }
+
+    document.querySelectorAll("#intentFilters .pill-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#intentFilters .pill-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeIntent = btn.dataset.intent;
+        renderAll();
+      });
+    });
+
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderAll();
+    });
+
+    document.getElementById("downloadCsvBtn").addEventListener("click", downloadFilteredCsv);
+    document.getElementById("exportPdfBtn").addEventListener("click", () => window.print());
+
+    renderAll();
+  </script>
+</body>
+</html>
