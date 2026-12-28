@@ -56,4 +56,626 @@
         <span class="inline-block w-2.5 h-2.5 bg-cobalt"></span>
         <span>Sandra Capsule &middot; AEO Research Lab</span>
       </div>
-      <nav
+      <nav class="flex items-center font-mono text-[10px] uppercase tracking-[0.12em]">
+        <a href="#step-1" class="px-3 py-1.5 hair-box bg-paper hover:bg-row-active">01 Steps</a>
+        <a href="#step-2" class="px-3 py-1.5 hair-box -ml-px bg-paper hover:bg-row-active">02 Results</a>
+        <a href="#step-3" class="px-3 py-1.5 hair-box -ml-px bg-paper hover:bg-row-active">03 Analysis</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-12">
+    <!-- Hero -->
+    <section class="hair-b pb-8 flex flex-col md:flex-row md:items-end md:justify-between gap-6">
+      <div class="space-y-3 max-w-2xl">
+        <div class="font-mono text-[11px] uppercase tracking-[0.16em] opacity-75">
+          Manual Snapshot Protocol &middot; 5 Answer Engines
+        </div>
+        <h1 class="text-3xl sm:text-5xl font-black tracking-tight uppercase leading-none">
+          The Sandra Capsule<br />AEO Research Lab
+        </h1>
+        <p class="text-sm sm:text-base opacity-85 max-w-xl">
+          Run a prompt across Claude, ChatGPT, Gemini, Perplexity, and Copilot, log what each engine cites, and export your audit summary.
+        </p>
+      </div>
+      <div class="grid grid-cols-3 gap-0 font-mono text-center hair-box bg-paper shrink-0">
+        <div class="px-4 py-3 border-r border-[rgba(42,56,142,0.25)]">
+          <div class="text-[10px] uppercase tracking-[0.12em] opacity-70">Audits</div>
+          <div id="kpi-count" class="text-xl font-bold mt-0.5">0</div>
+        </div>
+        <div class="px-4 py-3 border-r border-[rgba(42,56,142,0.25)]">
+          <div class="text-[10px] uppercase tracking-[0.12em] opacity-70">Coverage</div>
+          <div id="kpi-coverage" class="text-xl font-bold mt-0.5">&mdash;</div>
+        </div>
+        <div class="px-4 py-3">
+          <div class="text-[10px] uppercase tracking-[0.12em] opacity-70">Mean Score</div>
+          <div id="kpi-score" class="text-xl font-bold mt-0.5">&mdash;</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 STEPS & LOGGING -->
+    <section id="step-1" class="space-y-5 scroll-mt-20">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <span class="bg-cobalt text-paper font-mono text-[11px] font-bold px-2 py-1">01</span>
+          <h2 class="text-xl sm:text-2xl font-black uppercase tracking-tight">Run the Prompt &amp; Log Results</h2>
+        </div>
+        <span class="font-mono text-[10px] uppercase tracking-[0.14em] opacity-70">Saved locally in your browser</span>
+      </div>
+
+      <form id="audit-form" class="hair-box bg-paper p-5 sm:p-8 space-y-6">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+          <div class="md:col-span-6 space-y-1.5">
+            <label for="input-prompt" class="block font-mono text-[10px] font-bold uppercase tracking-[0.14em]">
+              Target Prompt *
+            </label>
+            <input
+              id="input-prompt"
+              type="text"
+              required
+              placeholder="e.g., Korean cosmetics stores in Barcelona"
+              class="w-full px-3 py-2.5 hair-box bg-paper font-sans text-sm focus:outline-none"
+            />
+          </div>
+          <div class="md:col-span-3 space-y-1.5">
+            <label for="input-intent" class="block font-mono text-[10px] font-bold uppercase tracking-[0.14em]">
+              Intent
+            </label>
+            <select
+              id="input-intent"
+              class="w-full px-3 py-2.5 hair-box bg-paper font-mono text-xs uppercase focus:outline-none"
+            >
+              <option value="LOCAL / CATEGORY">LOCAL / CATEGORY</option>
+              <option value="COMPARISON">COMPARISON</option>
+              <option value="TRUST & PRICING">TRUST &amp; PRICING</option>
+              <option value="DISCOVERY">DISCOVERY</option>
+            </select>
+          </div>
+          <div class="md:col-span-3 space-y-1.5">
+            <label for="input-source" class="block font-mono text-[10px] font-bold uppercase tracking-[0.14em]">
+              Top Citation Source
+            </label>
+            <input
+              id="input-source"
+              type="text"
+              placeholder="e.g., Official Site + G2"
+              class="w-full px-3 py-2.5 hair-box bg-paper font-mono text-xs focus:outline-none"
+            />
+          </div>
+        </div>
+
+        <!-- 5 Engine Inputs -->
+        <div class="space-y-2.5">
+          <div class="font-mono text-[10px] font-bold uppercase tracking-[0.14em] opacity-80">
+            5-Engine Snapshot (Status &amp; Score 0.0&ndash;5.0)
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3" id="engine-inputs-grid">
+            <!-- Generated by JS -->
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-2 hair-t">
+          <button
+            type="button"
+            id="btn-copy-prompt"
+            class="px-4 py-2 hair-box bg-paper font-mono text-[11px] uppercase tracking-[0.1em] hover:bg-row-active cursor-pointer"
+          >
+            Copy Prompt
+          </button>
+          <button
+            type="submit"
+            class="px-5 py-2.5 bg-cobalt text-paper font-mono text-[11px] font-bold uppercase tracking-[0.12em] cursor-pointer hover:opacity-95"
+          >
+            + Add Audit Row
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- 02 RESULTS MATRIX -->
+    <section id="step-2" class="space-y-5 scroll-mt-20">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <span class="bg-cobalt text-paper font-mono text-[11px] font-bold px-2 py-1">02</span>
+          <h2 class="text-xl sm:text-2xl font-black uppercase tracking-tight">Results &amp; Engine Matrix</h2>
+        </div>
+        <span class="font-mono text-[10px] uppercase tracking-[0.14em] opacity-70">Click any row to inspect 5-engine breakdown</span>
+      </div>
+
+      <!-- Filters -->
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 no-print">
+        <div class="flex flex-wrap items-center gap-1" id="engine-tabs">
+          <button data-engine="all" class="px-3 py-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.12em] bg-cobalt text-paper cursor-pointer">All Engines</button>
+          <button data-engine="claude" class="px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.12em] hair-box bg-paper cursor-pointer">Claude</button>
+          <button data-engine="chatgpt" class="px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.12em] hair-box bg-paper cursor-pointer">ChatGPT</button>
+          <button data-engine="gemini" class="px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.12em] hair-box bg-paper cursor-pointer">Gemini</button>
+          <button data-engine="perplexity" class="px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.12em] hair-box bg-paper cursor-pointer">Perplexity</button>
+          <button data-engine="copilot" class="px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.12em] hair-box bg-paper cursor-pointer">Copilot</button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <input
+            id="search-input"
+            type="text"
+            placeholder="Search prompt or source..."
+            class="px-3 py-1.5 hair-box bg-paper font-mono text-xs w-56 focus:outline-none"
+          />
+          <select
+            id="intent-filter"
+            class="px-3 py-1.5 hair-box bg-paper font-mono text-[10px] uppercase focus:outline-none"
+          >
+            <option value="ALL">All Intents</option>
+            <option value="LOCAL / CATEGORY">LOCAL / CATEGORY</option>
+            <option value="COMPARISON">COMPARISON</option>
+            <option value="TRUST & PRICING">TRUST &amp; PRICING</option>
+            <option value="DISCOVERY">DISCOVERY</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Table -->
+      <div class="hair-box bg-paper overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-cobalt text-paper font-mono text-[10px] uppercase tracking-[0.12em]">
+              <th class="py-3 px-4 w-24">ID</th>
+              <th class="py-3 px-4">Prompt</th>
+              <th class="py-3 px-4 w-40">Intent</th>
+              <th class="py-3 px-4 w-28">Status</th>
+              <th class="py-3 px-4 w-48">Citation Source</th>
+              <th class="py-3 px-4 w-24 text-right">Score</th>
+              <th class="py-3 px-4 w-12 text-center no-print">+</th>
+            </tr>
+          </thead>
+          <tbody id="matrix-body" class="text-sm"></tbody>
+        </table>
+
+        <div id="empty-state" class="p-10 text-center space-y-2">
+          <p class="font-mono text-xs uppercase tracking-[0.12em] opacity-80">
+            No audit rows logged yet.
+          </p>
+          <p class="text-sm opacity-75">
+            To see the results, first do step 1.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 ANALYSIS & EXPORT -->
+    <section id="step-3" class="space-y-5 scroll-mt-20">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <span class="bg-cobalt text-paper font-mono text-[11px] font-bold px-2 py-1">03</span>
+          <h2 class="text-xl sm:text-2xl font-black uppercase tracking-tight">Analysis &amp; Export</h2>
+        </div>
+        <span class="font-mono text-[10px] uppercase tracking-[0.14em] opacity-70">Synthesized from active matrix rows</span>
+      </div>
+
+      <div class="hair-box grid grid-cols-1 lg:grid-cols-12">
+        <!-- Left Column -->
+        <div class="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between gap-6 border-b lg:border-b-0 lg:border-r border-[rgba(42,56,142,0.25)]">
+          <div class="space-y-3">
+            <div class="font-mono text-[10px] font-bold uppercase tracking-[0.14em] opacity-75">Executive Readout</div>
+            <p id="analysis-summary" class="text-base sm:text-lg leading-relaxed font-medium">
+              To see the results, first do step 1.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 hair-t">
+            <div class="hair-box p-4 bg-paper">
+              <div class="font-mono text-[10px] uppercase tracking-[0.12em] opacity-70">Strongest Engine</div>
+              <div id="analysis-best-engine" class="font-mono text-sm font-bold mt-1">&mdash;</div>
+            </div>
+            <div class="hair-box p-4 bg-paper">
+              <div class="font-mono text-[10px] uppercase tracking-[0.12em] opacity-70">Biggest Gap</div>
+              <div id="analysis-worst-engine" class="font-mono text-sm font-bold text-vermilion mt-1">&mdash;</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column -->
+        <div class="lg:col-span-5 p-6 sm:p-8 bg-row-alt flex flex-col justify-between gap-6">
+          <div class="space-y-3 font-mono text-[11px]">
+            <div class="text-[10px] font-bold uppercase tracking-[0.14em] opacity-75">Rubric Key</div>
+            <div class="flex items-center justify-between hair-b pb-2">
+              <span class="font-bold">YES</span>
+              <span class="opacity-80">4.0 &ndash; 5.0 &middot; Cited &amp; accurate</span>
+            </div>
+            <div class="flex items-center justify-between hair-b pb-2">
+              <span class="font-bold text-ochre">PARTIAL</span>
+              <span class="opacity-80">2.0 &ndash; 3.9 &middot; Incomplete / secondary</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-vermilion">NO</span>
+              <span class="opacity-80">0.0 &ndash; 1.9 &middot; Omitted / gap</span>
+            </div>
+          </div>
+
+          <div class="space-y-2.5 no-print">
+            <div class="grid grid-cols-3 gap-2">
+              <button id="btn-export-csv" type="button" class="py-2.5 bg-cobalt text-paper font-mono text-[10px] font-bold uppercase tracking-[0.1em] cursor-pointer">
+                Export CSV
+              </button>
+              <button id="btn-export-json" type="button" class="py-2.5 hair-box bg-paper font-mono text-[10px] font-bold uppercase tracking-[0.1em] cursor-pointer">
+                Export JSON
+              </button>
+              <button id="btn-export-pdf" type="button" class="py-2.5 hair-box bg-paper font-mono text-[10px] font-bold uppercase tracking-[0.1em] cursor-pointer">
+                Print PDF
+              </button>
+            </div>
+            <button id="btn-clear-all" type="button" class="w-full py-2 hair-box bg-paper font-mono text-[10px] uppercase tracking-[0.12em] opacity-80 hover:opacity-100 cursor-pointer">
+              Clear All Saved Audits
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const STORAGE_KEY = 'sandra_capsule_aeo_rows_v1';
+    const ENGINES = ['claude', 'chatgpt', 'gemini', 'perplexity', 'copilot'];
+
+    const state = {
+      rows: loadRows(),
+      engineFilter: 'all',
+      intentFilter: 'ALL',
+      search: '',
+      expandedId: null
+    };
+
+    function loadRows() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return [];
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveRows() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state.rows));
+      } catch (e) {}
+    }
+
+    function buildEngineInputs() {
+      const grid = document.getElementById('engine-inputs-grid');
+      grid.innerHTML = ENGINES.map((eng) => `
+        <div class="hair-box p-3 bg-paper space-y-2">
+          <div class="font-mono text-[10px] font-bold uppercase tracking-[0.12em]">${eng}</div>
+          <div class="flex items-center gap-2">
+            <select id="eng-status-${eng}" class="w-full px-2 py-1 hair-box bg-paper font-mono text-[10px] uppercase">
+              <option value="YES">YES</option>
+              <option value="PARTIAL">PARTIAL</option>
+              <option value="NO">NO</option>
+            </select>
+            <input
+              id="eng-score-${eng}"
+              type="number"
+              min="0"
+              max="5"
+              step="0.1"
+              value="4.0"
+              class="w-16 px-2 py-1 hair-box bg-paper font-mono text-[11px] text-right"
+            />
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function getStatusFromScore(score) {
+      if (score >= 4.0) return 'YES';
+      if (score >= 2.0) return 'PARTIAL';
+      return 'NO';
+    }
+
+    function getRowView(row) {
+      if (state.engineFilter !== 'all') {
+        const e = row.engines[state.engineFilter];
+        return {
+          status: e.status,
+          score: Number(e.score)
+        };
+      }
+      const vals = ENGINES.map((k) => Number(row.engines[k].score));
+      const avg = vals.reduce((a, b) => a + b, 0) / vals.length;
+      return {
+        status: getStatusFromScore(avg),
+        score: avg
+      };
+    }
+
+    function getFilteredRows() {
+      const q = state.search.trim().toLowerCase();
+      return state.rows.filter((row) => {
+        if (state.intentFilter !== 'ALL' && row.intent !== state.intentFilter) {
+          return false;
+        }
+        if (q) {
+          const hay = `${row.id} ${row.prompt} ${row.source} ${row.intent}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function badgeClass(status) {
+      if (status === 'YES') return 'bg-cobalt text-paper';
+      if (status === 'PARTIAL') return 'hair-box text-ochre bg-paper';
+      return 'hair-box text-vermilion bg-paper';
+    }
+
+    function renderAnalysis(rows) {
+      const countEl = document.getElementById('kpi-count');
+      const covEl = document.getElementById('kpi-coverage');
+      const scoreEl = document.getElementById('kpi-score');
+      const summaryEl = document.getElementById('analysis-summary');
+      const bestEl = document.getElementById('analysis-best-engine');
+      const worstEl = document.getElementById('analysis-worst-engine');
+
+      countEl.textContent = String(rows.length);
+
+      if (!rows.length) {
+        covEl.textContent = '—';
+        scoreEl.textContent = '—';
+        bestEl.textContent = '—';
+        worstEl.textContent = '—';
+        summaryEl.textContent = 'To see the results, first do step 1.';
+        return;
+      }
+
+      let totalWeight = 0;
+      let totalChecks = 0;
+      let scoreSum = 0;
+      const engineTotals = {};
+      ENGINES.forEach((k) => { engineTotals[k] = 0; });
+
+      rows.forEach((row) => {
+        ENGINES.forEach((k) => {
+          const e = row.engines[k];
+          engineTotals[k] += Number(e.score);
+          scoreSum += Number(e.score);
+          totalChecks += 1;
+          if (e.status === 'YES') totalWeight += 1;
+          else if (e.status === 'PARTIAL') totalWeight += 0.5;
+        });
+      });
+
+      const rate = Math.round((totalWeight / totalChecks) * 100);
+      const meanScore = scoreSum / totalChecks;
+
+      covEl.textContent = `${rate}%`;
+      scoreEl.textContent = meanScore.toFixed(2);
+
+      const ranked = ENGINES.map((key) => ({
+        key,
+        avg: engineTotals[key] / rows.length
+      })).sort((a, b) => b.avg - a.avg);
+
+      const best = ranked[0];
+      const worst = ranked[ranked.length - 1];
+
+      bestEl.textContent = `${best.key.toUpperCase()} (${best.avg.toFixed(2)})`;
+      worstEl.textContent = `${worst.key.toUpperCase()} (${worst.avg.toFixed(2)})`;
+
+      summaryEl.textContent =
+        `Across ${rows.length} audited prompt${rows.length === 1 ? '' : 's'}, weighted mention coverage is ${rate}% with a mean rubric score of ${meanScore.toFixed(2)}/5.0. Focus next on improving citations in ${worst.key.toUpperCase()}.`;
+    }
+
+    function renderMatrix(rows) {
+      const tbody = document.getElementById('matrix-body');
+      const empty = document.getElementById('empty-state');
+
+      if (!rows.length) {
+        tbody.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+
+      empty.classList.add('hidden');
+      tbody.innerHTML = rows.map((row, idx) => {
+        const view = getRowView(row);
+        const expanded = state.expandedId === row.id;
+        const rowBg = expanded ? 'bg-row-active' : (idx % 2 ? 'bg-row-alt' : 'bg-paper');
+
+        const drawer = expanded ? `
+          <tr class="bg-row-active">
+            <td colspan="7" class="p-4 sm:p-6 hair-b">
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+                ${ENGINES.map((k) => {
+                  const e = row.engines[k];
+                  return `
+                    <div class="hair-box bg-paper p-3 space-y-1.5">
+                      <div class="flex items-center justify-between font-mono text-[10px] font-bold uppercase">
+                        <span>${k}</span>
+                        <span>${Number(e.score).toFixed(1)}</span>
+                      </div>
+                      <span class="inline-block px-2 py-0.5 font-mono text-[10px] font-bold ${badgeClass(e.status)}">${e.status}</span>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+              <div class="mt-4 flex justify-end no-print">
+                <button
+                  type="button"
+                  data-delete-id="${row.id}"
+                  class="px-3 py-1.5 hair-box bg-paper font-mono text-[10px] uppercase text-vermilion cursor-pointer"
+                >
+                  Delete Row
+                </button>
+              </div>
+            </td>
+          </tr>
+        ` : '';
+
+        return `
+          <tr data-row-id="${row.id}" class="${rowBg} hair-b hover:bg-row-active cursor-pointer">
+            <td class="py-3.5 px-4 font-mono text-xs font-bold">${row.id}</td>
+            <td class="py-3.5 px-4 font-medium">${escapeHtml(row.prompt)}</td>
+            <td class="py-3.5 px-4 font-mono text-[10px] uppercase opacity-80">${escapeHtml(row.intent)}</td>
+            <td class="py-3.5 px-4">
+              <span class="inline-block px-2 py-0.5 font-mono text-[10px] font-bold ${badgeClass(view.status)}">${view.status}</span>
+            </td>
+            <td class="py-3.5 px-4 font-mono text-xs opacity-85">${escapeHtml(row.source || '—')}</td>
+            <td class="py-3.5 px-4 font-mono text-xs font-bold text-right">${view.score.toFixed(1)}</td>
+            <td class="py-3.5 px-4 font-mono text-xs text-center no-print">${expanded ? '−' : '+'}</td>
+          </tr>
+          ${drawer}
+        `;
+      }).join('');
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function render() {
+      const filtered = getFilteredRows();
+      renderMatrix(filtered);
+      renderAnalysis(filtered);
+    }
+
+    function downloadFile(filename, content, type) {
+      const blob = new Blob([content], { type });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    // Events
+    document.getElementById('audit-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const prompt = document.getElementById('input-prompt').value.trim();
+      if (!prompt) return;
+
+      const intent = document.getElementById('input-intent').value;
+      const source = document.getElementById('input-source').value.trim() || 'Unspecified';
+      const nextNum = String(state.rows.length + 1).padStart(2, '0');
+
+      const engines = {};
+      ENGINES.forEach((k) => {
+        const status = document.getElementById(`eng-status-${k}`).value;
+        let score = parseFloat(document.getElementById(`eng-score-${k}`).value);
+        if (Number.isNaN(score)) score = 0;
+        score = Math.max(0, Math.min(5, score));
+        engines[k] = { status, score };
+      });
+
+      const newRow = {
+        id: `AEO-${nextNum}`,
+        prompt,
+        intent,
+        source,
+        engines
+      };
+
+      state.rows.push(newRow);
+      state.expandedId = newRow.id;
+      saveRows();
+      render();
+      e.target.reset();
+      ENGINES.forEach((k) => {
+        document.getElementById(`eng-score-${k}`).value = '4.0';
+      });
+      document.getElementById('step-2').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    document.getElementById('btn-copy-prompt').addEventListener('click', () => {
+      const text = document.getElementById('input-prompt').value.trim();
+      if (!text) return;
+      navigator.clipboard?.writeText(text);
+    });
+
+    document.getElementById('engine-tabs').addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-engine]');
+      if (!btn) return;
+      state.engineFilter = btn.dataset.engine;
+      document.querySelectorAll('#engine-tabs button').forEach((b) => {
+        const active = b.dataset.engine === state.engineFilter;
+        b.className = active
+          ? 'px-3 py-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.12em] bg-cobalt text-paper cursor-pointer'
+          : 'px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.12em] hair-box bg-paper cursor-pointer';
+      });
+      render();
+    });
+
+    document.getElementById('search-input').addEventListener('input', (e) => {
+      state.search = e.target.value;
+      render();
+    });
+
+    document.getElementById('intent-filter').addEventListener('change', (e) => {
+      state.intentFilter = e.target.value;
+      render();
+    });
+
+    document.getElementById('matrix-body').addEventListener('click', (e) => {
+      const delBtn = e.target.closest('button[data-delete-id]');
+      if (delBtn) {
+        const id = delBtn.dataset.deleteId;
+        state.rows = state.rows.filter((r) => r.id !== id);
+        if (state.expandedId === id) state.expandedId = null;
+        saveRows();
+        render();
+        return;
+      }
+      const tr = e.target.closest('tr[data-row-id]');
+      if (!tr) return;
+      const id = tr.dataset.rowId;
+      state.expandedId = state.expandedId === id ? null : id;
+      render();
+    });
+
+    document.getElementById('btn-export-csv').addEventListener('click', () => {
+      if (!state.rows.length) return;
+      const headers = ['ID', 'Prompt', 'Intent', 'Source', 'Claude', 'ChatGPT', 'Gemini', 'Perplexity', 'Copilot'];
+      const lines = [headers.join(',')];
+      state.rows.forEach((r) => {
+        const vals = [
+          r.id,
+          `"${r.prompt.replace(/"/g, '""')}"`,
+          `"${r.intent}"`,
+          `"${r.source.replace(/"/g, '""')}"`,
+          ...ENGINES.map((k) => `${r.engines[k].status} (${r.engines[k].score})`)
+        ];
+        lines.push(vals.join(','));
+      });
+      downloadFile('the-sandra-capsule-aeo-report.csv', lines.join('\n'), 'text/csv;charset=utf-8');
+    });
+
+    document.getElementById('btn-export-json').addEventListener('click', () => {
+      downloadFile('the-sandra-capsule-aeo-report.json', JSON.stringify(state.rows, null, 2), 'application/json');
+    });
+
+    document.getElementById('btn-export-pdf').addEventListener('click', () => {
+      window.print();
+    });
+
+    document.getElementById('btn-clear-all').addEventListener('click', () => {
+      state.rows = [];
+      state.expandedId = null;
+      saveRows();
+      render();
+    });
+
+    // Init
+    buildEngineInputs();
+    render();
+  </script>
+</body>
+</html>
+  
