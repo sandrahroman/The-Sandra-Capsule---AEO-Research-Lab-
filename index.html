@@ -759,9 +759,8 @@
       document.getElementById('analysis-worst-engine').textContent =
         `${worst.key.toUpperCase()} (${worst.avg.toFixed(2)})`;
 
-      document.getElementById('analysis-summary').textContent =
-        `Across ${rows.length} audited prompt${rows.length === 1 ? '' : 's'}, weighted mention coverage is ${rate}% with a mean rubric score of ${mean}/5.0 and ${gaps} citation gap${gaps === 1 ? '' : 's'}. Prioritize structured entity markup and authoritative source citations on ${worst.key.toUpperCase()}.`;
-    }
+    document.getElementById('analysis-summary').textContent =
+  'To see the results, first do step 1.';
 
     function renderMatrix(rows) {
       const tbody = document.getElementById('matrix-body');
