@@ -1,1037 +1,181 @@
-  <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The Sandra Capsule — AEO Research Lab</title>
-  <style>
-    :root {
-      --paper: #F6EEDE;
-      --cobalt: #2A388E;
-      --line: rgba(42, 56, 142, 0.25);
-      --row-alt: rgba(42, 56, 142, 0.035);
-      --row-active: rgba(42, 56, 142, 0.08);
-      --ochre: #9A6700;
-      --vermilion: #B42318;
-    }
-
-    * { box-sizing: border-box; }
-
-    html, body {
-      margin: 0;
-      padding: 0;
-      min-height: 100%;
-      background: var(--paper);
-      color: var(--cobalt);
-      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    .mono {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    }
-
-    .wrap {
-      max-width: 1280px;
-      margin: 0 auto;
-      padding: 0 20px;
-    }
-
-    .hair-box { border: 1px solid var(--cobalt); }
-    .hair-b { border-bottom: 1px solid var(--line); }
-    .hair-t { border-top: 1px solid var(--line); }
-    .bg-paper { background: var(--paper); }
-    .bg-cobalt { background: var(--cobalt); }
-    .text-paper { color: var(--paper); }
-    .text-ochre { color: var(--ochre); }
-    .text-vermilion { color: var(--vermilion); }
-
-    header.topbar {
-      position: sticky;
-      top: 0;
-      z-index: 30;
-      background: var(--paper);
-      border-bottom: 1px solid var(--line);
-    }
-
-    .topbar-inner {
-      height: 56px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-    }
-
-    .brand-dot {
-      width: 10px;
-      height: 10px;
-      background: var(--cobalt);
-      display: inline-block;
-    }
-
-    nav.steps {
-      display: flex;
-      align-items: center;
-      font-size: 10px;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-    }
-
-    nav.steps a {
-      color: var(--cobalt);
-      text-decoration: none;
-      padding: 6px 12px;
-      border: 1px solid var(--cobalt);
-      background: var(--paper);
-      margin-left: -1px;
-    }
-
-    nav.steps a:first-child { margin-left: 0; }
-    nav.steps a:hover { background: var(--row-active); }
-
-    main {
-      padding: 36px 0 64px;
-    }
-
-    section.block {
-      margin-bottom: 48px;
-      scroll-margin-top: 78px;
-    }
-
-    .hero {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 24px;
-      padding-bottom: 32px;
-      border-bottom: 1px solid var(--line);
-      margin-bottom: 40px;
-    }
-
-    .hero-kicker {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.16em;
-      opacity: 0.75;
-      margin-bottom: 10px;
-    }
-
-    h1 {
-      margin: 0 0 12px;
-      font-size: clamp(28px, 4.5vw, 48px);
-      line-height: 1.02;
-      font-weight: 900;
-      text-transform: uppercase;
-      letter-spacing: -0.02em;
-    }
-
-    .hero-sub {
-      margin: 0;
-      max-width: 600px;
-      font-size: 15px;
-      opacity: 0.85;
-    }
-
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(84px, 1fr));
-      border: 1px solid var(--cobalt);
-      background: var(--paper);
-      text-align: center;
-    }
-
-    .kpi-cell {
-      padding: 12px 16px;
-      border-right: 1px solid var(--line);
-    }
-
-    .kpi-cell:last-child { border-right: 0; }
-    .kpi-label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.12em; opacity: 0.7; }
-    .kpi-val { font-size: 20px; font-weight: 700; margin-top: 2px; }
-
-    .section-head {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 18px;
-    }
-
-    .section-title {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .step-badge {
-      background: var(--cobalt);
-      color: var(--paper);
-      font-size: 11px;
-      font-weight: 700;
-      padding: 4px 8px;
-    }
-
-    h2 {
-      margin: 0;
-      font-size: 22px;
-      font-weight: 900;
-      text-transform: uppercase;
-      letter-spacing: -0.01em;
-    }
-
-    .section-meta {
-      font-size: 10px;
-      text-transform: uppercase;
-      letter-spacing: 0.14em;
-      opacity: 0.7;
-    }
-
-    .card {
-      border: 1px solid var(--cobalt);
-      background: var(--paper);
-      padding: 24px;
-    }
-
-    .form-top {
-      display: grid;
-      grid-template-columns: repeat(12, minmax(0, 1fr));
-      gap: 16px;
-      margin-bottom: 22px;
-    }
-
-    .col-6 { grid-column: span 6; }
-    .col-3 { grid-column: span 3; }
-
-    @media (max-width: 820px) {
-      .col-6, .col-3 { grid-column: span 12; }
-    }
-
-    label.field-label {
-      display: block;
-      font-size: 10px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.14em;
-      margin-bottom: 6px;
-    }
-
-    input[type="text"],
-    input[type="number"],
-    select {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1px solid var(--cobalt);
-      background: var(--paper);
-      color: var(--cobalt);
-      font-size: 13px;
-    }
-
-    input:focus, select:focus { outline: 2px solid var(--cobalt); outline-offset: -2px; }
-
-    .engines-grid {
-      display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 12px;
-      margin-bottom: 20px;
-    }
-
-    @media (max-width: 960px) {
-      .engines-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-
-    .engine-box {
-      border: 1px solid var(--cobalt);
-      padding: 12px;
-      background: var(--paper);
-    }
-
-    .engine-name {
-      font-size: 10px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      margin-bottom: 8px;
-    }
-
-    .engine-controls {
-      display: flex;
-      gap: 8px;
-    }
-
-    .engine-controls select { padding: 5px 6px; font-size: 10px; text-transform: uppercase; }
-    .engine-controls input { width: 68px; padding: 5px 6px; font-size: 11px; text-align: right; }
-
-    .form-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding-top: 16px;
-      border-top: 1px solid var(--line);
-    }
-
-    button {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      cursor: pointer;
-    }
-
-    .btn-secondary {
-      padding: 9px 16px;
-      border: 1px solid var(--cobalt);
-      background: var(--paper);
-      color: var(--cobalt);
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-    }
-
-    .btn-primary {
-      padding: 10px 20px;
-      border: 1px solid var(--cobalt);
-      background: var(--cobalt);
-      color: var(--paper);
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-    }
-
-    .toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-
-    .tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 4px;
-    }
-
-    .tab-btn {
-      padding: 6px 12px;
-      border: 1px solid var(--cobalt);
-      background: var(--paper);
-      color: var(--cobalt);
-      font-size: 10px;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-    }
-
-    .tab-btn.active {
-      background: var(--cobalt);
-      color: var(--paper);
-      font-weight: 700;
-    }
-
-    .filters-right {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .filters-right input { width: 220px; padding: 7px 10px; font-size: 12px; }
-    .filters-right select { width: auto; padding: 7px 10px; font-size: 10px; text-transform: uppercase; }
-
-    .table-wrap {
-      border: 1px solid var(--cobalt);
-      background: var(--paper);
-      overflow-x: auto;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      text-align: left;
-    }
-
-    thead th {
-      background: var(--cobalt);
-      color: var(--paper);
-      padding: 12px 14px;
-      font-size: 10px;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-    }
-
-    tbody td {
-      padding: 13px 14px;
-      border-bottom: 1px solid var(--line);
-      font-size: 13px;
-    }
-
-    tbody tr.data-row { cursor: pointer; }
-    tbody tr.alt { background: var(--row-alt); }
-    tbody tr.data-row:hover, tbody tr.active-row { background: var(--row-active); }
-
-    .badge {
-      display: inline-block;
-      padding: 2px 8px;
-      font-size: 10px;
-      font-weight: 700;
-    }
-
-    .badge-yes { background: var(--cobalt); color: var(--paper); }
-    .badge-partial { border: 1px solid var(--cobalt); color: var(--ochre); background: var(--paper); }
-    .badge-no { border: 1px solid var(--cobalt); color: var(--vermilion); background: var(--paper); }
-
-    .drawer-grid {
-      display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 12px;
-    }
-
-    @media (max-width: 960px) {
-      .drawer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-
-    .drawer-card {
-      border: 1px solid var(--cobalt);
-      background: var(--paper);
-      padding: 12px;
-    }
-
-    .empty-state {
-      padding: 40px 20px;
-      text-align: center;
-    }
-
-    .empty-state.hidden { display: none; }
-
-    .analysis-grid {
-      display: grid;
-      grid-template-columns: 7fr 5fr;
-      border: 1px solid var(--cobalt);
-      background: var(--paper);
-    }
-
-    @media (max-width: 960px) {
-      .analysis-grid { grid-template-columns: 1fr; }
-    }
-
-    .analysis-left {
-      padding: 28px;
-      border-right: 1px solid var(--line);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 24px;
-    }
-
-    @media (max-width: 960px) {
-      .analysis-left { border-right: 0; border-bottom: 1px solid var(--line); }
-    }
-
-    .analysis-right {
-      padding: 28px;
-      background: var(--row-alt);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 24px;
-    }
-
-    .mini-cards {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
-      padding-top: 16px;
-      border-top: 1px solid var(--line);
-    }
-
-    .mini-card {
-      border: 1px solid var(--cobalt);
-      background: var(--paper);
-      padding: 14px;
-    }
-
-    .rubric-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding-bottom: 8px;
-      margin-bottom: 8px;
-      border-bottom: 1px solid var(--line);
-      font-size: 11px;
-    }
-
-    .rubric-row:last-child { border-bottom: 0; margin-bottom: 0; }
-
-    .export-row {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    .export-row button, .full-btn {
-      padding: 10px 8px;
-      font-size: 10px;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-    }
-
-    .full-btn {
-      width: 100%;
-      border: 1px solid var(--cobalt);
-      background: var(--paper);
-      color: var(--cobalt);
-    }
-
-    .text-right { text-align: right; }
-    .text-center { text-align: center; }
-
-    @media print {
-      .no-print { display: none !important; }
-      html, body { background: #fff; color: #000; }
-      .hair-box, .card, .table-wrap, .analysis-grid, .mini-card, .engine-box { border-color: #000; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Sandra Capsule — AEO Research Lab</title>
+<style>
+:root{--bg:#F6EEDE;--ink:#1B1B24;--co:#2A388E;--oc:#9A6700;--no:#B42318;--hl:rgba(42,56,142,.3)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Helvetica Neue",Helvetica,Arial,sans-serif}
+.w{max-width:1160px;margin:auto;padding:0 20px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--co)}
+header .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding-block:12px}
+.brand{font-weight:700;color:var(--co)}.brand:before{content:"";display:inline-block;width:11px;height:11px;background:var(--no);margin-right:9px}
+nav a{color:var(--co);text-decoration:none;margin-left:18px}nav a:hover{text-decoration:underline}
+h1{font-size:clamp(2.4rem,7vw,5.2rem);line-height:.98;letter-spacing:-.035em;color:var(--co);margin:48px 0 16px}
+h2{font-size:1.9rem;color:var(--co);letter-spacing:-.02em;margin:0 0 18px}h3{margin:24px 0 8px;font-size:1.05rem}
+section{border-top:1px solid var(--co);padding:28px 0 48px;scroll-margin-top:60px}
+.kpis,.grid,.eng{display:grid;gap:14px}
+.kpis{grid-template-columns:repeat(4,1fr);margin:32px 0 40px;border-block:1px solid var(--co)}
+.kpis div{padding:12px 0}.kpis b{display:block;font-size:2.4rem;color:var(--co);font-variant-numeric:tabular-nums}
+.grid{grid-template-columns:repeat(2,1fr)}.eng{grid-template-columns:repeat(5,1fr);margin:18px 0}
+.eng>div{border-top:2px solid var(--co);padding-top:8px}
+label{display:block;font-size:.85rem}.full{grid-column:1/-1}
+input,select,textarea{width:100%;font:inherit;color:inherit;background:#fffaf0;border:1px solid var(--hl);border-radius:0;padding:8px;margin-top:4px}
+button{font:inherit;cursor:pointer;background:transparent;color:var(--co);border:1px solid var(--co);padding:7px 13px}
+button.pri,button[aria-pressed=true]{background:var(--co);color:var(--bg)}button.danger{color:var(--no);border-color:var(--no)}
+:focus-visible{outline:3px solid var(--oc);outline-offset:2px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0;align-items:center}
+.bar input,.bar select{width:auto;flex:1;min-width:170px;margin:0}
+.pill{display:inline-block;border:1px solid;padding:0 7px;font-size:.75rem;font-weight:700;margin:4px 4px 0 0}
+.YES{color:var(--co)}.PARTIAL{color:var(--oc)}.NO{color:var(--no)}.UNSCORED{color:#666}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse}
+th,td{text-align:left;vertical-align:top;padding:9px 8px;border-bottom:1px solid var(--hl)}
+th button{border:0;padding:0;font-weight:700}.drawer td{background:#fffaf0}
+.empty{border:1px dashed var(--co);padding:28px;color:var(--co)}
+.score{display:grid;grid-template-columns:100px 1fr 40px;gap:10px;align-items:center;margin:8px 0}
+.track{height:16px;border:1px solid var(--hl)}.track i{display:block;height:100%;background:var(--co);print-color-adjust:exact;-webkit-print-color-adjust:exact}
+#toast{position:fixed;right:16px;bottom:16px;background:var(--co);color:var(--bg);padding:12px 16px;opacity:0;pointer-events:none;z-index:9}#toast.on{opacity:1}
+@media(max-width:760px){.kpis{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}.eng{grid-template-columns:1fr 1fr}}
+@media print{header,#steps,.bar,#toast,.noprint{display:none!important}body{background:#fff;font-size:11px}h1{font-size:28px;margin-top:0}section{padding:14px 0}.scroll{overflow:visible}tr,.score{break-inside:avoid}}
+</style>
 </head>
 <body>
-  <header class="topbar no-print">
-    <div class="wrap topbar-inner">
-      <div class="brand mono">
-        <span class="brand-dot"></span>
-        <span>Sandra Capsule &middot; AEO Research Lab</span>
-      </div>
-      <nav class="steps mono">
-        <a href="#step-1">01 Steps</a>
-        <a href="#step-2">02 Results</a>
-        <a href="#step-3">03 Analysis</a>
-      </nav>
-    </div>
-  </header>
+<header><div class="w"><span class="brand">The Sandra Capsule</span><nav><a href="#steps">01 Steps</a><a href="#results">02 Results</a><a href="#analysis">03 Analysis</a></nav></div></header>
+<main class="w">
+<h1>The Sandra Capsule<br>AEO Research Lab</h1>
+<p>Audit how five answer engines cite you, one prompt at a time.</p>
+<div class="kpis" id="kpis"></div>
 
-  <main class="wrap">
-    <section class="hero">
-      <div>
-        <div class="hero-kicker mono">Manual Snapshot Protocol &middot; 5 Answer Engines</div>
-        <h1>The Sandra Capsule<br />AEO Research Lab</h1>
-        <p class="hero-sub">
-          Run a prompt across Claude, ChatGPT, Gemini, Perplexity, and Copilot, log what each engine cites, and export your audit summary.
-        </p>
-      </div>
-      <div class="kpi-grid mono">
-        <div class="kpi-cell">
-          <div class="kpi-label">Audits</div>
-          <div id="kpi-count" class="kpi-val">0</div>
-        </div>
-        <div class="kpi-cell">
-          <div class="kpi-label">Coverage</div>
-          <div id="kpi-coverage" class="kpi-val">&mdash;</div>
-        </div>
-        <div class="kpi-cell">
-          <div class="kpi-label">Mean Score</div>
-          <div id="kpi-score" class="kpi-val">&mdash;</div>
-        </div>
-      </div>
-    </section>
+<section id="steps">
+<h2>01 Steps</h2>
+<p>Run your prompt in each engine, score each answer from 0.0 to 5.0, then add the row.</p>
+<form id="form" novalidate>
+<div class="grid">
+<label class="full">Target Prompt (required)<input id="prompt"></label>
+<label>Intent<select id="intent"></select></label>
+<label>Primary Citation Source<input id="source"></label>
+<label class="full">Audit Notes<textarea id="notes" rows="3"></textarea></label>
+</div>
+<div class="bar"><button type="button" data-preset="4,4,4,4,4">All 4.0 YES</button><button type="button" data-preset="4.5,3,4,2,0">Realistic Mixed</button><button type="button" data-preset="0,0,0,0,0">All 0.0 NO</button></div>
+<div class="eng" id="engines"></div>
+<div class="bar"><button type="button" id="copyP">Copy Prompt Only</button><button type="button" id="copyB">Copy Engine Brief</button><button type="reset">Reset Form</button><button class="pri">+ Add Audit Row</button></div>
+</form>
+</section>
 
-    <section id="step-1" class="block">
-      <div class="section-head">
-        <div class="section-title">
-          <span class="step-badge mono">01</span>
-          <h2>Run the Prompt &amp; Log Results</h2>
-        </div>
-        <span class="section-meta mono">Saved locally in your browser</span>
-      </div>
+<section id="results">
+<h2>02 Results</h2>
+<div class="bar" id="tabs"></div>
+<p><strong id="viewing" aria-live="polite"></strong></p>
+<div class="bar"><input id="q" type="search" placeholder="Search ID, prompt, source, notes" aria-label="Search audits"><select id="fi" aria-label="Filter by intent"></select></div>
+<div id="table"></div>
+</section>
 
-      <form id="audit-form" class="card">
-        <div class="form-top">
-          <div class="col-6">
-            <label for="input-prompt" class="field-label mono">Target Prompt *</label>
-            <input id="input-prompt" type="text" required placeholder="e.g., Korean cosmetics stores in Barcelona" />
-          </div>
-          <div class="col-3">
-            <label for="input-intent" class="field-label mono">Intent</label>
-            <select id="input-intent" class="mono">
-              <option value="LOCAL / CATEGORY">LOCAL / CATEGORY</option>
-              <option value="COMPARISON">COMPARISON</option>
-              <option value="TRUST & PRICING">TRUST &amp; PRICING</option>
-              <option value="DISCOVERY">DISCOVERY</option>
-            </select>
-          </div>
-          <div class="col-3">
-            <label for="input-source" class="field-label mono">Top Citation Source</label>
-            <input id="input-source" type="text" class="mono" placeholder="e.g., Official Site + G2" />
-          </div>
-        </div>
+<section id="analysis">
+<h2>03 Analysis &amp; Export</h2>
+<h3>Executive Readout</h3><div id="readout"></div>
+<h3>Mean score by engine (0.0–5.0)</h3><div id="bars"></div>
+<h3>Rubric Key</h3>
+<p><span class="pill YES">YES</span> 4.0–5.0: cited or recommended clearly.<br><span class="pill PARTIAL">PARTIAL</span> 1.0–3.9: mentioned, weakly or incompletely.<br><span class="pill NO">NO</span> 0.0–0.9: absent.<br>Coverage is the share of engine checks scored YES or PARTIAL. Full YES is the share scored YES.</p>
+<div class="bar"><button id="csv">Export CSV</button><button id="json">Export JSON</button><button id="print">Print PDF</button><button id="clear" class="danger">Clear All Saved Audits</button></div>
+</section>
+</main>
+<div id="toast" role="status"></div>
+<script>
+const E=['Claude','ChatGPT','Gemini','Perplexity','Copilot'],I=['LOCAL / CATEGORY','COMPARISON','TRUST & PRICING','DISCOVERY'],KEY='sandraCapsule.aeo.v1';
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const status=v=>v===''?'UNSCORED':v>=4?'YES':v>=1?'PARTIAL':'NO';
+const clamp=v=>v===''||isNaN(v)?'':Math.round(Math.min(5,Math.max(0,+v))*10)/10;
+const mean=a=>a.reduce((x,y)=>x+y,0)/a.length;
+const pill=(v,t='')=>`<span class="pill ${status(v)}">${t}${status(v)}</span>`;
+const fromStatus=(s,v)=>status(v)===s?v:{YES:4,PARTIAL:2.5,NO:0,UNSCORED:''}[s];
+let rows=[],view=-1,sort='id',dir=1,open=null,tt;
 
-        <div class="field-label mono">5-Engine Snapshot (Status &amp; Score 0.0&ndash;5.0)</div>
-        <div id="engine-inputs-grid" class="engines-grid"></div>
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2600)}
+try{const raw=localStorage.getItem(KEY);if(raw){try{rows=JSON.parse(raw).filter(r=>r&&r.id&&Array.isArray(r.scores)&&r.scores.length===5).map(r=>({...r,scores:r.scores.map(v=>+clamp(v)||0)}))}catch(e){localStorage.setItem(KEY+'.backup',raw);toast('Saved data was unreadable. A backup copy was kept.')}}}catch(e){toast('Browser storage is unavailable. Audits will not persist.')}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(rows));return true}catch(e){toast('Could not save. Export JSON to keep your work.');return false}}
+const newId=()=>'AEO-'+String(Math.max(0,...rows.map(r=>+String(r.id).slice(4)||0))+1).padStart(2,'0');
 
-        <div class="form-actions">
-          <button type="button" id="btn-copy-prompt" class="btn-secondary">Copy Prompt</button>
-          <button type="submit" class="btn-primary">+ Add Audit Row</button>
-        </div>
-      </form>
-    </section>
+const stOpts=v=>['UNSCORED','YES','PARTIAL','NO'].map(s=>`<option ${status(v)===s?'selected':''}>${s}</option>`).join('');
+const engineField=(n,v,a)=>`<div><strong>${n}</strong><label>Status<select ${a} data-t="st">${stOpts(v)}</select></label><label>Score<input type="number" min="0" max="5" step="0.1" value="${v}" ${a} data-t="sc"></label>${pill(v)}</div>`;
+$('#engines').innerHTML=E.map((n,i)=>engineField(n,'',`data-f="${i}"`)).join('');
+$('#intent').innerHTML=I.map(x=>`<option>${esc(x)}</option>`).join('');
+$('#fi').innerHTML='<option value="">All intents</option>'+$('#intent').innerHTML;
 
-    <section id="step-2" class="block">
-      <div class="section-head">
-        <div class="section-title">
-          <span class="step-badge mono">02</span>
-          <h2>Results &amp; Engine Matrix</h2>
-        </div>
-        <span class="section-meta mono">Click any row to inspect 5-engine breakdown</span>
-      </div>
+function syncField(el){const box=el.closest('label').parentNode,sc=box.querySelector('[data-t=sc]'),st=box.querySelector('select');
+ if(el===st)sc.value=fromStatus(st.value,clamp(sc.value));else st.value=status(clamp(sc.value));
+ const p=box.querySelector('.pill'),s=status(clamp(sc.value));p.className='pill '+s;p.textContent=s}
+$('#engines').addEventListener('input',e=>syncField(e.target));
+$('#engines').addEventListener('change',e=>{if(e.target.dataset.t==='sc')e.target.value=clamp(e.target.value)});
+document.querySelectorAll('[data-preset]').forEach(b=>b.onclick=()=>{const p=b.dataset.preset.split(',');document.querySelectorAll('#engines [data-t=sc]').forEach((el,i)=>{el.value=p[i];syncField(el)});toast('Preset applied: '+b.textContent)});
+$('#form').onreset=()=>setTimeout(()=>{document.querySelectorAll('#engines [data-t=sc]').forEach(syncField);toast('Form reset')});
+$('#form').onsubmit=e=>{e.preventDefault();const prompt=$('#prompt').value.trim();
+ if(!prompt){$('#prompt').focus();return toast('Enter a target prompt first.')}
+ const scores=[...document.querySelectorAll('#engines [data-t=sc]')].map(x=>clamp(x.value));
+ if(scores.includes(''))return toast('Score all five engines before adding.');
+ const id=newId();rows.push({id,prompt,intent:$('#intent').value,source:$('#source').value.trim(),notes:$('#notes').value.trim(),scores,created:new Date().toISOString()});
+ const ok=save();render();e.target.reset();if(ok)setTimeout(()=>toast(id+' added'),20)};
 
-      <div class="toolbar no-print">
-        <div id="engine-tabs" class="tabs">
-          <button type="button" data-engine="all" class="tab-btn active">All Engines</button>
-          <button type="button" data-engine="claude" class="tab-btn">Claude</button>
-          <button type="button" data-engine="chatgpt" class="tab-btn">ChatGPT</button>
-          <button type="button" data-engine="gemini" class="tab-btn">Gemini</button>
-          <button type="button" data-engine="perplexity" class="tab-btn">Perplexity</button>
-          <button type="button" data-engine="copilot" class="tab-btn">Copilot</button>
-        </div>
+async function copy(text,msg){try{await navigator.clipboard.writeText(text)}catch(e){const t=document.createElement('textarea');t.value=text;document.body.append(t);t.select();const ok=document.execCommand('copy');t.remove();if(!ok)return toast('Copy failed. Select the text and copy it manually.')}toast(msg)}
+const need=fn=>()=>{const p=$('#prompt').value.trim();p?fn(p):toast('Enter a target prompt first.')};
+$('#copyP').onclick=need(p=>copy(p,'Prompt copied'));
+$('#copyB').onclick=need(p=>copy(`AEO AUDIT BRIEF\nPrompt: ${p}\nIntent: ${$('#intent').value}\n\nRun the prompt in a fresh session of each engine: ${E.join(', ')}.\nScore 0.0–5.0: YES 4.0–5.0, PARTIAL 1.0–3.9, NO 0.0–0.9.\nRecord the primary citation source and notes.`,'Engine brief copied'));
 
-        <div class="filters-right">
-          <input id="search-input" type="text" class="mono" placeholder="Search prompt or source..." />
-          <select id="intent-filter" class="mono">
-            <option value="ALL">All Intents</option>
-            <option value="LOCAL / CATEGORY">LOCAL / CATEGORY</option>
-            <option value="COMPARISON">COMPARISON</option>
-            <option value="TRUST & PRICING">TRUST &amp; PRICING</option>
-            <option value="DISCOVERY">DISCOVERY</option>
-          </select>
-        </div>
-      </div>
+$('#tabs').innerHTML=['All Engines',...E].map((n,i)=>`<button data-v="${i-1}">${n}</button>`).join('');
+$('#tabs').onclick=e=>{if(e.target.dataset.v){view=+e.target.dataset.v;renderTable()}};
+$('#q').oninput=$('#fi').onchange=()=>renderTable();
 
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th style="width:96px">ID</th>
-              <th>Prompt</th>
-              <th style="width:170px">Intent</th>
-              <th style="width:110px">Status</th>
-              <th style="width:210px">Citation Source</th>
-              <th style="width:96px" class="text-right">Score</th>
-              <th style="width:52px" class="text-center no-print">+</th>
-            </tr>
-          </thead>
-          <tbody id="matrix-body"></tbody>
-        </table>
+const score=r=>view<0?mean(r.scores):r.scores[view];
+const yes=r=>r.scores.filter(v=>v>=4).length;
+function renderTable(){
+ document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===view));
+ $('#viewing').textContent='Viewing: '+(view<0?'All Engines':E[view]+' only');
+ if(!rows.length){$('#table').innerHTML='<p class="empty">To see the results, first do step 1.</p>';return}
+ const q=$('#q').value.toLowerCase(),fi=$('#fi').value;
+ const key={id:r=>+r.id.slice(4),prompt:r=>r.prompt.toLowerCase(),intent:r=>r.intent,status:r=>view<0?yes(r):['NO','PARTIAL','YES'].indexOf(status(r.scores[view])),score}[sort];
+ const list=rows.filter(r=>(!fi||r.intent===fi)&&[r.id,r.prompt,r.source,r.notes].join(' ').toLowerCase().includes(q)).sort((a,b)=>(key(a)>key(b)?1:key(a)<key(b)?-1:0)*dir);
+ const head=[['id','ID'],['prompt','Prompt'],['intent','Intent'],['status',view<0?'Status':E[view]+' status'],['score',view<0?'Mean score':E[view]+' score']];
+ $('#table').innerHTML=`<div class="scroll"><table><thead><tr>${head.map(([k,t])=>`<th aria-sort="${sort===k?(dir>0?'ascending':'descending'):'none'}"><button data-sort="${k}">${t}${sort===k?(dir>0?' ↑':' ↓'):''}</button></th>`).join('')}<th class="noprint">Edit</th></tr></thead><tbody>${list.map(r=>`<tr><td>${esc(r.id)}</td><td>${esc(r.prompt)}</td><td>${esc(r.intent)}</td><td>${view<0?r.scores.map((v,i)=>pill(v,E[i]+' ')).join(''):pill(r.scores[view])}</td><td>${score(r).toFixed(view<0?2:1)}</td><td class="noprint"><button data-open="${esc(r.id)}" aria-expanded="${open===r.id}">${open===r.id?'Close':'Open'}</button></td></tr>${open===r.id?`<tr class="drawer noprint"><td colspan="6">Source: ${esc(r.source)||'none recorded'}<br>Notes: ${esc(r.notes)||'none'}<div class="eng">${E.map((n,i)=>engineField(n,r.scores[i],`data-e="${i}"`).replace(/<option [^>]*>UNSCORED<\/option>/,'')).join('')}</div><button data-dup>Duplicate Row</button> <button data-del class="danger">Delete Row</button></td></tr>`:''}`).join('')||'<tr><td colspan="6">No audits match. Change the search or intent filter.</td></tr>'}</tbody></table></div>`}
 
-        <div id="empty-state" class="empty-state">
-          <div class="mono" style="font-size:12px;text-transform:uppercase;letter-spacing:0.12em;opacity:0.8;margin-bottom:6px;">
-            No audit rows logged yet.
-          </div>
-          <div style="font-size:14px;opacity:0.75;">
-            To see the results, first do step 1.
-          </div>
-        </div>
-      </div>
-    </section>
+function arm(b,label,fn){if(b.dataset.armed)return fn();const old=b.textContent;b.dataset.armed=1;b.textContent=label;setTimeout(()=>{delete b.dataset.armed;b.textContent=old},4000)}
+$('#table').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.sort){dir=sort===b.dataset.sort?-dir:1;sort=b.dataset.sort;return renderTable()}
+ if(b.dataset.open){open=open===b.dataset.open?null:b.dataset.open;return renderTable()}
+ const r=rows.find(x=>x.id===open);if(!r)return;
+ if('dup' in b.dataset){const id=newId();rows.push({...r,id,scores:[...r.scores],created:new Date().toISOString()});open=id;save();render();toast(r.id+' duplicated as '+id)}
+ if('del' in b.dataset)arm(b,'Click again to delete '+r.id,()=>{rows=rows.filter(x=>x!==r);open=null;save();render();toast(r.id+' deleted')})};
+$('#table').onchange=e=>{const el=e.target,i=el.dataset.e,r=rows.find(x=>x.id===open);if(i===undefined||!r)return;
+ const v=el.dataset.t==='st'?fromStatus(el.value,r.scores[i]):clamp(el.value);
+ if(v===''){el.value=r.scores[i];return}
+ const t=el.dataset.t;r.scores[i]=v;const ok=save();
+ setTimeout(()=>{const a=document.activeElement,f=a&&a.dataset.e!==undefined?`[data-e="${a.dataset.e}"][data-t="${a.dataset.t}"]`:null;render();if(f)$('#table '+f)?.focus();if(ok)toast(`${r.id}: ${E[i]} updated`)})};
 
-    <section id="step-3" class="block">
-      <div class="section-head">
-        <div class="section-title">
-          <span class="step-badge mono">03</span>
-          <h2>Analysis &amp; Export</h2>
-        </div>
-        <span class="section-meta mono">Synthesized from active matrix rows</span>
-      </div>
+function render(){
+ const n=rows.length,all=rows.flatMap(r=>r.scores),pct=f=>n?Math.round(all.filter(f).length/all.length*100)+'%':'—';
+ $('#kpis').innerHTML=[['Audits',n],['Coverage',pct(v=>v>=1)],['Mean score',n?mean(all).toFixed(2):'—'],['Full YES',pct(v=>v>=4)]].map(([t,v])=>`<div>${t}<b>${v}</b></div>`).join('');
+ const m=E.map((_,i)=>n?mean(rows.map(r=>r.scores[i])):0);
+ $('#bars').innerHTML=E.map((x,i)=>`<div class="score"><span>${x}</span><span class="track"><i style="width:${m[i]*20}%"></i></span><span>${n?m[i].toFixed(2):'—'}</span></div>`).join('');
+ renderTable();
+ if(!n){$('#readout').innerHTML='<p class="empty">To see the results, first do step 1.</p>';return}
+ const r2=m.map(v=>Math.round(v*100)/100),hi=Math.max(...r2),lo=Math.min(...r2),at=v=>E.filter((_,i)=>r2[i]===v).join(', '),tie=hi===lo;
+ const weak=rows.reduce((a,b)=>mean(b.scores)<mean(a.scores)?b:a);
+ const low=rows.filter(r=>r.scores.some(v=>v<4));
+ let gap,act;
+ if(lo>=4){gap='No engine gap: every engine averages 4.0 or higher.';act=low.length?`Averages are strong, but ${low.map(r=>esc(r.id)).join(', ')} still ${low.length>1?'have':'has'} a check below 4.0. Fix ${low.length>1?'those':'that'} first.`:'Keep your cited sources current and re-audit on a regular schedule.'}
+ else if(tie){gap=`All five engines are tied at ${lo.toFixed(2)}. No single engine is the gap.`;act=`Improve shared source coverage, starting with ${esc(weak.id)}: “${esc(weak.prompt)}”.`}
+ else{gap=`Lowest average: ${at(lo)} at ${lo.toFixed(2)}.`;act=`Review ${at(lo)} answers for ${esc(weak.id)} and your other low-scoring prompts, then strengthen the sources those answers should cite.`}
+ $('#readout').innerHTML=`<p><b>Strongest:</b> ${tie?'All engines tied':at(hi)} (${hi.toFixed(2)})<br><b>Spread (max − min):</b> ${(hi-lo).toFixed(2)}<br><b>Gap:</b> ${gap}<br><b>Priority action:</b> ${act}</p><p>Based on ${n} audit${n>1?'s':''}.${n<5?' This is a small sample, so treat it as directional.':''}</p>`}
 
-      <div class="analysis-grid">
-        <div class="analysis-left">
-          <div>
-            <div class="mono" style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.14em;opacity:0.75;margin-bottom:10px;">
-              Executive Readout
-            </div>
-            <p id="analysis-summary" style="margin:0;font-size:18px;line-height:1.5;font-weight:500;">
-              To see the results, first do step 1.
-            </p>
-          </div>
-
-          <div class="mini-cards">
-            <div class="mini-card">
-              <div class="mono" style="font-size:10px;text-transform:uppercase;letter-spacing:0.12em;opacity:0.7;">Strongest Engine</div>
-              <div id="analysis-best-engine" class="mono" style="font-size:14px;font-weight:700;margin-top:4px;">&mdash;</div>
-            </div>
-            <div class="mini-card">
-              <div class="mono" style="font-size:10px;text-transform:uppercase;letter-spacing:0.12em;opacity:0.7;">Biggest Gap</div>
-              <div id="analysis-worst-engine" class="mono text-vermilion" style="font-size:14px;font-weight:700;margin-top:4px;">&mdash;</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="analysis-right">
-          <div class="mono">
-            <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.14em;opacity:0.75;margin-bottom:12px;">
-              Rubric Key
-            </div>
-            <div class="rubric-row">
-              <strong>YES</strong>
-              <span style="opacity:0.8">4.0 &ndash; 5.0 &middot; Cited &amp; accurate</span>
-            </div>
-            <div class="rubric-row">
-              <strong class="text-ochre">PARTIAL</strong>
-              <span style="opacity:0.8">2.0 &ndash; 3.9 &middot; Incomplete / secondary</span>
-            </div>
-            <div class="rubric-row">
-              <strong class="text-vermilion">NO</strong>
-              <span style="opacity:0.8">0.0 &ndash; 1.9 &middot; Omitted / gap</span>
-            </div>
-          </div>
-
-          <div class="no-print">
-            <div class="export-row">
-              <button id="btn-export-csv" type="button" class="btn-primary">Export CSV</button>
-              <button id="btn-export-json" type="button" class="btn-secondary">Export JSON</button>
-              <button id="btn-export-pdf" type="button" class="btn-secondary">Print PDF</button>
-            </div>
-            <button id="btn-clear-all" type="button" class="full-btn">Clear All Saved Audits</button>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <script>
-    const STORAGE_KEY = 'sandra_capsule_aeo_rows_v1';
-    const ENGINES = ['claude', 'chatgpt', 'gemini', 'perplexity', 'copilot'];
-
-    const state = {
-      rows: loadRows(),
-      engineFilter: 'all',
-      intentFilter: 'ALL',
-      search: '',
-      expandedId: null
-    };
-
-    function loadRows() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return [];
-        const parsed = JSON.parse(raw);
-        return Array.isArray(parsed) ? parsed : [];
-      } catch (e) {
-        return [];
-      }
-    }
-
-    function saveRows() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state.rows));
-      } catch (e) {}
-    }
-
-    function buildEngineInputs() {
-      const grid = document.getElementById('engine-inputs-grid');
-      grid.innerHTML = ENGINES.map((eng) => `
-        <div class="engine-box">
-          <div class="engine-name mono">${eng}</div>
-          <div class="engine-controls">
-            <select id="eng-status-${eng}" class="mono">
-              <option value="YES">YES</option>
-              <option value="PARTIAL">PARTIAL</option>
-              <option value="NO">NO</option>
-            </select>
-            <input id="eng-score-${eng}" type="number" min="0" max="5" step="0.1" value="4.0" class="mono" />
-          </div>
-        </div>
-      `).join('');
-    }
-
-    function getStatusFromScore(score) {
-      if (score >= 4.0) return 'YES';
-      if (score >= 2.0) return 'PARTIAL';
-      return 'NO';
-    }
-
-    function getRowView(row) {
-      if (state.engineFilter !== 'all') {
-        const e = row.engines[state.engineFilter];
-        return { status: e.status, score: Number(e.score) };
-      }
-      const vals = ENGINES.map((k) => Number(row.engines[k].score));
-      const avg = vals.reduce((a, b) => a + b, 0) / vals.length;
-      return { status: getStatusFromScore(avg), score: avg };
-    }
-
-    function getFilteredRows() {
-      const q = state.search.trim().toLowerCase();
-      return state.rows.filter((row) => {
-        if (state.intentFilter !== 'ALL' && row.intent !== state.intentFilter) return false;
-        if (q) {
-          const hay = `${row.id} ${row.prompt} ${row.source} ${row.intent}`.toLowerCase();
-          if (!hay.includes(q)) return false;
-        }
-        return true;
-      });
-    }
-
-    function badgeClass(status) {
-      if (status === 'YES') return 'badge-yes';
-      if (status === 'PARTIAL') return 'badge-partial';
-      return 'badge-no';
-    }
-
-    function renderAnalysis(rows) {
-      const countEl = document.getElementById('kpi-count');
-      const covEl = document.getElementById('kpi-coverage');
-      const scoreEl = document.getElementById('kpi-score');
-      const summaryEl = document.getElementById('analysis-summary');
-      const bestEl = document.getElementById('analysis-best-engine');
-      const worstEl = document.getElementById('analysis-worst-engine');
-
-      countEl.textContent = String(rows.length);
-
-      if (!rows.length) {
-        covEl.textContent = '—';
-        scoreEl.textContent = '—';
-        bestEl.textContent = '—';
-        worstEl.textContent = '—';
-        summaryEl.textContent = 'To see the results, first do step 1.';
-        return;
-      }
-
-      let totalWeight = 0;
-      let totalChecks = 0;
-      let scoreSum = 0;
-      const engineTotals = {};
-      ENGINES.forEach((k) => { engineTotals[k] = 0; });
-
-      rows.forEach((row) => {
-        ENGINES.forEach((k) => {
-          const e = row.engines[k];
-          engineTotals[k] += Number(e.score);
-          scoreSum += Number(e.score);
-          totalChecks += 1;
-          if (e.status === 'YES') totalWeight += 1;
-          else if (e.status === 'PARTIAL') totalWeight += 0.5;
-        });
-      });
-
-      const rate = Math.round((totalWeight / totalChecks) * 100);
-      const meanScore = scoreSum / totalChecks;
-
-      covEl.textContent = `${rate}%`;
-      scoreEl.textContent = meanScore.toFixed(2);
-
-      const ranked = ENGINES.map((key) => ({
-        key,
-        avg: engineTotals[key] / rows.length
-      })).sort((a, b) => b.avg - a.avg);
-
-      const best = ranked[0];
-      const worst = ranked[ranked.length - 1];
-
-      bestEl.textContent = `${best.key.toUpperCase()} (${best.avg.toFixed(2)})`;
-      worstEl.textContent = `${worst.key.toUpperCase()} (${worst.avg.toFixed(2)})`;
-
-      summaryEl.textContent =
-        `Across ${rows.length} audited prompt${rows.length === 1 ? '' : 's'}, weighted mention coverage is ${rate}% with a mean rubric score of ${meanScore.toFixed(2)}/5.0. Focus next on improving citations in ${worst.key.toUpperCase()}.`;
-    }
-
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
-    }
-
-    function renderMatrix(rows) {
-      const tbody = document.getElementById('matrix-body');
-      const empty = document.getElementById('empty-state');
-
-      if (!rows.length) {
-        tbody.innerHTML = '';
-        empty.classList.remove('hidden');
-        return;
-      }
-
-      empty.classList.add('hidden');
-      tbody.innerHTML = rows.map((row, idx) => {
-        const view = getRowView(row);
-        const expanded = state.expandedId === row.id;
-        const rowCls = expanded ? 'data-row active-row' : (idx % 2 ? 'data-row alt' : 'data-row');
-
-        const drawer = expanded ? `
-          <tr class="active-row">
-            <td colspan="7" style="padding:18px;border-bottom:1px solid var(--line);">
-              <div class="drawer-grid">
-                ${ENGINES.map((k) => {
-                  const e = row.engines[k];
-                  return `
-                    <div class="drawer-card">
-                      <div class="mono" style="display:flex;justify-content:space-between;font-size:10px;font-weight:700;text-transform:uppercase;margin-bottom:6px;">
-                        <span>${k}</span>
-                        <span>${Number(e.score).toFixed(1)}</span>
-                      </div>
-                      <span class="badge mono ${badgeClass(e.status)}">${e.status}</span>
-                    </div>
-                  `;
-                }).join('')}
-              </div>
-              <div style="margin-top:12px;display:flex;justify-content:flex-end;" class="no-print">
-                <button type="button" data-delete-id="${row.id}" class="btn-secondary text-vermilion">Delete Row</button>
-              </div>
-            </td>
-          </tr>
-        ` : '';
-
-        return `
-          <tr data-row-id="${row.id}" class="${rowCls}">
-            <td class="mono" style="font-size:12px;font-weight:700;">${row.id}</td>
-            <td style="font-weight:500;">${escapeHtml(row.prompt)}</td>
-            <td class="mono" style="font-size:10px;text-transform:uppercase;opacity:0.8;">${escapeHtml(row.intent)}</td>
-            <td><span class="badge mono ${badgeClass(view.status)}">${view.status}</span></td>
-            <td class="mono" style="font-size:12px;opacity:0.85;">${escapeHtml(row.source || '—')}</td>
-            <td class="mono text-right" style="font-size:12px;font-weight:700;">${view.score.toFixed(1)}</td>
-            <td class="mono text-center no-print" style="font-size:12px;">${expanded ? '−' : '+'}</td>
-          </tr>
-          ${drawer}
-        `;
-      }).join('');
-    }
-
-    function render() {
-      const filtered = getFilteredRows();
-      renderMatrix(filtered);
-      renderAnalysis(filtered);
-    }
-
-    function downloadFile(filename, content, type) {
-      const blob = new Blob([content], { type });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = filename;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      URL.revokeObjectURL(url);
-    }
-
-    document.getElementById('audit-form').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const prompt = document.getElementById('input-prompt').value.trim();
-      if (!prompt) return;
-
-      const intent = document.getElementById('input-intent').value;
-      const source = document.getElementById('input-source').value.trim() || 'Unspecified';
-      const nextNum = String(state.rows.length + 1).padStart(2, '0');
-
-      const engines = {};
-      ENGINES.forEach((k) => {
-        const status = document.getElementById(`eng-status-${k}`).value;
-        let score = parseFloat(document.getElementById(`eng-score-${k}`).value);
-        if (Number.isNaN(score)) score = 0;
-        score = Math.max(0, Math.min(5, score));
-        engines[k] = { status, score };
-      });
-
-      const newRow = { id: `AEO-${nextNum}`, prompt, intent, source, engines };
-      state.rows.push(newRow);
-      state.expandedId = newRow.id;
-      saveRows();
-      render();
-      e.target.reset();
-      ENGINES.forEach((k) => {
-        document.getElementById(`eng-score-${k}`).value = '4.0';
-      });
-      document.getElementById('step-2').scrollIntoView({ behavior: 'smooth' });
-    });
-
-    document.getElementById('btn-copy-prompt').addEventListener('click', () => {
-      const text = document.getElementById('input-prompt').value.trim();
-      if (!text) return;
-      navigator.clipboard?.writeText(text);
-    });
-
-    document.getElementById('engine-tabs').addEventListener('click', (e) => {
-      const btn = e.target.closest('button[data-engine]');
-      if (!btn) return;
-      state.engineFilter = btn.dataset.engine;
-      document.querySelectorAll('#engine-tabs .tab-btn').forEach((b) => {
-        b.classList.toggle('active', b.dataset.engine === state.engineFilter);
-      });
-      render();
-    });
-
-    document.getElementById('search-input').addEventListener('input', (e) => {
-      state.search = e.target.value;
-      render();
-    });
-
-    document.getElementById('intent-filter').addEventListener('change', (e) => {
-      state.intentFilter = e.target.value;
-      render();
-    });
-
-    document.getElementById('matrix-body').addEventListener('click', (e) => {
-      const delBtn = e.target.closest('button[data-delete-id]');
-      if (delBtn) {
-        const id = delBtn.dataset.deleteId;
-        state.rows = state.rows.filter((r) => r.id !== id);
-        if (state.expandedId === id) state.expandedId = null;
-        saveRows();
-        render();
-        return;
-      }
-      const tr = e.target.closest('tr[data-row-id]');
-      if (!tr) return;
-      const id = tr.dataset.rowId;
-      state.expandedId = state.expandedId === id ? null : id;
-      render();
-    });
-
-    document.getElementById('btn-export-csv').addEventListener('click', () => {
-      if (!state.rows.length) return;
-      const headers = ['ID', 'Prompt', 'Intent', 'Source', 'Claude', 'ChatGPT', 'Gemini', 'Perplexity', 'Copilot'];
-      const lines = [headers.join(',')];
-      state.rows.forEach((r) => {
-        const vals = [
-          r.id,
-          `"${r.prompt.replace(/"/g, '""')}"`,
-          `"${r.intent}"`,
-          `"${r.source.replace(/"/g, '""')}"`,
-          ...ENGINES.map((k) => `${r.engines[k].status} (${r.engines[k].score})`)
-        ];
-        lines.push(vals.join(','));
-      });
-      downloadFile('the-sandra-capsule-aeo-report.csv', lines.join('\n'), 'text/csv;charset=utf-8');
-    });
-
-    document.getElementById('btn-export-json').addEventListener('click', () => {
-      downloadFile('the-sandra-capsule-aeo-report.json', JSON.stringify(state.rows, null, 2), 'application/json');
-    });
-
-    document.getElementById('btn-export-pdf').addEventListener('click', () => {
-      window.print();
-    });
-
-    document.getElementById('btn-clear-all').addEventListener('click', () => {
-      state.rows = [];
-      state.expandedId = null;
-      saveRows();
-      render();
-    });
-
-    buildEngineInputs();
-    render();
-  </script>
+function download(name,type,text){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);toast(name+' exported')}
+const cell=v=>{let s=String(v??'');if(/^[=+\-@\t\r]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'};
+$('#csv').onclick=()=>{if(!rows.length)return toast('Nothing to export yet.');const head=['ID','Prompt','Intent','Source','Notes',...E.flatMap(x=>[x+' status',x+' score']),'Mean'];
+ download('aeo-audits.csv','text/csv;charset=utf-8','\ufeff'+[head,...rows.map(r=>[r.id,r.prompt,r.intent,r.source,r.notes,...r.scores.flatMap(v=>[status(v),v.toFixed(1)]),mean(r.scores).toFixed(2)])].map(x=>x.map(cell).join(',')).join('\r\n'))};
+$('#json').onclick=()=>rows.length?download('aeo-audits.json','application/json',JSON.stringify({engines:E,exported:new Date().toISOString(),audits:rows},null,2)):toast('Nothing to export yet.');
+$('#print').onclick=()=>{toast('Opening print dialog');window.print()};
+$('#clear').onclick=e=>rows.length?arm(e.target,`Click again to erase ${rows.length} audit(s)`,()=>{rows=[];open=null;save();render();toast('All saved audits cleared')}):toast('There are no saved audits.');
+addEventListener('storage',e=>{if(e.key===KEY)location.reload()});
+render();
+</script>
 </body>
-</html>
+</html>   
