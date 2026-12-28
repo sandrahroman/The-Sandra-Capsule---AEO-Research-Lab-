@@ -4,1013 +4,1127 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>THE SANDRA CAPSULE — AEO RESEARCH LAB</title>
+  <!-- Editorial typography: Inter (neo-grotesque sans) & IBM Plex Mono (tabular numerals & metadata) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;700&display=swap"
-    rel="stylesheet"
-  />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS CDN for responsive grid rhythm -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: '#F6EEDE',
+            cobalt: '#2A388E',
+            ochre: '#C99335',
+            vermilion: '#C86D4D',
+            vellum: '#EAE0CC',
+          },
+          fontFamily: {
+            sans: ['"Inter"', '"Helvetica Neue"', 'Helvetica', 'Arial', 'sans-serif'],
+            mono: ['"IBM Plex Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
   <style>
+    /* Publication-grade Swiss modernist tokens: zero radius, flat ink hierarchy, 1px rules */
     :root {
-      --bg: #F6EEDE;
-      --ink: #2A388E;
-      --mustard: #D39F41;
-      --coral: #DC8462;
-      --skin: #D0A191;
-      --hairline: 1px solid #2A388E;
-      --rule: 2px solid #2A388E;
-      --font-sans: "Space Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif;
-      --font-mono: "IBM Plex Mono", monospace;
+      --paper: #F6EEDE;
+      --cobalt: #2A388E;
+      --vellum: #EAE0CC;
+      --ochre: #C99335;
+      --vermilion: #C86D4D;
     }
 
-    * {
-      box-sizing: border-box;
+    *, *::before, *::after {
       border-radius: 0 !important;
       box-shadow: none !important;
     }
 
-    html,
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--paper);
+    }
+
     body {
-      margin: 0;
-      padding: 0;
-      background: var(--bg);
-      color: var(--ink);
-      font-family: var(--font-sans);
+      background-color: var(--paper);
+      color: var(--cobalt);
+      font-family: 'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif;
       -webkit-font-smoothing: antialiased;
-      line-height: 1.45;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    .container {
-      max-width: 1280px;
-      margin: 0 auto;
-      padding: 0 24px;
-    }
-
-    /* Swiss Poster Header */
-    header.poster-header {
-      border-bottom: var(--rule);
-      padding: 28px 0 24px;
-    }
-
-    .header-grid {
-      display: grid;
-      grid-template-columns: 1.6fr 1fr;
-      gap: 24px;
-      align-items: end;
-    }
-
-    .eyebrow {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      margin-bottom: 10px;
-      display: flex;
-      gap: 10px;
-      align-items: center;
-      flex-wrap: wrap;
-    }
-
-    .num-tag {
-      background: var(--ink);
-      color: var(--bg);
-      padding: 2px 6px;
-      font-weight: 600;
-    }
-
-    h1 {
+      text-rendering: optimizeLegibility;
       margin: 0;
-      font-size: clamp(2.1rem, 5.2vw, 4.3rem);
-      line-height: 0.96;
-      letter-spacing: -0.03em;
-      font-weight: 700;
-      text-transform: uppercase;
+      overflow-x: hidden;
     }
 
-    .subtitle {
-      margin: 14px 0 0;
-      font-size: 1.02rem;
-      max-width: 58ch;
-      font-weight: 400;
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
     }
 
-    .meta-block {
-      border-left: var(--hairline);
-      padding-left: 20px;
-      font-family: var(--font-mono);
-      font-size: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
+    /* Crisp editorial hairline rules */
+    .hair-t { border-top: 1px solid var(--cobalt); }
+    .hair-b { border-bottom: 1px solid var(--cobalt); }
+    .hair-l { border-left: 1px solid var(--cobalt); }
+    .hair-r { border-right: 1px solid var(--cobalt); }
+    .hair-box { border: 1px solid var(--cobalt); }
+    .mast-rule { border-bottom: 2px solid var(--cobalt); }
 
-    .meta-lines {
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
+    /* Quiet surface tones */
+    .bg-vellum-tint { background-color: rgba(234, 224, 204, 0.55); }
+    .bg-row-alt { background-color: rgba(234, 224, 204, 0.28); }
+    .bg-row-active { background-color: rgba(42, 56, 142, 0.055); }
 
-    .action-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .btn {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      padding: 9px 13px;
-      border: var(--hairline);
-      background: var(--bg);
-      color: var(--ink);
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: background 0.12s ease, color 0.12s ease;
-    }
-
-    .btn:hover,
-    .btn.primary {
-      background: var(--ink);
-      color: var(--bg);
-    }
-
-    .btn.primary:hover {
-      background: var(--coral);
-      border-color: var(--coral);
-      color: var(--bg);
-    }
-
-    /* KPI Index Strip */
-    .kpi-strip {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      border-bottom: var(--rule);
-    }
-
-    .kpi-cell {
-      padding: 20px;
-      border-right: var(--hairline);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      min-height: 132px;
-    }
-
-    .kpi-cell:last-child {
-      border-right: none;
-    }
-
-    .kpi-label {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.07em;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .swatch {
-      width: 9px;
-      height: 9px;
-      display: inline-block;
-      flex-shrink: 0;
-    }
-
-    .swatch.blue { background: var(--ink); }
-    .swatch.mustard { background: var(--mustard); }
-    .swatch.coral { background: var(--coral); }
-    .swatch.skin { background: var(--skin); border: 1px solid var(--ink); }
-
-    .kpi-value {
-      font-size: clamp(2rem, 3.6vw, 3.1rem);
-      font-weight: 700;
-      line-height: 1.05;
-      letter-spacing: -0.03em;
-      margin: 12px 0 6px;
-    }
-
-    .kpi-sub {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      opacity: 0.85;
-    }
-
-    /* Controls & Engine Tabs */
-    .controls-section {
-      border-bottom: var(--rule);
-    }
-
-    .engine-tabs {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      border-bottom: var(--hairline);
-    }
-
-    .engine-tab {
-      border: none;
-      border-right: var(--hairline);
-      background: transparent;
-      color: var(--ink);
-      font-family: var(--font-mono);
-      font-size: 12px;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      padding: 14px 12px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .engine-tab:last-child {
-      border-right: none;
-    }
-
-    .engine-tab.active {
-      background: var(--ink);
-      color: var(--bg);
-      font-weight: 600;
-    }
-
-    .engine-score-pill {
-      font-size: 11px;
-      padding: 1px 6px;
-      border: 1px solid currentColor;
-    }
-
-    .filter-bar {
-      padding: 14px 20px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .filter-group {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .filter-label {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.07em;
-      margin-right: 4px;
-    }
-
-    .pill-btn {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      padding: 6px 11px;
-      border: var(--hairline);
-      background: transparent;
-      color: var(--ink);
-      cursor: pointer;
-    }
-
-    .pill-btn.active {
-      background: var(--ink);
-      color: var(--bg);
-    }
-
-    .search-input {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      padding: 7px 11px;
-      border: var(--hairline);
-      background: var(--bg);
-      color: var(--ink);
-      min-width: 220px;
-    }
-
-    .search-input:focus {
-      outline: 2px solid var(--ink);
+    /* Accessible keyboard focus */
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible {
+      outline: 2px solid var(--cobalt);
       outline-offset: -2px;
     }
 
-    /* Benchmark Matrix Table */
-    .table-wrap {
-      overflow-x: auto;
-      border-bottom: var(--rule);
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      text-align: left;
-    }
-
-    th {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.07em;
-      padding: 12px 14px;
-      border-bottom: var(--rule);
-      border-right: var(--hairline);
-      background: rgba(208, 161, 145, 0.22);
-      white-space: nowrap;
-    }
-
-    th:last-child {
-      border-right: none;
-    }
-
-    td {
-      padding: 13px 14px;
-      border-bottom: var(--hairline);
-      border-right: var(--hairline);
-      vertical-align: top;
-      font-size: 0.94rem;
-    }
-
-    td:last-child {
-      border-right: none;
-    }
-
-    tr.data-row {
-      cursor: pointer;
-      transition: background 0.1s ease;
-    }
-
-    tr.data-row:hover {
-      background: rgba(208, 161, 145, 0.28);
-    }
-
-    tr.data-row.expanded {
-      background: rgba(208, 161, 145, 0.42);
-    }
-
-    .mono {
-      font-family: var(--font-mono);
-      font-size: 12px;
-    }
-
-    .status-badge {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      text-transform: uppercase;
-      padding: 3px 7px;
-      display: inline-block;
-      font-weight: 600;
-      white-space: nowrap;
-    }
-
-    .status-YES {
-      background: var(--ink);
-      color: var(--bg);
-    }
-
-    .status-PARTIAL {
-      background: var(--mustard);
-      color: var(--bg);
-    }
-
-    .status-NO {
-      background: var(--coral);
-      color: var(--bg);
-    }
-
-    .drawer-row td {
-      padding: 0;
-      background: rgba(208, 161, 145, 0.35);
-    }
-
-    .drawer-content {
-      padding: 18px 20px;
-      border-bottom: var(--rule);
-    }
-
-    .drawer-grid {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-
-    .engine-card {
-      border: var(--hairline);
-      background: var(--bg);
-      padding: 10px 12px;
-    }
-
-    .engine-card-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 600;
-      margin-bottom: 8px;
-      text-transform: uppercase;
-    }
-
-    .drawer-notes {
-      display: grid;
-      grid-template-columns: 1.3fr 1fr;
-      gap: 18px;
-      border-top: var(--hairline);
-      padding-top: 14px;
-      font-size: 0.92rem;
-    }
-
-    .drawer-notes h4 {
-      margin: 0 0 6px;
-      font-family: var(--font-mono);
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-    }
-
-    /* Methodology & Rubric */
-    .rubric-section {
-      display: grid;
-      grid-template-columns: 1.2fr 1fr;
-      border-bottom: var(--rule);
-    }
-
-    .rubric-col {
-      padding: 24px 20px;
-      border-right: var(--hairline);
-    }
-
-    .rubric-col:last-child {
-      border-right: none;
-    }
-
-    .rubric-col h2 {
-      margin: 0 0 12px;
-      font-size: 1.25rem;
-      text-transform: uppercase;
-      letter-spacing: -0.02em;
-    }
-
-    .rubric-list {
-      margin: 0;
-      padding-left: 18px;
-      font-size: 0.94rem;
-    }
-
-    .rubric-list li {
-      margin-bottom: 8px;
-    }
-
-    .repo-tree {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      border: var(--hairline);
-      padding: 14px;
-      background: rgba(208, 161, 145, 0.2);
-      white-space: pre;
-      overflow-x: auto;
-      line-height: 1.55;
-    }
-
-    /* Footer Colophon */
-    footer.colophon {
-      padding: 20px 0 36px;
-      font-family: var(--font-mono);
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    @media (max-width: 980px) {
-      .header-grid,
-      .rubric-section,
-      .drawer-notes {
-        grid-template-columns: 1fr;
-      }
-
-      .meta-block {
-        border-left: none;
-        border-top: var(--hairline);
-        padding-left: 0;
-        padding-top: 14px;
-      }
-
-      .kpi-strip {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .engine-tabs {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .drawer-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    @media (max-width: 600px) {
-      .kpi-strip,
-      .engine-tabs,
-      .drawer-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
+    /* Editorial print/PDF layout */
     @media print {
-      body {
-        background: var(--bg) !important;
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      @page {
+        size: A4 landscape;
+        margin: 11mm;
+      }
+
+      html, body {
+        background: var(--paper) !important;
+        color: var(--cobalt) !important;
+        font-size: 10.5px !important;
       }
 
       .no-print,
-      .controls-section,
-      .action-row {
+      .sticky-stage-nav,
+      .reset-bar {
         display: none !important;
       }
 
-      .container {
-        max-width: 100%;
-        padding: 0 12px;
+      .sheet-container {
+        max-width: 100% !important;
+        padding: 0 !important;
       }
 
-      .table-wrap {
-        overflow: visible;
+      table {
+        min-width: 0 !important;
+        width: 100% !important;
       }
 
-      tr.data-row,
-      .drawer-content,
-      .kpi-cell,
-      .rubric-col {
+      tr, .print-keep {
         break-inside: avoid;
+        page-break-inside: avoid;
       }
     }
   </style>
 </head>
-<body>
-  <div class="container">
-    <header class="poster-header">
-      <div class="header-grid">
-        <div>
-          <div class="eyebrow">
-            <span class="num-tag">03</span>
-            <span>ANSWER ENGINE OPTIMIZATION BENCHMARK</span>
-            <span>/</span>
-            <span>5 AI ENGINES</span>
-          </div>
-          <h1>THE SANDRA CAPSULE — AEO RESEARCH LAB</h1>
-          <p class="subtitle">
-            Structured multi-engine audit workflow measuring how ChatGPT, Gemini, Claude, Perplexity, and Copilot mention, cite, and score brands across commercial and local prompts.
+<body class="min-h-screen">
+
+  <!-- Sticky Editorial Stage Indicator -->
+  <nav
+    aria-label="Workflow stages"
+    class="sticky-stage-nav sticky top-0 z-30 bg-paper/95 backdrop-blur-[2px] mast-rule no-print">
+    <div class="sheet-container max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12 h-12 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3 min-w-0">
+        <span class="w-2 h-2 bg-cobalt shrink-0"></span>
+        <span class="font-mono text-[10px] sm:text-[11px] font-semibold tracking-[0.14em] uppercase truncate">
+          Sandra Capsule &middot; AEO Lab
+        </span>
+      </div>
+
+      <div class="flex items-center divide-x divide-cobalt hair-box bg-paper shrink-0">
+        <a href="#stage-steps" data-stage-link="steps"
+           class="stage-pill px-2.5 sm:px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.1em] transition-colors">
+          01 Steps
+        </a>
+        <a href="#stage-results" data-stage-link="results"
+           class="stage-pill px-2.5 sm:px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.1em] transition-colors">
+          02 Results
+        </a>
+        <a href="#stage-analysis" data-stage-link="analysis"
+           class="stage-pill px-2.5 sm:px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.1em] transition-colors">
+          03 Analysis
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Publication Sheet -->
+  <div class="sheet-container max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12 pt-8 sm:pt-12 pb-10">
+
+    <!-- Publication Masthead -->
+    <header class="mast-rule pb-8 sm:pb-10">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-5 font-mono text-[10px] tracking-[0.16em] uppercase">
+        <span>Issue 04 &middot; Answer Engine Optimization Benchmark</span>
+        <span id="storage-status-badge" class="px-2 py-0.5 hair-box bg-vellum-tint">Snapshot Mode</span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+        <div class="lg:col-span-8">
+          <h1 class="text-[36px] sm:text-[54px] xl:text-[68px] font-black tracking-[-0.045em] leading-[0.93] uppercase">
+            The Sandra Capsule<br />
+            <span class="font-semibold tracking-[-0.03em] opacity-85">&mdash; AEO Research Lab</span>
+          </h1>
+          <p class="mt-5 text-[15px] sm:text-[16px] leading-[1.6] max-w-2xl text-cobalt/90">
+            A publication-grade editorial audit workflow for testing how Claude, ChatGPT, Gemini,
+            Perplexity, and Copilot mention, cite, and score brands across commercial and local queries.
           </p>
         </div>
 
-        <div class="meta-block">
-          <div class="meta-lines">
-            SNAPSHOT: 2026.Q4 · RUBRIC: 0.0–5.0<br />
-            HOSTING: GITHUB PAGES ($0 STATIC)
-          </div>
-          <div class="action-row no-print">
-            <button id="downloadCsvBtn" class="btn primary" type="button">DOWNLOAD CSV</button>
-            <button id="exportPdfBtn" class="btn" type="button">EXPORT PDF</button>
-            <a
-              class="btn"
-              href="https://github.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              >GITHUB ↗</a
-            >
+        <div class="lg:col-span-4 lg:hair-l lg:pl-7 space-y-4">
+          <dl class="grid grid-cols-2 gap-y-2.5 gap-x-4 font-mono text-[11px] uppercase tabular-nums">
+            <dt class="opacity-65">Edition</dt>
+            <dd class="text-right font-semibold">2026.Q4</dd>
+            <dt class="opacity-65">Rubric</dt>
+            <dd class="text-right font-semibold">0.0 &ndash; 5.0</dd>
+            <dt class="opacity-65">Engines</dt>
+            <dd class="text-right font-semibold">5 Models</dd>
+            <dt class="opacity-65">Logged Rows</dt>
+            <dd id="meta-row-count" class="text-right font-semibold">12 Audits</dd>
+          </dl>
+
+          <div class="pt-2 flex flex-wrap gap-2 no-print">
+            <button id="btn-export-csv" type="button"
+              class="px-3.5 py-2 bg-cobalt text-paper font-mono text-[10px] font-semibold uppercase tracking-[0.12em] hover:opacity-90 transition-opacity cursor-pointer">
+              CSV &darr;
+            </button>
+            <button id="btn-export-json" type="button"
+              class="px-3.5 py-2 hair-box bg-paper text-cobalt font-mono text-[10px] font-semibold uppercase tracking-[0.12em] hover:bg-vellum-tint transition-colors cursor-pointer">
+              JSON &darr;
+            </button>
+            <button id="btn-export-pdf" type="button"
+              class="px-3.5 py-2 hair-box bg-paper text-cobalt font-mono text-[10px] font-semibold uppercase tracking-[0.12em] hover:bg-vellum-tint transition-colors cursor-pointer">
+              PDF &#8599;
+            </button>
           </div>
         </div>
       </div>
     </header>
 
-    <section class="kpi-strip" aria-label="Key Performance Indicators">
-      <div class="kpi-cell">
-        <div class="kpi-label">
-          <span class="swatch blue"></span>
-          <span>PROMPTS IN VIEW</span>
+    <!-- KPI Index Strip -->
+    <section aria-label="Benchmark metrics" class="mast-rule">
+      <div class="grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-cobalt">
+        <div class="py-5 px-4 sm:px-6 hair-r lg:border-r">
+          <div class="font-mono text-[10px] uppercase tracking-[0.14em] opacity-70 mb-2">Prompts in View</div>
+          <div id="kpi-count" class="text-3xl sm:text-4xl font-black tracking-[-0.04em] tabular-nums">12</div>
+          <div class="font-mono text-[10px] opacity-65 mt-1">Filtered audit matrix</div>
         </div>
-        <div id="kpiPrompts" class="kpi-value">0</div>
-        <div id="kpiPromptsSub" class="kpi-sub">Active benchmark matrix</div>
-      </div>
-
-      <div class="kpi-cell">
-        <div class="kpi-label">
-          <span class="swatch mustard"></span>
-          <span>MENTION RATE</span>
+        <div class="py-5 px-4 sm:px-6">
+          <div class="font-mono text-[10px] uppercase tracking-[0.14em] opacity-70 mb-2">Weighted Mention Rate</div>
+          <div id="kpi-mention" class="text-3xl sm:text-4xl font-black tracking-[-0.04em] tabular-nums">--%</div>
+          <div class="font-mono text-[10px] opacity-65 mt-1">YES (1.0) + PARTIAL (0.5)</div>
         </div>
-        <div id="kpiMention" class="kpi-value">0%</div>
-        <div id="kpiMentionSub" class="kpi-sub">YES + PARTIAL across view</div>
-      </div>
-
-      <div class="kpi-cell">
-        <div class="kpi-label">
-          <span class="swatch skin"></span>
-          <span>AVG. SCORE / 5.0</span>
+        <div class="py-5 px-4 sm:px-6 hair-r lg:border-r">
+          <div class="font-mono text-[10px] uppercase tracking-[0.14em] opacity-70 mb-2">Mean Score</div>
+          <div class="flex items-baseline gap-1.5">
+            <span id="kpi-score" class="text-3xl sm:text-4xl font-black tracking-[-0.04em] tabular-nums">-.--</span>
+            <span class="font-mono text-xs opacity-65 tabular-nums">/ 5.0</span>
+          </div>
+          <div id="kpi-engine-note" class="font-mono text-[10px] opacity-65 mt-1">Across 5 AI engines</div>
         </div>
-        <div id="kpiScore" class="kpi-value">0.0</div>
-        <div id="kpiScoreSub" class="kpi-sub">Engine: CLAUDE</div>
-      </div>
-
-      <div class="kpi-cell">
-        <div class="kpi-label">
-          <span class="swatch coral"></span>
-          <span>CITATION GAPS</span>
+        <div class="py-5 px-4 sm:px-6">
+          <div class="font-mono text-[10px] uppercase tracking-[0.14em] opacity-70 mb-2">Citation Gaps</div>
+          <div id="kpi-gaps" class="text-3xl sm:text-4xl font-black tracking-[-0.04em] tabular-nums">0</div>
+          <div class="font-mono text-[10px] opacity-65 mt-1">NO / unlinked responses</div>
         </div>
-        <div id="kpiGaps" class="kpi-value">0</div>
-        <div id="kpiGapsSub" class="kpi-sub">Unlinked or NO responses</div>
       </div>
     </section>
 
-    <section class="controls-section no-print" aria-label="Benchmark Filters">
-      <div id="engineTabs" class="engine-tabs" role="tablist"></div>
+    <!-- ===================================================================== -->
+    <!-- STAGE 01: STEPS / PROMPT BRIEF                                        -->
+    <!-- ===================================================================== -->
+    <section id="stage-steps" class="py-10 sm:py-12 mast-rule scroll-mt-14">
+      <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 mb-6">
+        <div class="flex items-baseline gap-4">
+          <span class="font-mono text-xs font-bold tracking-[0.14em] uppercase px-2 py-0.5 bg-cobalt text-paper">01</span>
+          <h2 class="text-2xl sm:text-3xl font-black tracking-[-0.03em] uppercase">Steps &amp; Prompt Brief</h2>
+        </div>
+        <span class="font-mono text-[10px] uppercase tracking-[0.12em] opacity-70">
+          Protocol: Zero-shot prompt &rarr; 5-engine capture &rarr; local log
+        </span>
+      </div>
 
-      <div class="filter-bar">
-        <div id="intentFilters" class="filter-group">
-          <span class="filter-label">INTENT:</span>
-          <button class="pill-btn active" data-intent="ALL" type="button">ALL</button>
-          <button class="pill-btn" data-intent="COMPARISON" type="button">COMPARISON</button>
-          <button class="pill-btn" data-intent="TRUST & PRICING" type="button">TRUST &amp; PRICING</button>
-          <button class="pill-btn" data-intent="LOCAL / CATEGORY" type="button">LOCAL / CATEGORY</button>
+      <div class="grid grid-cols-1 lg:grid-cols-12 hair-box bg-paper">
+        <!-- Protocol Steps -->
+        <div class="lg:col-span-7 p-5 sm:p-7 lg:hair-r space-y-5">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+            <div class="space-y-1.5">
+              <div class="font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-ochre">Step A &middot; Query</div>
+              <p class="text-sm leading-snug">Copy a buyer or local query and run it in fresh sessions across all five answer engines.</p>
+            </div>
+            <div class="space-y-1.5 sm:hair-l sm:pl-5">
+              <div class="font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-ochre">Step B &middot; Score</div>
+              <p class="text-sm leading-snug">Record YES, PARTIAL, or NO, the cited domain, sentiment, and a 0.0&ndash;5.0 rubric score.</p>
+            </div>
+            <div class="space-y-1.5 sm:hair-l sm:pl-5">
+              <div class="font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-ochre">Step C &middot; Export</div>
+              <p class="text-sm leading-snug">Review synthesized gaps in Stage 03 and export CSV, JSON, or print-ready PDF.</p>
+            </div>
+          </div>
+
+          <!-- Active Brief Composer -->
+          <div class="hair-t pt-5 no-print">
+            <label for="brief-prompt-input" class="block font-mono text-[10px] font-bold uppercase tracking-[0.14em] mb-2">
+              Working Prompt Brief
+            </label>
+            <div class="flex flex-col sm:flex-row gap-2.5">
+              <input
+                id="brief-prompt-input"
+                type="text"
+                value="Korean Cosmetics in Barcelona"
+                placeholder="e.g., Korean Cosmetics in Barcelona"
+                class="flex-1 hair-box bg-paper px-3.5 py-2.5 text-sm font-medium text-cobalt placeholder:text-cobalt/45" />
+              <button id="btn-copy-prompt" type="button"
+                class="px-4 py-2.5 hair-box bg-vellum-tint font-mono text-[10px] font-bold uppercase tracking-[0.12em] hover:bg-cobalt hover:text-paper transition-colors cursor-pointer shrink-0">
+                Copy Prompt
+              </button>
+              <button id="btn-open-logger-brief" type="button"
+                class="px-4 py-2.5 bg-cobalt text-paper font-mono text-[10px] font-bold uppercase tracking-[0.12em] hover:opacity-90 transition-opacity cursor-pointer shrink-0">
+                + Log Audit
+              </button>
+            </div>
+            <div id="brief-feedback" class="mt-2 font-mono text-[10px] uppercase tracking-[0.1em] text-ochre min-h-[16px]"></div>
+          </div>
         </div>
 
-        <input
-          id="searchInput"
-          class="search-input"
-          type="search"
-          placeholder="Filter prompt, source, or fix..."
-          aria-label="Filter prompt, source, or fix"
-        />
+        <!-- 5-Engine Checklist -->
+        <div class="lg:col-span-5 p-5 sm:p-7 bg-row-alt flex flex-col justify-between gap-4">
+          <div>
+            <div class="font-mono text-[10px] font-bold uppercase tracking-[0.14em] mb-3 opacity-75">
+              Target Engine Checklist
+            </div>
+            <div class="grid grid-cols-1 divide-y divide-cobalt/30 hair-box bg-paper font-mono text-xs">
+              <div class="px-3.5 py-2 flex items-center justify-between">
+                <span class="font-semibold">01 / CLAUDE</span>
+                <span class="text-[10px] uppercase opacity-70">Synthesis &amp; Nuance</span>
+              </div>
+              <div class="px-3.5 py-2 flex items-center justify-between">
+                <span class="font-semibold">02 / CHATGPT</span>
+                <span class="text-[10px] uppercase opacity-70">Recall &amp; Framing</span>
+              </div>
+              <div class="px-3.5 py-2 flex items-center justify-between">
+                <span class="font-semibold">03 / GEMINI</span>
+                <span class="text-[10px] uppercase opacity-70">Local &amp; Entity Graph</span>
+              </div>
+              <div class="px-3.5 py-2 flex items-center justify-between">
+                <span class="font-semibold">04 / PERPLEXITY</span>
+                <span class="text-[10px] uppercase opacity-70">Citation Grounding</span>
+              </div>
+              <div class="px-3.5 py-2 flex items-center justify-between">
+                <span class="font-semibold">05 / COPILOT</span>
+                <span class="text-[10px] uppercase opacity-70">Commercial Index</span>
+              </div>
+            </div>
+          </div>
+          <p class="font-mono text-[10px] uppercase tracking-[0.08em] opacity-70">
+            Edits persist locally in browser storage; no backend keys required.
+          </p>
+        </div>
+      </div>
+
+      <!-- Inline Audit Logger Drawer/Panel (Hidden by default) -->
+      <div id="audit-logger-panel" class="hidden mt-5 hair-box bg-vellum-tint p-5 sm:p-7 no-print">
+        <div class="flex items-center justify-between gap-4 hair-b pb-3 mb-5">
+          <div>
+            <div class="font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-vermilion">New Local Audit Entry</div>
+            <h3 class="text-lg font-black tracking-[-0.02em] uppercase">Log 5-Engine Snapshot</h3>
+          </div>
+          <button id="btn-close-logger" type="button"
+            class="px-3 py-1.5 hair-box bg-paper font-mono text-[10px] uppercase tracking-[0.1em] cursor-pointer">
+            Close &times;
+          </button>
+        </div>
+
+        <form id="audit-logger-form" class="space-y-5">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+            <div class="md:col-span-7">
+              <label for="form-prompt" class="block font-mono text-[10px] font-bold uppercase tracking-[0.12em] mb-1.5">Prompt</label>
+              <input id="form-prompt" name="prompt" type="text" required
+                class="w-full hair-box bg-paper px-3 py-2 text-sm text-cobalt" />
+            </div>
+            <div class="md:col-span-3">
+              <label for="form-intent" class="block font-mono text-[10px] font-bold uppercase tracking-[0.12em] mb-1.5">Intent</label>
+              <select id="form-intent" name="intent" class="w-full hair-box bg-paper px-3 py-2 font-mono text-xs text-cobalt">
+                <option value="LOCAL / CATEGORY">LOCAL / CATEGORY</option>
+                <option value="COMPARISON">COMPARISON</option>
+                <option value="TRUST & PRICING">TRUST &amp; PRICING</option>
+              </select>
+            </div>
+            <div class="md:col-span-2">
+              <label for="form-source" class="block font-mono text-[10px] font-bold uppercase tracking-[0.12em] mb-1.5">Primary Source</label>
+              <input id="form-source" name="primarySource" type="text" value="Manual Audit"
+                class="w-full hair-box bg-paper px-3 py-2 font-mono text-xs text-cobalt" />
+            </div>
+          </div>
+
+          <!-- Per-engine inputs -->
+          <div id="form-engines-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+            <!-- Populated by JS -->
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label for="form-snippet" class="block font-mono text-[10px] font-bold uppercase tracking-[0.12em] mb-1.5">Representative Snippet</label>
+              <textarea id="form-snippet" name="snippet" rows="2"
+                placeholder="Summarize what the engines returned..."
+                class="w-full hair-box bg-paper px-3 py-2 font-mono text-xs text-cobalt"></textarea>
+            </div>
+            <div>
+              <label for="form-fix" class="block font-mono text-[10px] font-bold uppercase tracking-[0.12em] mb-1.5">Priority AEO Fix</label>
+              <textarea id="form-fix" name="fix" rows="2"
+                placeholder="Schema, citation, or content recommendation..."
+                class="w-full hair-box bg-paper px-3 py-2 text-xs text-cobalt"></textarea>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-end gap-3">
+            <button type="submit"
+              class="px-5 py-2.5 bg-cobalt text-paper font-mono text-[11px] font-bold uppercase tracking-[0.12em] hover:opacity-90 cursor-pointer">
+              Save to Local Matrix
+            </button>
+          </div>
+        </form>
       </div>
     </section>
 
-    <section class="table-wrap" aria-label="AEO Benchmark Matrix">
-      <table>
-        <thead>
-          <tr>
-            <th>ID</th>
-            <th>INTENT</th>
-            <th>PROMPT</th>
-            <th>MENTIONED</th>
-            <th>CITATION SOURCE</th>
-            <th>SENTIMENT</th>
-            <th>SCORE</th>
-            <th>PRIORITY FIX</th>
-          </tr>
-        </thead>
-        <tbody id="benchmarkBody"></tbody>
-      </table>
-    </section>
-
-    <section class="rubric-section" aria-label="Scoring Rubric and Repository Structure">
-      <div class="rubric-col">
-        <h2>01 / SCORING RUBRIC &amp; WORKFLOW</h2>
-        <ul class="rubric-list">
-          <li><strong>Prompt Bank:</strong> Standardized buyer queries grouped by comparison, trust/pricing, and local category intent.</li>
-          <li><strong>5-Engine Parity:</strong> Identical prompts captured across ChatGPT, Gemini, Claude, Perplexity, and Copilot.</li>
-          <li><strong>YES (4.0–5.0):</strong> Brand named accurately with verified source attribution and current positioning.</li>
-          <li><strong>PARTIAL (2.0–3.9):</strong> Mentioned with missing attributes, thin citations, or outdated pricing context.</li>
-          <li><strong>NO (0.0–1.9):</strong> Omitted in favor of competitors; logged as a schema, PR citation, or comparison-page gap.</li>
-        </ul>
+    <!-- ===================================================================== -->
+    <!-- STAGE 02: RESULTS / ENGINE MATRIX                                     -->
+    <!-- ===================================================================== -->
+    <section id="stage-results" class="py-10 sm:py-12 mast-rule scroll-mt-14">
+      <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 mb-6">
+        <div class="flex items-baseline gap-4">
+          <span class="font-mono text-xs font-bold tracking-[0.14em] uppercase px-2 py-0.5 bg-cobalt text-paper">02</span>
+          <h2 class="text-2xl sm:text-3xl font-black tracking-[-0.03em] uppercase">Results &amp; Engine Matrix</h2>
+        </div>
+        <span class="font-mono text-[10px] uppercase tracking-[0.12em] opacity-70">
+          Click any row to inspect 5-engine drawer
+        </span>
       </div>
 
-      <div class="rubric-col">
-        <h2>02 / GITHUB REPO LAYOUT</h2>
-        <div class="repo-tree">aeo-research-lab/
-├── index.html              # This Swiss dashboard
-├── rubric.md               # Grading weights &amp; QA rules
-├── prompts/
-│   └── buyer-prompts.json  # Funnel-tagged prompts
-└── data/snapshots/
-    └── 2026-q4-5-engines.csv</div>
+      <!-- Filter Toolbar -->
+      <div class="hair-box bg-paper mb-6 no-print">
+        <div class="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-cobalt">
+          <!-- Engine Tabs -->
+          <div class="lg:col-span-7 p-3.5 flex flex-wrap items-center gap-1.5" id="engine-tabs" role="tablist" aria-label="AI Engine Tabs">
+            <!-- Injected by JS -->
+          </div>
+          <!-- Search + Intent -->
+          <div class="lg:col-span-5 p-3.5 flex flex-col sm:flex-row gap-2">
+            <input
+              id="search-input"
+              type="search"
+              placeholder="Search prompt, source, or fix..."
+              class="flex-1 hair-box bg-paper px-3 py-1.5 font-mono text-xs text-cobalt placeholder:text-cobalt/45" />
+            <select
+              id="intent-select"
+              aria-label="Filter by intent"
+              class="hair-box bg-paper px-3 py-1.5 font-mono text-[11px] uppercase text-cobalt">
+              <option value="ALL">ALL INTENTS</option>
+              <option value="COMPARISON">COMPARISON</option>
+              <option value="TRUST & PRICING">TRUST &amp; PRICING</option>
+              <option value="LOCAL / CATEGORY">LOCAL / CATEGORY</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Matrix Table -->
+      <div class="w-full overflow-x-auto hair-box bg-paper">
+        <table class="w-full border-collapse text-left min-w-[760px]">
+          <thead>
+            <tr class="bg-cobalt text-paper font-mono text-[10px] uppercase tracking-[0.14em]">
+              <th class="py-3 px-4 w-20 font-semibold">ID</th>
+              <th class="py-3 px-4 font-semibold">Prompt</th>
+              <th class="py-3 px-4 w-36 font-semibold">Intent</th>
+              <th class="py-3 px-4 w-28 font-semibold">Status</th>
+              <th class="py-3 px-4 w-44 font-semibold">Citation Source</th>
+              <th class="py-3 px-4 w-24 text-right font-semibold">Score</th>
+              <th class="py-3 px-3 w-10 text-center font-semibold">&plus;</th>
+            </tr>
+          </thead>
+          <tbody id="matrix-body" class="divide-y divide-cobalt/35">
+            <!-- Injected by JS -->
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Empty State with One-Click Audit Logging -->
+      <div id="empty-state" class="hidden hair-box hair-t-0 bg-vellum-tint p-8 sm:p-12 text-center space-y-4">
+        <div class="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-vermilion">
+          No Saved Snapshot Matches
+        </div>
+        <p id="empty-query-label" class="text-base sm:text-lg font-semibold max-w-xl mx-auto">
+          No benchmark rows match your current query.
+        </p>
+        <div class="pt-1 no-print">
+          <button id="btn-log-empty-query" type="button"
+            class="px-5 py-2.5 bg-cobalt text-paper font-mono text-[11px] font-bold uppercase tracking-[0.12em] hover:opacity-90 cursor-pointer">
+            Log this prompt as a new audit
+          </button>
+        </div>
       </div>
     </section>
 
-    <footer class="colophon">
-      <span>the sandra capsule</span>
-      <span>AEO RESEARCH LAB · STATIC SNAPSHOT WORKFLOW</span>
+    <!-- ===================================================================== -->
+    <!-- STAGE 03: ANALYSIS & EXPORT                                           -->
+    <!-- ===================================================================== -->
+    <section id="stage-analysis" class="py-10 sm:py-12 mast-rule scroll-mt-14 print-keep">
+      <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 mb-6">
+        <div class="flex items-baseline gap-4">
+          <span class="font-mono text-xs font-bold tracking-[0.14em] uppercase px-2 py-0.5 bg-cobalt text-paper">03</span>
+          <h2 class="text-2xl sm:text-3xl font-black tracking-[-0.03em] uppercase">Analysis &amp; Export</h2>
+        </div>
+        <span class="font-mono text-[10px] uppercase tracking-[0.12em] opacity-70">
+          Synthesized from active matrix rows
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 hair-box bg-paper">
+        <!-- Editorial Synthesis -->
+        <div class="lg:col-span-7 p-6 sm:p-8 lg:hair-r space-y-5">
+          <div>
+            <div class="font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-ochre mb-2">
+              Executive Readout
+            </div>
+            <p id="analysis-summary" class="text-base leading-relaxed font-medium">
+              Calculating engine spread and citation gaps...
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 hair-t pt-5 font-mono text-xs">
+            <div class="hair-box p-3.5 bg-row-alt">
+              <div class="text-[10px] uppercase tracking-[0.12em] opacity-70 mb-1">Strongest Engine</div>
+              <div id="analysis-best-engine" class="font-bold text-sm tabular-nums">&mdash;</div>
+            </div>
+            <div class="hair-box p-3.5 bg-row-alt">
+              <div class="text-[10px] uppercase tracking-[0.12em] opacity-70 mb-1">Biggest Gap</div>
+              <div id="analysis-worst-engine" class="font-bold text-sm tabular-nums text-vermilion">&mdash;</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Rubric & Export Actions -->
+        <div class="lg:col-span-5 p-6 sm:p-8 bg-row-alt flex flex-col justify-between gap-6">
+          <div class="space-y-3 font-mono text-[11px]">
+            <div class="text-[10px] font-bold uppercase tracking-[0.14em] opacity-75">Rubric Key</div>
+            <div class="flex items-center justify-between hair-b pb-2">
+              <span class="font-bold">YES</span>
+              <span class="opacity-80">4.0 &ndash; 5.0 &middot; Cited &amp; accurate</span>
+            </div>
+            <div class="flex items-center justify-between hair-b pb-2">
+              <span class="font-bold text-ochre">PARTIAL</span>
+              <span class="opacity-80">2.0 &ndash; 3.9 &middot; Incomplete / secondary</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-vermilion">NO</span>
+              <span class="opacity-80">0.0 &ndash; 1.9 &middot; Omitted / gap</span>
+            </div>
+          </div>
+
+          <div class="space-y-2.5 no-print">
+            <div class="grid grid-cols-3 gap-2">
+              <button id="btn-analysis-csv" type="button"
+                class="py-2.5 bg-cobalt text-paper font-mono text-[10px] font-bold uppercase tracking-[0.1em] cursor-pointer">
+                Export CSV
+              </button>
+              <button id="btn-analysis-json" type="button"
+                class="py-2.5 hair-box bg-paper font-mono text-[10px] font-bold uppercase tracking-[0.1em] cursor-pointer">
+                Export JSON
+              </button>
+              <button id="btn-analysis-pdf" type="button"
+                class="py-2.5 hair-box bg-paper font-mono text-[10px] font-bold uppercase tracking-[0.1em] cursor-pointer">
+                Print PDF
+              </button>
+            </div>
+            <button id="btn-restore-defaults" type="button"
+              class="w-full py-2 hair-box bg-paper font-mono text-[10px] uppercase tracking-[0.12em] opacity-80 hover:opacity-100 cursor-pointer">
+              Restore Default Snapshot Only
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Colophon -->
+    <footer class="pt-6 pb-4 flex flex-col sm:flex-row justify-between gap-2 font-mono text-[10px] uppercase tracking-[0.12em] opacity-75">
+      <span>&copy; 2026 Sandra Huayanay Rom&aacute;n &middot; AEO Research Lab</span>
+      <span class="lowercase tracking-[0.06em] font-semibold">the sandra capsule</span>
     </footer>
   </div>
 
-  <script>
-    const ENGINES = ["Claude", "ChatGPT", "Gemini", "Perplexity", "Copilot"];
+  <!-- Bottom Reset Bar (Hidden in @media print) -->
+  <div class="reset-bar mast-rule hair-t bg-vellum-tint no-print">
+    <div class="sheet-container max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12 py-3.5 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <div class="font-mono text-[10px] uppercase tracking-[0.12em] opacity-80 text-center sm:text-left">
+        Clears localStorage drafts &amp; reloads the lab to a clean slate.
+      </div>
+      <button
+        id="btn-f5-reset"
+        type="button"
+        class="px-4 py-2 hair-box bg-paper text-cobalt font-mono text-[11px] font-bold uppercase tracking-[0.14em] hover:bg-cobalt hover:text-paper transition-colors cursor-pointer">
+        F5 TO START ALL OVER
+      </button>
+    </div>
+  </div>
 
-    const BENCHMARK_DATA = [
+  <script>
+    const STORAGE_KEY = 'sandra_capsule_aeo_rows_v1';
+    const ENGINE_KEYS = ['claude', 'chatgpt', 'gemini', 'perplexity', 'copilot'];
+    const ENGINE_TABS = [
+      { id: 'all', label: 'ALL ENGINES' },
+      { id: 'claude', label: 'CLAUDE' },
+      { id: 'chatgpt', label: 'CHATGPT' },
+      { id: 'gemini', label: 'GEMINI' },
+      { id: 'perplexity', label: 'PERPLEXITY' },
+      { id: 'copilot', label: 'COPILOT' }
+    ];
+
+    const DEFAULT_DATA = [
       {
-        id: "P-01",
-        intent: "COMPARISON",
-        prompt: "Best MarTech & CRM operations agencies for mid-market EU teams?",
-        snippet: "Synthesizes positioning trade-offs clearly, noting strong HubSpot governance over generic retainers.",
-        fix: "Publish a side-by-side comparison page with verified SLA benchmarks.",
+        id: 'AEO-01',
+        prompt: 'Best HubSpot CRM ops consultants in Barcelona for B2C scale-ups',
+        intent: 'LOCAL / CATEGORY',
+        primarySource: 'Official Site + Clutch',
+        snippet: 'Top-cited partners emphasize SLA auditing, lifecycle automation, and bilingual EN/ES onboarding.',
+        fix: 'Publish a bilingual service-area page with LocalBusiness + Service JSON-LD and verified case studies.',
         engines: {
-          Claude: { status: "YES", source: "clutch.co", sentiment: "Positive", score: 4.6 },
-          ChatGPT: { status: "PARTIAL", source: "g2.com", sentiment: "Neutral", score: 3.4 },
-          Gemini: { status: "PARTIAL", source: "linkedin.com", sentiment: "Neutral", score: 3.2 },
-          Perplexity: { status: "YES", source: "hubspot.com/solutions", sentiment: "Positive", score: 4.4 },
-          Copilot: { status: "NO", source: "none", sentiment: "Missing", score: 1.2 }
+          claude:     { status: 'PARTIAL', score: 3.4, source: 'Agency Listicle' },
+          chatgpt:    { status: 'YES',     score: 4.4, source: 'Official Site' },
+          gemini:     { status: 'YES',     score: 4.6, source: 'Google Business' },
+          perplexity: { status: 'YES',     score: 4.5, source: 'Clutch Directory' },
+          copilot:    { status: 'PARTIAL', score: 3.2, source: 'Bing Places' }
         }
       },
       {
-        id: "P-02",
-        intent: "LOCAL / CATEGORY",
-        prompt: "Barcelona specialists for Answer Engine Optimization and AI search audits",
-        snippet: "Highlights local context well when portfolio entities are linked, but lacks third-party press citations.",
-        fix: "Add JSON-LD Organization + Person schema and earn 2 local editorial mentions.",
+        id: 'AEO-02',
+        prompt: 'Brandwatch vs. Semrush for consumer sentiment and SEO tracking',
+        intent: 'COMPARISON',
+        primarySource: 'G2 + Vendor Docs',
+        snippet: 'Semrush leads on keyword intent and technical audits; Brandwatch is cited for social listening.',
+        fix: 'Add a factual head-to-head comparison matrix with FAQPage schema and G2 citations.',
         engines: {
-          Claude: { status: "PARTIAL", source: "thesandracapsule", sentiment: "Positive", score: 3.8 },
-          ChatGPT: { status: "NO", source: "none", sentiment: "Missing", score: 1.5 },
-          Gemini: { status: "PARTIAL", source: "euncet.es", sentiment: "Neutral", score: 3.1 },
-          Perplexity: { status: "YES", source: "bmmconf.org", sentiment: "Positive", score: 4.2 },
-          Copilot: { status: "NO", source: "none", sentiment: "Missing", score: 1.0 }
+          claude:     { status: 'YES',     score: 4.7, source: 'Editorial Review' },
+          chatgpt:    { status: 'YES',     score: 4.5, source: 'G2 Reviews' },
+          gemini:     { status: 'YES',     score: 4.2, source: 'Vendor Docs' },
+          perplexity: { status: 'YES',     score: 4.8, source: 'G2 + Vendor Docs' },
+          copilot:    { status: 'PARTIAL', score: 3.6, source: 'Tech Blog' }
         }
       },
       {
-        id: "P-03",
-        intent: "TRUST & PRICING",
-        prompt: "How to audit HubSpot lifecycle stages and SLA bottlenecks before hiring?",
-        snippet: "Strong diagnostic framing; references public playbooks more often than proprietary templates.",
-        fix: "Release a public SLA audit checklist with clear implementation timelines.",
+        id: 'AEO-03',
+        prompt: 'Transparent pricing for invisible aligners in Eixample, Barcelona',
+        intent: 'TRUST & PRICING',
+        primarySource: 'Clinic FAQ Page',
+        snippet: 'Ranges appear across listings, though several clinics omit itemized retainer fees.',
+        fix: 'Publish itemized pricing bands, financing FAQ markup, and verified patient review summaries.',
         engines: {
-          Claude: { status: "YES", source: "academy.hubspot.com", sentiment: "Positive", score: 4.5 },
-          ChatGPT: { status: "YES", source: "blog.hubspot.com", sentiment: "Positive", score: 4.3 },
-          Gemini: { status: "PARTIAL", source: "support.google.com", sentiment: "Neutral", score: 3.5 },
-          Perplexity: { status: "YES", source: "ops-playbook.io", sentiment: "Positive", score: 4.1 },
-          Copilot: { status: "PARTIAL", source: "learn.microsoft.com", sentiment: "Neutral", score: 3.3 }
+          claude:     { status: 'NO',      score: 1.8, source: 'Uncited Summary' },
+          chatgpt:    { status: 'PARTIAL', score: 3.1, source: 'Aggregated Forum' },
+          gemini:     { status: 'YES',     score: 4.3, source: 'Google Maps FAQ' },
+          perplexity: { status: 'YES',     score: 4.0, source: 'Clinic FAQ Page' },
+          copilot:    { status: 'PARTIAL', score: 2.9, source: 'Directory Listing' }
         }
       },
       {
-        id: "P-04",
-        intent: "COMPARISON",
-        prompt: "GA4 + GTM attribution vs. CRM-first revenue reporting for B2B",
-        snippet: "Accurate distinction between ad-platform clicks and CRM pipeline velocity.",
-        fix: "Document UTM-to-CRM hygiene rules in an indexable case study.",
+        id: 'AEO-04',
+        prompt: 'Best sustainable Spanish fashion platforms with circular resale',
+        intent: 'LOCAL / CATEGORY',
+        primarySource: 'Press / Vogue ES',
+        snippet: 'Circular platforms are ranked by traceability reports, B-Corp status, and resale terms.',
+        fix: 'Release an annual impact data sheet and earn Tier-1 editorial coverage with direct links.',
         engines: {
-          Claude: { status: "YES", source: "analytics.google.com", sentiment: "Positive", score: 4.7 },
-          ChatGPT: { status: "YES", source: "semrush.com", sentiment: "Positive", score: 4.4 },
-          Gemini: { status: "YES", source: "thinkwithgoogle.com", sentiment: "Positive", score: 4.5 },
-          Perplexity: { status: "PARTIAL", source: "reddit.com/r/marketing", sentiment: "Mixed", score: 3.0 },
-          Copilot: { status: "PARTIAL", source: "dynamics.microsoft.com", sentiment: "Neutral", score: 3.6 }
+          claude:     { status: 'YES',     score: 4.4, source: 'Sustainability Report' },
+          chatgpt:    { status: 'PARTIAL', score: 3.5, source: 'Editorial Listicle' },
+          gemini:     { status: 'PARTIAL', score: 3.3, source: 'Press Release' },
+          perplexity: { status: 'YES',     score: 4.2, source: 'Vogue ES + B-Corp' },
+          copilot:    { status: 'NO',      score: 1.7, source: 'No Citation' }
         }
       },
       {
-        id: "P-05",
-        intent: "TRUST & PRICING",
-        prompt: "What does an AI search visibility benchmark cost for a Seed–Series B brand?",
-        snippet: "Engines default to broad agency ranges because transparent package tiers are missing.",
-        fix: "Publish scope bands (snapshot vs. quarterly tracking) in plain text.",
+        id: 'AEO-05',
+        prompt: 'Is Korean skincare brand Miin Cosmetics safe for sensitive skin?',
+        intent: 'TRUST & PRICING',
+        primarySource: 'Official INCI Glossary',
+        snippet: 'Responses note curated sensitive-skin lines, though some omit dermatologist-reviewed pages.',
+        fix: 'Add structured INCI tables, FAQ schema, and authoritative editorial citations.',
         engines: {
-          Claude: { status: "PARTIAL", source: "search-benchmarks.org", sentiment: "Neutral", score: 3.2 },
-          ChatGPT: { status: "NO", source: "none", sentiment: "Missing", score: 1.4 },
-          Gemini: { status: "NO", source: "none", sentiment: "Missing", score: 1.1 },
-          Perplexity: { status: "PARTIAL", source: "ahrefs.com/blog", sentiment: "Neutral", score: 3.3 },
-          Copilot: { status: "NO", source: "none", sentiment: "Missing", score: 1.0 }
+          claude:     { status: 'YES',     score: 4.1, source: 'Official Glossary' },
+          chatgpt:    { status: 'YES',     score: 4.0, source: 'Reddit + Retail' },
+          gemini:     { status: 'PARTIAL', score: 3.4, source: 'Retail Page' },
+          perplexity: { status: 'YES',     score: 4.6, source: 'Official INCI + PR' },
+          copilot:    { status: 'PARTIAL', score: 3.0, source: 'Bing Shopping' }
         }
       },
       {
-        id: "P-06",
-        intent: "LOCAL / CATEGORY",
-        prompt: "Bilingual (EN/ES/FR) RevOps & MarTech workflows for European expansion",
-        snippet: "Captures localization nuances well in long-form answers; sparse structured citations.",
-        fix: "Add multilingual FAQ blocks and canonical hreflang metadata.",
+        id: 'AEO-06',
+        prompt: 'HubSpot Operations Hub vs. Salesforce Flow for SLA automation',
+        intent: 'COMPARISON',
+        primarySource: 'Official Knowledge Base',
+        snippet: 'HubSpot is cited for faster mid-market setup; Salesforce Flow for complex multi-object routing.',
+        fix: 'Publish an architecture comparison table covering API limits, maintenance, and SLA triggers.',
         engines: {
-          Claude: { status: "YES", source: "linkedin.com/in/sandra-roman", sentiment: "Positive", score: 4.3 },
-          ChatGPT: { status: "PARTIAL", source: "euro-ops.eu", sentiment: "Neutral", score: 3.4 },
-          Gemini: { status: "PARTIAL", source: "accenture.com", sentiment: "Neutral", score: 3.1 },
-          Perplexity: { status: "PARTIAL", source: "sifted.eu", sentiment: "Positive", score: 3.7 },
-          Copilot: { status: "NO", source: "none", sentiment: "Missing", score: 1.3 }
+          claude:     { status: 'YES',     score: 4.8, source: 'Official Docs' },
+          chatgpt:    { status: 'YES',     score: 4.7, source: 'Official Docs' },
+          gemini:     { status: 'YES',     score: 4.5, source: 'Developer Blog' },
+          perplexity: { status: 'YES',     score: 4.6, source: 'Community + Docs' },
+          copilot:    { status: 'YES',     score: 4.2, source: 'Microsoft Learn' }
         }
       }
     ];
 
-    let activeEngine = "Claude";
-    let activeIntent = "ALL";
-    let searchQuery = "";
-    const expandedIds = new Set();
+    function loadRows() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(DEFAULT_DATA);
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) && parsed.length ? parsed : structuredClone(DEFAULT_DATA);
+      } catch (_) {
+        return structuredClone(DEFAULT_DATA);
+      }
+    }
+
+    function saveRows(rows) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(rows));
+        updateStorageBadge(true);
+      } catch (_) {}
+    }
+
+    function updateStorageBadge(isCustom) {
+      const el = document.getElementById('storage-status-badge');
+      if (!el) return;
+      el.textContent = isCustom ? 'Local Storage Active' : 'Snapshot Mode';
+    }
+
+    const state = {
+      rows: loadRows(),
+      engine: 'all',
+      intent: 'ALL',
+      search: '',
+      expandedId: null
+    };
 
     function getFilteredRows() {
-      const q = searchQuery.trim().toLowerCase();
-      return BENCHMARK_DATA.filter((row) => {
-        const matchesIntent = activeIntent === "ALL" || row.intent === activeIntent;
-        if (!matchesIntent) return false;
-        if (!q) return true;
-        const eng = row.engines[activeEngine];
-        return (
-          row.id.toLowerCase().includes(q) ||
-          row.prompt.toLowerCase().includes(q) ||
-          row.fix.toLowerCase().includes(q) ||
-          eng.source.toLowerCase().includes(q) ||
-          eng.status.toLowerCase().includes(q)
-        );
+      const q = state.search.trim().toLowerCase();
+      return state.rows.filter(row => {
+        const intentOk = state.intent === 'ALL' || row.intent === state.intent;
+        const textOk = !q || [row.id, row.prompt, row.intent, row.primarySource, row.fix]
+          .join(' ')
+          .toLowerCase()
+          .includes(q);
+        return intentOk && textOk;
       });
     }
 
-    function escapeCsv(val) {
-      const str = String(val ?? "");
-      return `"${str.replace(/"/g, '""')}"`;
+    function getRowView(row) {
+      if (state.engine !== 'all') {
+        const ev = row.engines[state.engine] || { status: 'NO', score: 0, source: 'N/A' };
+        return { status: ev.status, score: Number(ev.score) || 0, source: ev.source };
+      }
+      const list = ENGINE_KEYS.map(k => row.engines[k] || { status: 'NO', score: 0, source: row.primarySource });
+      const score = list.reduce((s, x) => s + (Number(x.score) || 0), 0) / list.length;
+      const yes = list.filter(x => x.status === 'YES').length;
+      const no = list.filter(x => x.status === 'NO').length;
+      let status = 'PARTIAL';
+      if (yes >= 3 && score >= 3.9) status = 'YES';
+      else if (no >= 3 || score < 2.2) status = 'NO';
+      return { status, score, source: row.primarySource };
     }
 
-    function downloadFilteredCsv() {
+    function statusTag(status) {
+      if (status === 'YES') return 'bg-cobalt text-paper border border-cobalt';
+      if (status === 'PARTIAL') return 'bg-vellum-tint text-cobalt border border-cobalt';
+      return 'bg-paper text-vermilion border border-vermilion';
+    }
+
+    function renderEngineTabs() {
+      const container = document.getElementById('engine-tabs');
+      container.innerHTML = ENGINE_TABS.map(tab => {
+        const active = state.engine === tab.id;
+        return `
+          <button
+            type="button"
+            role="tab"
+            aria-selected="${active}"
+            data-engine="${tab.id}"
+            class="engine-tab px-3 py-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.1em] cursor-pointer transition-colors ${
+              active ? 'bg-cobalt text-paper' : 'bg-paper text-cobalt hover:bg-vellum-tint'
+            }">
+            ${tab.label}
+          </button>
+        `;
+      }).join('');
+
+      container.querySelectorAll('.engine-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.engine = btn.dataset.engine;
+          render();
+        });
+      });
+    }
+
+    function renderKPIsAndAnalysis(rows) {
+      document.getElementById('meta-row-count').textContent = `${state.rows.length} Audits`;
+      document.getElementById('kpi-count').textContent = String(rows.length);
+
+      const keys = state.engine === 'all' ? ENGINE_KEYS : [state.engine];
+      document.getElementById('kpi-engine-note').textContent =
+        state.engine === 'all' ? 'Across 5 AI engines' : `Focused on ${state.engine.toUpperCase()}`;
+
+      if (!rows.length) {
+        document.getElementById('kpi-mention').textContent = '0%';
+        document.getElementById('kpi-score').textContent = '0.00';
+        document.getElementById('kpi-gaps').textContent = '0';
+        document.getElementById('analysis-summary').textContent =
+          'No rows in the current filter. Log a new prompt above or clear the search filter.';
+        document.getElementById('analysis-best-engine').textContent = '—';
+        document.getElementById('analysis-worst-engine').textContent = '—';
+        return;
+      }
+
+      let points = 0;
+      let scoreSum = 0;
+      let checks = 0;
+      let gaps = 0;
+
+      const engineTotals = Object.fromEntries(ENGINE_KEYS.map(k => [k, { sum: 0, n: 0 }]));
+      rows.forEach(r => {
+        ENGINE_KEYS.forEach(k => {
+          const ev = r.engines[k];
+          if (!ev) return;
+          engineTotals[k].sum += Number(ev.score) || 0;
+          engineTotals[k].n += 1;
+        });
+        keys.forEach(k => {
+          const ev = r.engines[k];
+          if (!ev) return;
+          checks += 1;
+          scoreSum += Number(ev.score) || 0;
+          if (ev.status === 'YES') points += 1;
+          else if (ev.status === 'PARTIAL') points += 0.5;
+          else gaps += 1;
+        });
+      });
+
+      const rate = checks ? Math.round((points / checks) * 100) : 0;
+      const mean = checks ? (scoreSum / checks).toFixed(2) : '0.00';
+
+      document.getElementById('kpi-mention').textContent = `${rate}%`;
+      document.getElementById('kpi-score').textContent = mean;
+      document.getElementById('kpi-gaps').textContent = String(gaps);
+
+      const ranked = ENGINE_KEYS
+        .map(k => ({ key: k, avg: engineTotals[k].n ? engineTotals[k].sum / engineTotals[k].n : 0 }))
+        .sort((a, b) => b.avg - a.avg);
+
+      const best = ranked[0];
+      const worst = ranked[ranked.length - 1];
+
+      document.getElementById('analysis-best-engine').textContent =
+        `${best.key.toUpperCase()} (${best.avg.toFixed(2)})`;
+      document.getElementById('analysis-worst-engine').textContent =
+        `${worst.key.toUpperCase()} (${worst.avg.toFixed(2)})`;
+
+      document.getElementById('analysis-summary').textContent =
+        `Across ${rows.length} audited prompt${rows.length === 1 ? '' : 's'}, weighted mention coverage is ${rate}% with a mean rubric score of ${mean}/5.0 and ${gaps} citation gap${gaps === 1 ? '' : 's'}. Prioritize structured entity markup and authoritative source citations on ${worst.key.toUpperCase()}.`;
+    }
+
+    function renderMatrix(rows) {
+      const tbody = document.getElementById('matrix-body');
+      const empty = document.getElementById('empty-state');
+
+      if (!rows.length) {
+        tbody.innerHTML = '';
+        empty.classList.remove('hidden');
+        const queryText = state.search.trim() || document.getElementById('brief-prompt-input').value.trim() || 'this query';
+        document.getElementById('empty-query-label').textContent =
+          `No saved audit matches "${queryText}".`;
+        return;
+      }
+      empty.classList.add('hidden');
+
+      tbody.innerHTML = rows.map((row, idx) => {
+        const view = getRowView(row);
+        const expanded = state.expandedId === row.id;
+        const rowBg = expanded ? 'bg-row-active' : (idx % 2 ? 'bg-row-alt hover:bg-row-active' : 'bg-paper hover:bg-row-active');
+
+        const drawer = expanded ? `
+          <tr class="bg-row-active">
+            <td colspan="7" class="p-4 sm:p-6 hair-t">
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 hair-box bg-paper mb-4 divide-y sm:divide-y-0 sm:divide-x divide-cobalt/40">
+                ${ENGINE_KEYS.map(k => {
+                  const ev = row.engines[k] || { status: 'NO', score: 0, source: 'N/A' };
+                  const focus = state.engine === k ? 'bg-vellum-tint' : '';
+                  return `
+                    <div class="p-3.5 ${focus}">
+                      <div class="flex items-center justify-between font-mono text-[11px] font-bold uppercase mb-2">
+                        <span>${k}</span>
+                        <span class="tabular-nums">${Number(ev.score).toFixed(1)}</span>
+                      </div>
+                      <span class="inline-block px-2 py-0.5 font-mono text-[9px] font-bold uppercase tracking-[0.1em] ${statusTag(ev.status)}">
+                        ${ev.status}
+                      </span>
+                      <div class="mt-2 font-mono text-[10px] opacity-75 truncate" title="${ev.source}">
+                        ${ev.source}
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+              <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                <div class="hair-box bg-paper p-4">
+                  <div class="font-mono text-[10px] font-bold uppercase tracking-[0.12em] opacity-65 mb-1">Snippet</div>
+                  <p class="font-mono text-xs leading-relaxed">${row.snippet || 'No snippet recorded.'}</p>
+                </div>
+                <div class="hair-box bg-paper p-4 border-l-4 border-l-vermilion">
+                  <div class="font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-vermilion mb-1">Priority Fix</div>
+                  <p class="text-xs sm:text-sm leading-relaxed">${row.fix || 'Add structured schema and primary citations.'}</p>
+                </div>
+              </div>
+            </td>
+          </tr>
+        ` : '';
+
+        return `
+          <tr data-id="${row.id}" class="matrix-row cursor-pointer transition-colors ${rowBg}">
+            <td class="py-3.5 px-4 font-mono text-[11px] font-bold tabular-nums whitespace-nowrap">${row.id}</td>
+            <td class="py-3.5 px-4 text-sm font-medium leading-snug">${row.prompt}</td>
+            <td class="py-3.5 px-4 font-mono text-[10px] uppercase tracking-[0.08em] whitespace-nowrap">${row.intent}</td>
+            <td class="py-3.5 px-4 whitespace-nowrap">
+              <span class="inline-block px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-[0.1em] ${statusTag(view.status)}">
+                ${view.status}
+              </span>
+            </td>
+            <td class="py-3.5 px-4 font-mono text-[11px] opacity-80 whitespace-nowrap">${view.source}</td>
+            <td class="py-3.5 px-4 text-right font-mono text-sm font-bold tabular-nums whitespace-nowrap">${view.score.toFixed(1)}</td>
+            <td class="py-3.5 px-3 text-center font-mono text-sm font-bold select-none">${expanded ? '&minus;' : '&plus;'}</td>
+          </tr>
+          ${drawer}
+        `;
+      }).join('');
+
+      tbody.querySelectorAll('.matrix-row').forEach(tr => {
+        tr.addEventListener('click', () => {
+          state.expandedId = state.expandedId === tr.dataset.id ? null : tr.dataset.id;
+          render();
+        });
+      });
+    }
+
+    function render() {
+      renderEngineTabs();
+      const filtered = getFilteredRows();
+      renderKPIsAndAnalysis(filtered);
+      renderMatrix(filtered);
+    }
+
+    function buildLoggerEngineInputs() {
+      const grid = document.getElementById('form-engines-grid');
+      grid.innerHTML = ENGINE_KEYS.map(k => `
+        <div class="hair-box bg-paper p-3 space-y-2">
+          <div class="font-mono text-[10px] font-bold uppercase tracking-[0.12em]">${k}</div>
+          <select name="${k}_status" class="w-full hair-box bg-paper px-2 py-1 font-mono text-[11px]">
+            <option value="YES">YES</option>
+            <option value="PARTIAL" selected>PARTIAL</option>
+            <option value="NO">NO</option>
+          </select>
+          <input name="${k}_score" type="number" step="0.1" min="0" max="5" value="3.5"
+            class="w-full hair-box bg-paper px-2 py-1 font-mono text-[11px] tabular-nums" />
+          <input name="${k}_source" type="text" value="Manual Check"
+            class="w-full hair-box bg-paper px-2 py-1 font-mono text-[10px]" />
+        </div>
+      `).join('');
+    }
+
+    function openLogger(prefillPrompt) {
+      const panel = document.getElementById('audit-logger-panel');
+      const input = document.getElementById('form-prompt');
+      if (prefillPrompt) input.value = prefillPrompt;
+      panel.classList.remove('hidden');
+      panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      input.focus();
+    }
+
+    function exportCsv() {
       const rows = getFilteredRows();
-      const headers = [
-        "ID",
-        "Engine",
-        "Intent",
-        "Prompt",
-        "Mentioned",
-        "Citation Source",
-        "Sentiment",
-        "Score",
-        "Priority Fix"
-      ];
+      const headers = ['ID', 'Prompt', 'Intent', 'Engine', 'Status', 'Score', 'Source', 'Fix'];
+      const lines = [headers.map(h => `"${h}"`).join(',')];
+      const keys = state.engine === 'all' ? ENGINE_KEYS : [state.engine];
 
-      const lines = [headers.map(escapeCsv).join(",")];
-      rows.forEach((row) => {
-        const eng = row.engines[activeEngine];
-        lines.push(
-          [
-            row.id,
-            activeEngine,
-            row.intent,
-            row.prompt,
-            eng.status,
-            eng.source,
-            eng.sentiment,
-            eng.score.toFixed(1),
-            row.fix
-          ]
-            .map(escapeCsv)
-            .join(",")
-        );
+      rows.forEach(r => {
+        keys.forEach(k => {
+          const ev = r.engines[k] || { status: 'NO', score: 0, source: 'N/A' };
+          const cells = [r.id, r.prompt, r.intent, k.toUpperCase(), ev.status, Number(ev.score).toFixed(1), ev.source, r.fix];
+          lines.push(cells.map(c => `"${String(c ?? '').replace(/"/g, '""')}"`).join(','));
+        });
       });
 
-      const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
+      const a = document.createElement('a');
       a.href = url;
-      a.download = "the-sandra-capsule-aeo-report.csv";
+      a.download = 'the-sandra-capsule-aeo-report.csv';
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
     }
 
-    function renderEngineTabs() {
-      const container = document.getElementById("engineTabs");
-      container.innerHTML = "";
+    function exportJson() {
+      const payload = {
+        lab: 'THE SANDRA CAPSULE — AEO RESEARCH LAB',
+        exportedAt: new Date().toISOString(),
+        engineFilter: state.engine,
+        intentFilter: state.intent,
+        rows: getFilteredRows()
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'the-sandra-capsule-aeo-snapshot.json';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
 
-      ENGINES.forEach((engine) => {
-        const avg = (
-          BENCHMARK_DATA.reduce((sum, r) => sum + r.engines[engine].score, 0) /
-          BENCHMARK_DATA.length
-        ).toFixed(1);
-
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.role = "tab";
-        btn.ariaSelected = engine === activeEngine;
-        btn.className = `engine-tab ${engine === activeEngine ? "active" : ""}`;
-        btn.innerHTML = `<span>${engine}</span><span class="engine-score-pill">${avg}</span>`;
-        btn.addEventListener("click", () => {
-          activeEngine = engine;
-          renderAll();
-        });
-        container.appendChild(btn);
+    function updateActiveStageLink() {
+      const sections = [
+        { id: 'steps', el: document.getElementById('stage-steps') },
+        { id: 'results', el: document.getElementById('stage-results') },
+        { id: 'analysis', el: document.getElementById('stage-analysis') }
+      ];
+      const y = window.scrollY + 140;
+      let current = 'steps';
+      sections.forEach(s => {
+        if (s.el && s.el.offsetTop <= y) current = s.id;
+      });
+      document.querySelectorAll('.stage-pill').forEach(link => {
+        const active = link.dataset.stageLink === current;
+        link.classList.toggle('bg-cobalt', active);
+        link.classList.toggle('text-paper', active);
+        link.classList.toggle('font-bold', active);
       });
     }
 
-    function renderKpis(rows) {
-      const total = rows.length;
-      const mentionedCount = rows.filter((r) => r.engines[activeEngine].status !== "NO").length;
-      const mentionRate = total ? Math.round((mentionedCount / total) * 100) : 0;
-      const avgScore = total
-        ? (rows.reduce((sum, r) => sum + r.engines[activeEngine].score, 0) / total).toFixed(1)
-        : "0.0";
-      const gapsCount = rows.filter((r) => {
-        const e = r.engines[activeEngine];
-        return e.status === "NO" || e.source === "none";
-      }).length;
+    document.addEventListener('DOMContentLoaded', () => {
+      buildLoggerEngineInputs();
+      updateStorageBadge(Boolean(localStorage.getItem(STORAGE_KEY)));
+      render();
+      updateActiveStageLink();
 
-      document.getElementById("kpiPrompts").textContent = String(total);
-      document.getElementById("kpiMention").textContent = `${mentionRate}%`;
-      document.getElementById("kpiScore").textContent = avgScore;
-      document.getElementById("kpiScoreSub").textContent = `Engine: ${activeEngine.toUpperCase()}`;
-      document.getElementById("kpiGaps").textContent = String(gapsCount);
-    }
+      window.addEventListener('scroll', updateActiveStageLink, { passive: true });
 
-    function renderTable(rows) {
-      const tbody = document.getElementById("benchmarkBody");
-      tbody.innerHTML = "";
-
-      if (!rows.length) {
-        tbody.innerHTML = `<tr><td colspan="8" class="mono">No benchmark rows match the current filter.</td></tr>`;
-        return;
-      }
-
-      rows.forEach((row) => {
-        const eng = row.engines[activeEngine];
-        const isExpanded = expandedIds.has(row.id);
-
-        const tr = document.createElement("tr");
-        tr.className = `data-row ${isExpanded ? "expanded" : ""}`;
-        tr.innerHTML = `
-          <td class="mono">${row.id}</td>
-          <td class="mono">${row.intent}</td>
-          <td>${row.prompt}</td>
-          <td><span class="status-badge status-${eng.status}">${eng.status}</span></td>
-          <td class="mono">${eng.source}</td>
-          <td class="mono">${eng.sentiment}</td>
-          <td class="mono"><strong>${eng.score.toFixed(1)}</strong></td>
-          <td>${row.fix}</td>
-        `;
-        tr.addEventListener("click", () => {
-          if (expandedIds.has(row.id)) {
-            expandedIds.delete(row.id);
-          } else {
-            expandedIds.add(row.id);
-          }
-          renderTable(getFilteredRows());
-        });
-        tbody.appendChild(tr);
-
-        if (isExpanded) {
-          const drawer = document.createElement("tr");
-          drawer.className = "drawer-row";
-          const cardsHtml = ENGINES.map((engine) => {
-            const d = row.engines[engine];
-            const highlight = engine === activeEngine ? 'style="border: 2px solid var(--ink);"' : "";
-            return `
-              <div class="engine-card" ${highlight}>
-                <div class="engine-card-head">
-                  <span>${engine}</span>
-                  <span class="status-badge status-${d.status}">${d.status}</span>
-                </div>
-                <div class="mono">SCORE: ${d.score.toFixed(1)} / 5.0</div>
-                <div class="mono">SRC: ${d.source}</div>
-              </div>
-            `;
-          }).join("");
-
-          drawer.innerHTML = `
-            <td colspan="8">
-              <div class="drawer-content">
-                <div class="drawer-grid">${cardsHtml}</div>
-                <div class="drawer-notes">
-                  <div>
-                    <h4>ANSWER SNIPPET &amp; OBSERVATION</h4>
-                    <p style="margin:0;">${row.snippet}</p>
-                  </div>
-                  <div>
-                    <h4>RECOMMENDED AEO / MARTECH ACTION</h4>
-                    <p style="margin:0;">${row.fix}</p>
-                  </div>
-                </div>
-              </div>
-            </td>
-          `;
-          tbody.appendChild(drawer);
-        }
+      document.getElementById('search-input').addEventListener('input', e => {
+        state.search = e.target.value;
+        render();
       });
-    }
 
-    function renderAll() {
-      renderEngineTabs();
-      const rows = getFilteredRows();
-      renderKpis(rows);
-      renderTable(rows);
-    }
+      document.getElementById('intent-select').addEventListener('change', e => {
+        state.intent = e.target.value;
+        render();
+      });
 
-    document.querySelectorAll("#intentFilters .pill-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll("#intentFilters .pill-btn").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        activeIntent = btn.dataset.intent;
-        renderAll();
+      document.getElementById('btn-copy-prompt').addEventListener('click', () => {
+        const val = document.getElementById('brief-prompt-input').value.trim();
+        const fb = document.getElementById('brief-feedback');
+        if (!val) return;
+        const ta = document.createElement('textarea');
+        ta.value = val;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (_) {}
+        document.body.removeChild(ta);
+        fb.textContent = `Copied: "${val}"`;
+      });
+
+      document.getElementById('btn-open-logger-brief').addEventListener('click', () => {
+        openLogger(document.getElementById('brief-prompt-input').value.trim());
+      });
+
+      document.getElementById('btn-log-empty-query').addEventListener('click', () => {
+        const q = state.search.trim() || document.getElementById('brief-prompt-input').value.trim();
+        openLogger(q);
+      });
+
+      document.getElementById('btn-close-logger').addEventListener('click', () => {
+        document.getElementById('audit-logger-panel').classList.add('hidden');
+      });
+
+      document.getElementById('audit-logger-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        const prompt = String(fd.get('prompt') || '').trim();
+        if (!prompt) return;
+
+        const engines = {};
+        ENGINE_KEYS.forEach(k => {
+          engines[k] = {
+            status: String(fd.get(`${k}_status`) || 'PARTIAL'),
+            score: Math.max(0, Math.min(5, Number(fd.get(`${k}_score`) || 0))),
+            source: String(fd.get(`${k}_source`) || 'Manual Check').trim() || 'Manual Check'
+          };
+        });
+
+        const nextNum = state.rows.length + 1;
+        const newRow = {
+          id: `AEO-${String(nextNum).padStart(2, '0')}`,
+          prompt,
+          intent: String(fd.get('intent') || 'LOCAL / CATEGORY'),
+          primarySource: String(fd.get('primarySource') || 'Manual Audit').trim() || 'Manual Audit',
+          snippet: String(fd.get('snippet') || '').trim() || 'Logged manually in browser.',
+          fix: String(fd.get('fix') || '').trim() || 'Add structured schema and primary citations.',
+          engines
+        };
+
+        state.rows.unshift(newRow);
+        state.expandedId = newRow.id;
+        state.search = '';
+        state.intent = 'ALL';
+        document.getElementById('search-input').value = '';
+        document.getElementById('intent-select').value = 'ALL';
+        saveRows(state.rows);
+        document.getElementById('audit-logger-panel').classList.add('hidden');
+        render();
+      });
+
+      ['btn-export-csv', 'btn-analysis-csv'].forEach(id =>
+        document.getElementById(id).addEventListener('click', exportCsv)
+      );
+      ['btn-export-json', 'btn-analysis-json'].forEach(id =>
+        document.getElementById(id).addEventListener('click', exportJson)
+      );
+      ['btn-export-pdf', 'btn-analysis-pdf'].forEach(id =>
+        document.getElementById(id).addEventListener('click', () => window.print())
+      );
+
+      document.getElementById('btn-restore-defaults').addEventListener('click', () => {
+        try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
+        state.rows = structuredClone(DEFAULT_DATA);
+        state.expandedId = null;
+        updateStorageBadge(false);
+        render();
+      });
+
+      document.getElementById('btn-f5-reset').addEventListener('click', () => {
+        try {
+          localStorage.removeItem(STORAGE_KEY);
+          localStorage.removeItem('sandra_aeo_rows');
+          localStorage.removeItem('sandra_aeo_draft');
+        } catch (_) {}
+        window.location.reload();
       });
     });
-
-    document.getElementById("searchInput").addEventListener("input", (e) => {
-      searchQuery = e.target.value;
-      renderAll();
-    });
-
-    document.getElementById("downloadCsvBtn").addEventListener("click", downloadFilteredCsv);
-    document.getElementById("exportPdfBtn").addEventListener("click", () => window.print());
-
-    renderAll();
   </script>
 </body>
 </html>
