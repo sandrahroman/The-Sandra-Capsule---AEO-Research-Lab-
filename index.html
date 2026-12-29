@@ -177,5 +177,38 @@ $('#clear').onclick=e=>rows.length?arm(e.target,`Click again to erase ${rows.len
 addEventListener('storage',e=>{if(e.key===KEY)location.reload()});
 render();
 </script>
+ <div class="noprint">
+<div style="padding:16px;text-align:center"><button type="button" id="ccOpen">Cookie settings</button></div>
+<div id="cc" hidden role="region" aria-label="Cookie consent" style="position:fixed;left:0;right:0;bottom:0;z-index:10;padding:16px;background:#F6EEDE;color:#1B1B24;border-top:2px solid #2A388E">
+<p style="margin:0 0 8px">May we use Google Analytics cookies to measure visits? It collects data such as pages viewed, device and approximate location. Your audit entries are not sent by this app.</p>
+<button type="button" id="ccYes">Accept</button> <button type="button" id="ccNo">Reject</button>
+</div></div>
+<script>
+(()=>{
+const ID='G-MG20MJ1LLY',K='sandraCapsule.consent',box=document.getElementById('cc');
+let choice=null,loaded=false;
+try{choice=localStorage.getItem(K)}catch(e){}
+function load(){
+ window['ga-disable-'+ID]=false;
+ if(loaded)return;loaded=true;
+ window.dataLayer=window.dataLayer||[];
+ window.gtag=function(){dataLayer.push(arguments)};
+ gtag('js',new Date());gtag('config',ID);
+ const t=document.createElement('script');t.async=true;t.src='https://www.googletagmanager.com/gtag/js?id='+ID;document.head.append(t);
+}
+function set(v){
+ try{localStorage.setItem(K,v)}catch(e){}
+ box.hidden=true;
+ if(v==='yes')return load();
+ window['ga-disable-'+ID]=true;
+ document.cookie.split(';').map(c=>c.split('=')[0].trim()).filter(n=>n.startsWith('_ga')).forEach(n=>{
+  const h=location.hostname;['',';domain='+h,';domain=.'+h.split('.').slice(-2).join('.')].forEach(d=>document.cookie=n+'=;max-age=0;path=/'+d)});
+}
+document.getElementById('ccYes').onclick=()=>set('yes');
+document.getElementById('ccNo').onclick=()=>set('no');
+document.getElementById('ccOpen').onclick=()=>box.hidden=false;
+if(choice==='yes')load();else if(choice!=='no')box.hidden=false;
+})();
+</script>
 </body>
 </html>   
