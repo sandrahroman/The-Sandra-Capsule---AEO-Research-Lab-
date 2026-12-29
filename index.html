@@ -36,6 +36,8 @@ th button{border:0;padding:0;font-weight:700}.drawer td{background:#fffaf0}
 .empty{border:1px dashed var(--co);padding:28px;color:var(--co)}
 .score{display:grid;grid-template-columns:100px 1fr 40px;gap:10px;align-items:center;margin:8px 0}
 .track{height:16px;border:1px solid var(--hl)}.track i{display:block;height:100%;background:var(--co);print-color-adjust:exact;-webkit-print-color-adjust:exact}
+details.byok{margin:18px 0;border:1px solid var(--co);padding:12px;background:#fffaf0}
+details.byok summary{cursor:pointer;font-weight:700;color:var(--co)}
 #toast{position:fixed;right:16px;bottom:16px;background:var(--co);color:var(--bg);padding:12px 16px;opacity:0;pointer-events:none;z-index:9}#toast.on{opacity:1}
 @media(max-width:760px){.kpis{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}.eng{grid-template-columns:1fr 1fr}}
 @media print{header,#steps,.bar,#toast,.noprint{display:none!important}body{background:#fff;font-size:11px}h1{font-size:28px;margin-top:0}section{padding:14px 0}.scroll{overflow:visible}tr,.score{break-inside:avoid}}
@@ -45,12 +47,12 @@ th button{border:0;padding:0;font-weight:700}.drawer td{background:#fffaf0}
 <header><div class="w"><span class="brand">The Sandra Capsule</span><nav><a href="#steps">01 Steps</a><a href="#results">02 Results</a><a href="#analysis">03 Analysis</a></nav></div></header>
 <main class="w">
 <h1>The Sandra Capsule<br>AEO Research Lab</h1>
-<p>Audit how five answer engines cite you, one prompt at a time.</p>
+<p>Audit how five answer engines cite you, manually or via Bring Your Own Key (0 €).</p>
 <div class="kpis" id="kpis"></div>
 
 <section id="steps">
 <h2>01 Steps</h2>
-<p>1. Ask your question in the AI you want to check. 2. Tick that AI below. 3. Say whether your company appears. 4. Press + Add Audit Row. This app does not ask the AI for you.</p>
+<p>1. Enter your company and prompt. 2. Either run a live check with your own API keys below, or tick an AI manually, record whether your company appears, and press + Add Audit Row.</p>
 <form id="form" novalidate>
 <div class="grid">
 <label class="full">Company name (required)<input id="company"></label>
@@ -62,6 +64,21 @@ th button{border:0;padding:0;font-weight:700}.drawer td{background:#fffaf0}
 <p><strong>Which AI do you want to check?</strong></p>
 <div class="eng" id="engines"></div>
 <div class="bar"><button type="button" id="copyP">Copy Prompt Only</button><button type="button" id="copyB">Copy Engine Brief</button><button type="reset">Reset Form</button><button class="pri">+ Add Audit Row</button></div>
+
+<details class="byok">
+<summary>API Keys (Bring Your Own Key — 0 € / stored only in your browser)</summary>
+<p style="font-size:.85rem;margin:8px 0">Paste your own API key(s) to run live checks automatically. Keys stay in your browser's localStorage and are never sent to any external server.</p>
+<div class="grid">
+<label>OpenAI API Key (ChatGPT)<input type="password" id="key-openai" placeholder="sk-..." autocomplete="off"></label>
+<label>Gemini API Key<input type="password" id="key-gemini" placeholder="AIza..." autocomplete="off"></label>
+<label>Anthropic API Key (Claude)<input type="password" id="key-claude" placeholder="sk-ant-..." autocomplete="off"></label>
+<label>Perplexity API Key<input type="password" id="key-perplexity" placeholder="pplx-..." autocomplete="off"></label>
+</div>
+<div class="bar">
+<button type="button" id="saveKeys">Save Keys Locally</button>
+<button type="button" id="runLive" class="pri">Run Live Check</button>
+</div>
+</details>
 </form>
 </section>
 
@@ -84,7 +101,7 @@ th button{border:0;padding:0;font-weight:700}.drawer td{background:#fffaf0}
 </main>
 <div id="toast" role="status"></div>
 <script>
-const E=['Claude','ChatGPT','Gemini','Perplexity','Copilot'],I=['LOCAL / CATEGORY','COMPARISON','TRUST & PRICING','DISCOVERY'],KEY='sandraCapsule.aeo.v1';
+const E=['Claude','ChatGPT','Gemini','Perplexity','Copilot'],I=['LOCAL / CATEGORY','COMPARISON','TRUST & PRICING','DISCOVERY'],KEY='sandraCapsule.aeo.v1',KEY_STORE='sandraCapsule.keys.v1';
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const status=v=>v===''||v===null?'UNSCORED':v>=4?'YES':v>=1?'PARTIAL':'NO';
 const clamp=v=>v===''||isNaN(v)?'':Math.round(Math.min(5,Math.max(0,+v))*10)/10;
@@ -175,6 +192,61 @@ $('#json').onclick=()=>rows.length?download('aeo-audits.json','application/json'
 $('#print').onclick=()=>{toast('Opening print dialog');window.print()};
 $('#clear').onclick=e=>rows.length?arm(e.target,`Click again to erase ${rows.length} audit(s)`,()=>{rows=[];open=null;save();render();toast('All saved audits cleared')}):toast('There are no saved audits.');
 addEventListener('storage',e=>{if(e.key===KEY)location.reload()});
+
+const getKeys=()=>{try{return JSON.parse(localStorage.getItem(KEY_STORE)||'{}')}catch{return{}}};
+const setKeys=k=>{try{localStorage.setItem(KEY_STORE,JSON.stringify(k))}catch{}};
+(()=>{const k=getKeys();['openai','gemini','claude','perplexity'].forEach(p=>{const el=$('#key-'+p);if(el)el.value=k[p]||''})})();
+$('#saveKeys').onclick=()=>{setKeys({openai:$('#key-openai').value.trim(),gemini:$('#key-gemini').value.trim(),claude:$('#key-claude').value.trim(),perplexity:$('#key-perplexity').value.trim()});toast('API keys saved locally in your browser.')};
+
+function autoScore(text,company){
+ const t=String(text||'').toLowerCase(),c=String(company||'').toLowerCase();
+ if(!t||!c||!t.includes(c))return 0;
+ const idx=t.indexOf(c);
+ return idx<Math.max(220,t.length*.25)?5:4;
+}
+
+async function callEngine(engine,prompt,keys){
+ if(engine==='ChatGPT'&&keys.openai){
+  const r=await fetch('https://api.openai.com/v1/chat/completions',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+keys.openai},body:JSON.stringify({model:'chat-latest',messages:[{role:'user',content:prompt}]})});
+  const d=await r.json();if(!r.ok)throw new Error(d.error?.message||'OpenAI error');
+  return{text:d.choices?.[0]?.message?.content||'',citation:''};
+ }
+ if(engine==='Gemini'&&keys.gemini){
+  const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=${encodeURIComponent(keys.gemini)}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts:[{text:prompt}]}]})});
+  const d=await r.json();if(!r.ok)throw new Error(d.error?.message||'Gemini error');
+  return{text:d.candidates?.[0]?.content?.parts?.[0]?.text||'',citation:''};
+ }
+ if(engine==='Claude'&&keys.claude){
+  const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json','x-api-key':keys.claude,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:'claude-sonnet-5-5',max_tokens:600,messages:[{role:'user',content:prompt}]})});
+  const d=await r.json();if(!r.ok)throw new Error(d.error?.message||'Claude error');
+  return{text:d.content?.[0]?.text||'',citation:''};
+ }
+ if(engine==='Perplexity'&&keys.perplexity){
+  const r=await fetch('https://api.perplexity.ai/chat/completions',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+keys.perplexity},body:JSON.stringify({model:'sonar',messages:[{role:'user',content:prompt}]})});
+  const d=await r.json();if(!r.ok)throw new Error(d.error?.message||'Perplexity error');
+  const cites=Array.isArray(d.citations)?d.citations.slice(0,2).join(', '):'';
+  return{text:d.choices?.[0]?.message?.content||'',citation:cites};
+ }
+ return null;
+}
+
+$('#runLive').onclick=async()=>{
+ const company=$('#company').value.trim(),prompt=$('#prompt').value.trim();
+ if(!company||!prompt)return toast('Enter Company name and Question first.');
+ const keys=getKeys(),map={Claude:keys.claude,ChatGPT:keys.openai,Gemini:keys.gemini,Perplexity:keys.perplexity};
+ if(!E.some(n=>!!map[n]))return toast('Save at least one API key first.');
+ const btn=$('#runLive');btn.disabled=true;btn.textContent='Checking…';
+ const scores=E.map(()=>null),sources=[],notes=[];
+ for(let i=0;i<E.length;i++){
+  const n=E[i];if(!map[n])continue;
+  try{const res=await callEngine(n,prompt,keys);if(res){scores[i]=autoScore(res.text,company);if(res.citation)sources.push(`${n}: ${res.citation}`);notes.push(`${n}: ${res.text.replace(/\s+/g,' ').slice(0,180)}…`)}}
+  catch(err){notes.push(`${n} error: ${err.message}`)}
+ }
+ const id=newId();
+ rows.push({id,company,prompt,intent:$('#intent').value,source:sources.join(' | ')||$('#source').value.trim(),notes:notes.join(' || ')||$('#notes').value.trim(),scores,created:new Date().toISOString()});
+ save();render();btn.disabled=false;btn.textContent='Run Live Check';toast(`${id} live check complete!`);
+};
+
 render();
 </script>
 <div class="noprint">
