@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The Sandra Capsule — AEO Research Lab</title>
 <style>
-:root{--bg:#F6EEDE;--ink:#1B1B24;--co:#2A388E;--oc:#D39F41;--no:#DC8462;--hl:rgba(42,56,142,.3)}
+:root{--bg:#F6EEDE;--ink:#1B1B24;--co:#2A388E;--oc:#9A6700;--no:#B42318;--hl:rgba(42,56,142,.3)}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Helvetica Neue",Helvetica,Arial,sans-serif}
 .w{max-width:1160px;margin:auto;padding:0 20px}
@@ -50,15 +50,16 @@ th button{border:0;padding:0;font-weight:700}.drawer td{background:#fffaf0}
 
 <section id="steps">
 <h2>01 Steps</h2>
-<p>Run your prompt in each engine, score each answer from 0.0 to 5.0, then add the row.</p>
+<p>1. Ask your question in the AI you want to check. 2. Tick that AI below. 3. Say whether your company appears. 4. Press + Add Audit Row. This app does not ask the AI for you.</p>
 <form id="form" novalidate>
 <div class="grid">
-<label class="full">Target Prompt (required)<input id="prompt"></label>
+<label class="full">Company name (required)<input id="company"></label>
+<label class="full">Question you asked the AI (required)<input id="prompt"></label>
 <label>Intent<select id="intent"></select></label>
 <label>Primary Citation Source<input id="source"></label>
 <label class="full">Audit Notes<textarea id="notes" rows="3"></textarea></label>
 </div>
-<div class="bar"><button type="button" data-preset="4,4,4,4,4">All 4.0 YES</button><button type="button" data-preset="4.5,3,4,2,0">Realistic Mixed</button><button type="button" data-preset="0,0,0,0,0">All 0.0 NO</button></div>
+<p><strong>Which AI do you want to check?</strong></p>
 <div class="eng" id="engines"></div>
 <div class="bar"><button type="button" id="copyP">Copy Prompt Only</button><button type="button" id="copyB">Copy Engine Brief</button><button type="reset">Reset Form</button><button class="pri">+ Add Audit Row</button></div>
 </form>
@@ -85,48 +86,47 @@ th button{border:0;padding:0;font-weight:700}.drawer td{background:#fffaf0}
 <script>
 const E=['Claude','ChatGPT','Gemini','Perplexity','Copilot'],I=['LOCAL / CATEGORY','COMPARISON','TRUST & PRICING','DISCOVERY'],KEY='sandraCapsule.aeo.v1';
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const status=v=>v===''?'UNSCORED':v>=4?'YES':v>=1?'PARTIAL':'NO';
+const status=v=>v===''||v===null?'UNSCORED':v>=4?'YES':v>=1?'PARTIAL':'NO';
 const clamp=v=>v===''||isNaN(v)?'':Math.round(Math.min(5,Math.max(0,+v))*10)/10;
-const mean=a=>a.reduce((x,y)=>x+y,0)/a.length;
+const mean=a=>{const b=a.filter(v=>v!==null);return b.length?b.reduce((x,y)=>x+y,0)/b.length:0};
+const OPT=[[5,'Yes, first and correct'],[4,'Yes, recommended'],[2.5,'Partly'],[0,'Does not appear']];
+const opts=(v,first)=>`<option value="">${first}</option>`+(v===null||OPT.some(o=>o[0]===v)?OPT:[...OPT,[v,'Saved score '+v]]).map(([n,t])=>`<option value="${n}" ${v===n?'selected':''}>${t}</option>`).join('');
 const pill=(v,t='')=>`<span class="pill ${status(v)}">${t}${status(v)}</span>`;
-const fromStatus=(s,v)=>status(v)===s?v:{YES:4,PARTIAL:2.5,NO:0,UNSCORED:''}[s];
 let rows=[],view=-1,sort='id',dir=1,open=null,tt;
 
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2600)}
-try{const raw=localStorage.getItem(KEY);if(raw){try{rows=JSON.parse(raw).filter(r=>r&&r.id&&Array.isArray(r.scores)&&r.scores.length===5).map(r=>({...r,scores:r.scores.map(v=>+clamp(v)||0)}))}catch(e){localStorage.setItem(KEY+'.backup',raw);toast('Saved data was unreadable. A backup copy was kept.')}}}catch(e){toast('Browser storage is unavailable. Audits will not persist.')}
+try{const raw=localStorage.getItem(KEY);if(raw){try{rows=JSON.parse(raw).filter(r=>r&&r.id&&Array.isArray(r.scores)&&r.scores.length===5).map(r=>({...r,scores:r.scores.map(v=>v===null?null:+clamp(v)||0)}))}catch(e){localStorage.setItem(KEY+'.backup',raw);toast('Saved data was unreadable. A backup copy was kept.')}}}catch(e){toast('Browser storage is unavailable. Audits will not persist.')}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(rows));return true}catch(e){toast('Could not save. Export JSON to keep your work.');return false}}
 const newId=()=>'AEO-'+String(Math.max(0,...rows.map(r=>+String(r.id).slice(4)||0))+1).padStart(2,'0');
 
-const stOpts=v=>['UNSCORED','YES','PARTIAL','NO'].map(s=>`<option ${status(v)===s?'selected':''}>${s}</option>`).join('');
-const engineField=(n,v,a)=>`<div><strong>${n}</strong><label>Status<select ${a} data-t="st">${stOpts(v)}</select></label><label>Score<input type="number" min="0" max="5" step="0.1" value="${v}" ${a} data-t="sc"></label>${pill(v)}</div>`;
-$('#engines').innerHTML=E.map((n,i)=>engineField(n,'',`data-f="${i}"`)).join('');
+$('#engines').innerHTML=E.map((n,i)=>`<div><label><input type="checkbox" data-c="${i}" style="width:auto"> <strong>${n}</strong></label><select data-f="${i}" aria-label="Does your company appear in ${n}?" hidden>${opts(null,'Does it appear?')}</select></div>`).join('');
+const showSelects=()=>E.forEach((_,i)=>$(`[data-f="${i}"]`).hidden=!$(`[data-c="${i}"]`).checked);
+$('#engines').onchange=showSelects;
 $('#intent').innerHTML=I.map(x=>`<option>${esc(x)}</option>`).join('');
 $('#fi').innerHTML='<option value="">All intents</option>'+$('#intent').innerHTML;
 
-function syncField(el){const box=el.closest('label').parentNode,sc=box.querySelector('[data-t=sc]'),st=box.querySelector('select');
- if(el===st)sc.value=fromStatus(st.value,clamp(sc.value));else st.value=status(clamp(sc.value));
- const p=box.querySelector('.pill'),s=status(clamp(sc.value));p.className='pill '+s;p.textContent=s}
-$('#engines').addEventListener('input',e=>syncField(e.target));
-$('#engines').addEventListener('change',e=>{if(e.target.dataset.t==='sc')e.target.value=clamp(e.target.value)});
-document.querySelectorAll('[data-preset]').forEach(b=>b.onclick=()=>{const p=b.dataset.preset.split(',');document.querySelectorAll('#engines [data-t=sc]').forEach((el,i)=>{el.value=p[i];syncField(el)});toast('Preset applied: '+b.textContent)});
-$('#form').onreset=()=>setTimeout(()=>{document.querySelectorAll('#engines [data-t=sc]').forEach(syncField);toast('Form reset')});
+$('#form').onreset=()=>setTimeout(()=>{showSelects();toast('Form reset')});
 $('#form').onsubmit=e=>{e.preventDefault();const prompt=$('#prompt').value.trim();
  if(!prompt){$('#prompt').focus();return toast('Enter a target prompt first.')}
- const scores=[...document.querySelectorAll('#engines [data-t=sc]')].map(x=>clamp(x.value));
- if(scores.includes(''))return toast('Score all five engines before adding.');
- const id=newId();rows.push({id,prompt,intent:$('#intent').value,source:$('#source').value.trim(),notes:$('#notes').value.trim(),scores,created:new Date().toISOString()});
+ const company=$('#company').value.trim();
+ if(!company){$('#company').focus();return toast('Enter the company name.')}
+ const picked=E.map((_,i)=>$(`[data-c="${i}"]`).checked),vals=E.map((_,i)=>$(`[data-f="${i}"]`).value);
+ if(!picked.includes(true))return toast('Choose at least one AI.');
+ if(picked.some((c,i)=>c&&vals[i]===''))return toast('Say whether the company appears in each AI you chose.');
+ const scores=picked.map((c,i)=>c?+vals[i]:null);
+ const id=newId();rows.push({id,company,prompt,intent:$('#intent').value,source:$('#source').value.trim(),notes:$('#notes').value.trim(),scores,created:new Date().toISOString()});
  const ok=save();render();e.target.reset();if(ok)setTimeout(()=>toast(id+' added'),20)};
 
 async function copy(text,msg){try{await navigator.clipboard.writeText(text)}catch(e){const t=document.createElement('textarea');t.value=text;document.body.append(t);t.select();const ok=document.execCommand('copy');t.remove();if(!ok)return toast('Copy failed. Select the text and copy it manually.')}toast(msg)}
 const need=fn=>()=>{const p=$('#prompt').value.trim();p?fn(p):toast('Enter a target prompt first.')};
 $('#copyP').onclick=need(p=>copy(p,'Prompt copied'));
-$('#copyB').onclick=need(p=>copy(`AEO AUDIT BRIEF\nPrompt: ${p}\nIntent: ${$('#intent').value}\n\nRun the prompt in a fresh session of each engine: ${E.join(', ')}.\nScore 0.0–5.0: YES 4.0–5.0, PARTIAL 1.0–3.9, NO 0.0–0.9.\nRecord the primary citation source and notes.`,'Engine brief copied'));
+$('#copyB').onclick=need(p=>copy(`AEO AUDIT BRIEF\nPrompt: ${p}\nIntent: ${$('#intent').value}\n\nAsk in a new chat in: ${E.filter((_,i)=>$(`[data-c="${i}"]`).checked).join(', ')||E.join(', ')}.\nNote whether the company appears: yes, partly or no.\nRecord the primary citation source and notes.`,'Engine brief copied'));
 
 $('#tabs').innerHTML=['All Engines',...E].map((n,i)=>`<button data-v="${i-1}">${n}</button>`).join('');
 $('#tabs').onclick=e=>{if(e.target.dataset.v){view=+e.target.dataset.v;renderTable()}};
 $('#q').oninput=$('#fi').onchange=()=>renderTable();
 
-const score=r=>view<0?mean(r.scores):r.scores[view];
+const score=r=>view<0?mean(r.scores):r.scores[view]??-1;
 const yes=r=>r.scores.filter(v=>v>=4).length;
 function renderTable(){
  document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===view));
@@ -134,9 +134,9 @@ function renderTable(){
  if(!rows.length){$('#table').innerHTML='<p class="empty">To see the results, first do step 1.</p>';return}
  const q=$('#q').value.toLowerCase(),fi=$('#fi').value;
  const key={id:r=>+r.id.slice(4),prompt:r=>r.prompt.toLowerCase(),intent:r=>r.intent,status:r=>view<0?yes(r):['NO','PARTIAL','YES'].indexOf(status(r.scores[view])),score}[sort];
- const list=rows.filter(r=>(!fi||r.intent===fi)&&[r.id,r.prompt,r.source,r.notes].join(' ').toLowerCase().includes(q)).sort((a,b)=>(key(a)>key(b)?1:key(a)<key(b)?-1:0)*dir);
+ const list=rows.filter(r=>(!fi||r.intent===fi)&&[r.id,r.company,r.prompt,r.source,r.notes].join(' ').toLowerCase().includes(q)).sort((a,b)=>(key(a)>key(b)?1:key(a)<key(b)?-1:0)*dir);
  const head=[['id','ID'],['prompt','Prompt'],['intent','Intent'],['status',view<0?'Status':E[view]+' status'],['score',view<0?'Mean score':E[view]+' score']];
- $('#table').innerHTML=`<div class="scroll"><table><thead><tr>${head.map(([k,t])=>`<th aria-sort="${sort===k?(dir>0?'ascending':'descending'):'none'}"><button data-sort="${k}">${t}${sort===k?(dir>0?' ↑':' ↓'):''}</button></th>`).join('')}<th class="noprint">Edit</th></tr></thead><tbody>${list.map(r=>`<tr><td>${esc(r.id)}</td><td>${esc(r.prompt)}</td><td>${esc(r.intent)}</td><td>${view<0?r.scores.map((v,i)=>pill(v,E[i]+' ')).join(''):pill(r.scores[view])}</td><td>${score(r).toFixed(view<0?2:1)}</td><td class="noprint"><button data-open="${esc(r.id)}" aria-expanded="${open===r.id}">${open===r.id?'Close':'Open'}</button></td></tr>${open===r.id?`<tr class="drawer noprint"><td colspan="6">Source: ${esc(r.source)||'none recorded'}<br>Notes: ${esc(r.notes)||'none'}<div class="eng">${E.map((n,i)=>engineField(n,r.scores[i],`data-e="${i}"`).replace(/<option [^>]*>UNSCORED<\/option>/,'')).join('')}</div><button data-dup>Duplicate Row</button> <button data-del class="danger">Delete Row</button></td></tr>`:''}`).join('')||'<tr><td colspan="6">No audits match. Change the search or intent filter.</td></tr>'}</tbody></table></div>`}
+ $('#table').innerHTML=`<div class="scroll"><table><thead><tr>${head.map(([k,t])=>`<th aria-sort="${sort===k?(dir>0?'ascending':'descending'):'none'}"><button data-sort="${k}">${t}${sort===k?(dir>0?' ↑':' ↓'):''}</button></th>`).join('')}<th class="noprint">Edit</th></tr></thead><tbody>${list.map(r=>`<tr><td>${esc(r.id)}</td><td><b>${esc(r.company)}</b><br>${esc(r.prompt)}</td><td>${esc(r.intent)}</td><td>${view<0?r.scores.map((v,i)=>v===null?'':pill(v,E[i]+' ')).join(''):r.scores[view]===null?'Not checked':pill(r.scores[view])}</td><td>${score(r)<0?'—':score(r).toFixed(view<0?2:1)}</td><td class="noprint"><button data-open="${esc(r.id)}" aria-expanded="${open===r.id}">${open===r.id?'Close':'Open'}</button></td></tr>${open===r.id?`<tr class="drawer noprint"><td colspan="6">Source: ${esc(r.source)||'none recorded'}<br>Notes: ${esc(r.notes)||'none'}<div class="eng">${E.map((n,i)=>`<label>${n}<select data-e="${i}">${opts(r.scores[i],'Not checked')}</select></label>`).join('')}</div><button data-dup>Duplicate Row</button> <button data-del class="danger">Delete Row</button></td></tr>`:''}`).join('')||'<tr><td colspan="6">No audits match. Change the search or intent filter.</td></tr>'}</tbody></table></div>`}
 
 function arm(b,label,fn){if(b.dataset.armed)return fn();const old=b.textContent;b.dataset.armed=1;b.textContent=label;setTimeout(()=>{delete b.dataset.armed;b.textContent=old},4000)}
 $('#table').onclick=e=>{const b=e.target.closest('button');if(!b)return;
@@ -146,40 +146,40 @@ $('#table').onclick=e=>{const b=e.target.closest('button');if(!b)return;
  if('dup' in b.dataset){const id=newId();rows.push({...r,id,scores:[...r.scores],created:new Date().toISOString()});open=id;save();render();toast(r.id+' duplicated as '+id)}
  if('del' in b.dataset)arm(b,'Click again to delete '+r.id,()=>{rows=rows.filter(x=>x!==r);open=null;save();render();toast(r.id+' deleted')})};
 $('#table').onchange=e=>{const el=e.target,i=el.dataset.e,r=rows.find(x=>x.id===open);if(i===undefined||!r)return;
- const v=el.dataset.t==='st'?fromStatus(el.value,r.scores[i]):clamp(el.value);
- if(v===''){el.value=r.scores[i];return}
- const t=el.dataset.t;r.scores[i]=v;const ok=save();
- setTimeout(()=>{const a=document.activeElement,f=a&&a.dataset.e!==undefined?`[data-e="${a.dataset.e}"][data-t="${a.dataset.t}"]`:null;render();if(f)$('#table '+f)?.focus();if(ok)toast(`${r.id}: ${E[i]} updated`)})};
+ const v=el.value===''?null:+el.value;
+ if(v===null&&r.scores.filter(x=>x!==null).length<2){el.value=r.scores[i];return toast('Keep at least one AI.')}
+ r.scores[i]=v;const ok=save();
+ setTimeout(()=>{const a=document.activeElement,f=a&&a.dataset.e!==undefined?`[data-e="${a.dataset.e}"]`:null;render();if(f)$('#table '+f)?.focus();if(ok)toast(`${r.id}: ${E[i]} updated`)})};
 
 function render(){
- const n=rows.length,all=rows.flatMap(r=>r.scores),pct=f=>n?Math.round(all.filter(f).length/all.length*100)+'%':'—';
+ const n=rows.length,all=rows.flatMap(r=>r.scores).filter(v=>v!==null),pct=f=>n?Math.round(all.filter(f).length/all.length*100)+'%':'—';
  $('#kpis').innerHTML=[['Audits',n],['Coverage',pct(v=>v>=1)],['Mean score',n?mean(all).toFixed(2):'—'],['Full YES',pct(v=>v>=4)]].map(([t,v])=>`<div>${t}<b>${v}</b></div>`).join('');
- const m=E.map((_,i)=>n?mean(rows.map(r=>r.scores[i])):0);
- $('#bars').innerHTML=E.map((x,i)=>`<div class="score"><span>${x}</span><span class="track"><i style="width:${m[i]*20}%"></i></span><span>${n?m[i].toFixed(2):'—'}</span></div>`).join('');
+ const m=E.map((_,i)=>{const c=rows.map(r=>r.scores[i]).filter(v=>v!==null);return c.length?mean(c):null});
+ $('#bars').innerHTML=E.map((x,i)=>`<div class="score"><span>${x}</span><span class="track"><i style="width:${(m[i]||0)*20}%"></i></span><span>${m[i]===null?'—':m[i].toFixed(2)}</span></div>`).join('');
  renderTable();
  if(!n){$('#readout').innerHTML='<p class="empty">To see the results, first do step 1.</p>';return}
- const r2=m.map(v=>Math.round(v*100)/100),hi=Math.max(...r2),lo=Math.min(...r2),at=v=>E.filter((_,i)=>r2[i]===v).join(', '),tie=hi===lo;
+ const r2=m.map(v=>v===null?null:Math.round(v*100)/100),c=r2.filter(v=>v!==null),hi=Math.max(...c),lo=Math.min(...c),at=v=>E.filter((_,i)=>r2[i]===v).join(', '),tie=hi===lo;
  const weak=rows.reduce((a,b)=>mean(b.scores)<mean(a.scores)?b:a);
- const low=rows.filter(r=>r.scores.some(v=>v<4));
+ const low=rows.filter(r=>r.scores.some(v=>v!==null&&v<4));
  let gap,act;
  if(lo>=4){gap='No engine gap: every engine averages 4.0 or higher.';act=low.length?`Averages are strong, but ${low.map(r=>esc(r.id)).join(', ')} still ${low.length>1?'have':'has'} a check below 4.0. Fix ${low.length>1?'those':'that'} first.`:'Keep your cited sources current and re-audit on a regular schedule.'}
- else if(tie){gap=`All five engines are tied at ${lo.toFixed(2)}. No single engine is the gap.`;act=`Improve shared source coverage, starting with ${esc(weak.id)}: “${esc(weak.prompt)}”.`}
+ else if(tie){gap=`${c.length===1?'Only one AI checked, at':'All checked engines are tied at'} ${lo.toFixed(2)}. No single engine is the gap.`;act=`Improve shared source coverage, starting with ${esc(weak.id)}: “${esc(weak.prompt)}”.`}
  else{gap=`Lowest average: ${at(lo)} at ${lo.toFixed(2)}.`;act=`Review ${at(lo)} answers for ${esc(weak.id)} and your other low-scoring prompts, then strengthen the sources those answers should cite.`}
- $('#readout').innerHTML=`<p><b>Strongest:</b> ${tie?'All engines tied':at(hi)} (${hi.toFixed(2)})<br><b>Spread (max − min):</b> ${(hi-lo).toFixed(2)}<br><b>Gap:</b> ${gap}<br><b>Priority action:</b> ${act}</p><p>Based on ${n} audit${n>1?'s':''}.${n<5?' This is a small sample, so treat it as directional.':''}</p>`}
+ $('#readout').innerHTML=`<p><b>Strongest:</b> ${c.length===1?at(hi):tie?'All checked engines tied':at(hi)} (${hi.toFixed(2)})<br><b>Spread (max − min):</b> ${(hi-lo).toFixed(2)}<br><b>Gap:</b> ${gap}<br><b>Priority action:</b> ${act}</p><p>Based on ${n} audit${n>1?'s':''}.${n<5?' This is a small sample, so treat it as directional.':''}</p>`}
 
 function download(name,type,text){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);toast(name+' exported')}
 const cell=v=>{let s=String(v??'');if(/^[=+\-@\t\r]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'};
-$('#csv').onclick=()=>{if(!rows.length)return toast('Nothing to export yet.');const head=['ID','Prompt','Intent','Source','Notes',...E.flatMap(x=>[x+' status',x+' score']),'Mean'];
- download('aeo-audits.csv','text/csv;charset=utf-8','\ufeff'+[head,...rows.map(r=>[r.id,r.prompt,r.intent,r.source,r.notes,...r.scores.flatMap(v=>[status(v),v.toFixed(1)]),mean(r.scores).toFixed(2)])].map(x=>x.map(cell).join(',')).join('\r\n'))};
+$('#csv').onclick=()=>{if(!rows.length)return toast('Nothing to export yet.');const head=['ID','Company','Prompt','Intent','Source','Notes',...E.flatMap(x=>[x+' status',x+' score']),'Mean'];
+ download('aeo-audits.csv','text/csv;charset=utf-8','\ufeff'+[head,...rows.map(r=>[r.id,r.company,r.prompt,r.intent,r.source,r.notes,...r.scores.flatMap(v=>v===null?['NOT CHECKED','']:[status(v),v.toFixed(1)]),mean(r.scores).toFixed(2)])].map(x=>x.map(cell).join(',')).join('\r\n'))};
 $('#json').onclick=()=>rows.length?download('aeo-audits.json','application/json',JSON.stringify({engines:E,exported:new Date().toISOString(),audits:rows},null,2)):toast('Nothing to export yet.');
 $('#print').onclick=()=>{toast('Opening print dialog');window.print()};
 $('#clear').onclick=e=>rows.length?arm(e.target,`Click again to erase ${rows.length} audit(s)`,()=>{rows=[];open=null;save();render();toast('All saved audits cleared')}):toast('There are no saved audits.');
 addEventListener('storage',e=>{if(e.key===KEY)location.reload()});
 render();
 </script>
- <div class="noprint">
-<div style="padding:16px;text-align:center"><button type="button" id="ccOpen">Cookie settings</button></div>
-<div id="cc" hidden role="region" aria-label="Cookie consent" style="position:fixed;left:0;right:0;bottom:0;z-index:10;padding:16px;background:#F6EEDE;color:#1B1B24;border-top:2px solid #2A388E">
+<div class="noprint">
+<div class="w" style="padding-block:16px"><button type="button" id="ccOpen">Cookie settings</button></div>
+<div id="cc" hidden role="region" aria-label="Cookie consent" style="position:fixed;left:0;right:0;bottom:0;z-index:10;padding:16px;background:var(--bg);border-top:2px solid var(--co)">
 <p style="margin:0 0 8px">May we use Google Analytics cookies to measure visits? It collects data such as pages viewed, device and approximate location. Your audit entries are not sent by this app.</p>
 <button type="button" id="ccYes">Accept</button> <button type="button" id="ccNo">Reject</button>
 </div></div>
@@ -211,4 +211,4 @@ if(choice==='yes')load();else if(choice!=='no')box.hidden=false;
 })();
 </script>
 </body>
-</html>   
+</html>
