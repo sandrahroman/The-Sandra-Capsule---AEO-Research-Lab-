@@ -19,7 +19,7 @@ section{border-top:1px solid var(--co);padding:28px 0 48px;scroll-margin-top:60p
 .kpis,.grid,.eng{display:grid;gap:14px}
 .kpis{grid-template-columns:repeat(4,1fr);margin:32px 0 40px;border-block:1px solid var(--co)}
 .kpis div{padding:12px 0}.kpis b{display:block;font-size:2.4rem;color:var(--co);font-variant-numeric:tabular-nums}
-.grid{grid-template-columns:repeat(2,1fr)}.eng{grid-template-columns:repeat(5,1fr);margin:18px 0}
+.grid{grid-template-columns:repeat(2,1fr)}.eng{grid-template-columns:repeat(4,1fr);margin:18px 0}
 .eng>div{border-top:2px solid var(--co);padding-top:8px}
 label{display:block;font-size:.85rem}.full{grid-column:1/-1}
 input,select,textarea{width:100%;font:inherit;color:inherit;background:#fffaf0;border:1px solid var(--hl);border-radius:0;padding:8px;margin-top:4px}
@@ -47,7 +47,7 @@ details.byok summary{cursor:pointer;font-weight:700;color:var(--co)}
 <header><div class="w"><span class="brand">The Sandra Capsule</span><nav><a href="#steps">01 Steps</a><a href="#results">02 Results</a><a href="#analysis">03 Analysis</a></nav></div></header>
 <main class="w">
 <h1>The Sandra Capsule<br>AEO Research Lab</h1>
-<p>Audit how five answer engines cite you, manually or via Bring Your Own Key (0 €).</p>
+<p>Audit how four answer engines cite you, manually or via Bring Your Own Key (0 €).</p>
 <div class="kpis" id="kpis"></div>
 
 <section id="steps">
@@ -101,7 +101,7 @@ details.byok summary{cursor:pointer;font-weight:700;color:var(--co)}
 </main>
 <div id="toast" role="status"></div>
 <script>
-const E=['Claude','ChatGPT','Gemini','Perplexity','Copilot'],I=['LOCAL / CATEGORY','COMPARISON','TRUST & PRICING','DISCOVERY'],KEY='sandraCapsule.aeo.v1',KEY_STORE='sandraCapsule.keys.v1';
+const E=['Claude','ChatGPT','Gemini','Perplexity'],I=['LOCAL / CATEGORY','COMPARISON','TRUST & PRICING','DISCOVERY'],KEY='sandraCapsule.aeo.v2',LEGACY_KEY='sandraCapsule.aeo.v1',KEY_STORE='sandraCapsule.keys.v1';
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const status=v=>v===''||v===null?'UNSCORED':v>=4?'YES':v>=1?'PARTIAL':'NO';
 const clamp=v=>v===''||isNaN(v)?'':Math.round(Math.min(5,Math.max(0,+v))*10)/10;
@@ -112,7 +112,16 @@ const pill=(v,t='')=>`<span class="pill ${status(v)}">${t}${status(v)}</span>`;
 let rows=[],view=-1,sort='id',dir=1,open=null,tt;
 
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2600)}
-try{const raw=localStorage.getItem(KEY);if(raw){try{rows=JSON.parse(raw).filter(r=>r&&r.id&&Array.isArray(r.scores)&&r.scores.length===5).map(r=>({...r,scores:r.scores.map(v=>v===null?null:+clamp(v)||0)}))}catch(e){localStorage.setItem(KEY+'.backup',raw);toast('Saved data was unreadable. A backup copy was kept.')}}}catch(e){toast('Browser storage is unavailable. Audits will not persist.')}
+function normalizeRows(raw){
+ return JSON.parse(raw).filter(r=>r&&r.id&&Array.isArray(r.scores)&&(r.scores.length===E.length||r.scores.length===5)).map(r=>({...r,scores:r.scores.slice(0,E.length).map(v=>v===null?null:+clamp(v)||0)}));
+}
+try{
+ const raw=localStorage.getItem(KEY)||localStorage.getItem(LEGACY_KEY);
+ if(raw){
+  try{rows=normalizeRows(raw);if(!localStorage.getItem(KEY))localStorage.setItem(KEY,JSON.stringify(rows))}
+  catch(e){localStorage.setItem(KEY+'.backup',raw);toast('Saved data was unreadable. A backup copy was kept.')}
+ }
+}catch(e){toast('Browser storage is unavailable. Audits will not persist.')}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(rows));return true}catch(e){toast('Could not save. Export JSON to keep your work.');return false}}
 const newId=()=>'AEO-'+String(Math.max(0,...rows.map(r=>+String(r.id).slice(4)||0))+1).padStart(2,'0');
 
